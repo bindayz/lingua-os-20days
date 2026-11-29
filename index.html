@@ -1456,8 +1456,11 @@ body {
       </div>
 
       <div class="telemetry-strip">
-        <button type="button" id="btnLaunchZeroBase" onclick="switchModule('zerobase')" style="padding:9px 18px;border-radius:999px;border:none;background:linear-gradient(135deg,#059669 0%,#0284c7 100%);color:#ffffff;font-family:var(--font-sans);font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(5,150,105,0.28);">
-          🌱 Mở Phòng Tập Mất Gốc (Nghe · Nói · Đọc · Viết A0)
+        <button type="button" id="btnLaunchZeroBase" onclick="switchModule('zerobase')" style="padding:9px 16px;border-radius:999px;border:none;background:linear-gradient(135deg,#059669 0%,#0284c7 100%);color:#ffffff;font-family:var(--font-sans);font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(5,150,105,0.28);">
+          🌱 Phòng Tập Mất Gốc (Nghe · Nói · Đọc · Viết)
+        </button>
+        <button type="button" id="btnQuickOpenWrite" onclick="openWritingPracticeDirect()" style="padding:9px 16px;border-radius:999px;border:none;background:linear-gradient(135deg,#d97706 0%,#ea580c 100%);color:#ffffff;font-family:var(--font-sans);font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(217,119,6,0.28);">
+          ✍️ Mở Ngay Phòng Ôn Viết
         </button>
         <span class="telemetry-pill accent">📅 <strong id="hdrCurrentDay">Day 01 / 20</strong></span>
         <span class="telemetry-pill emerald">⏱️ <strong id="hdrHoursLogged">0.0 / 150h</strong></span>
@@ -1486,7 +1489,7 @@ body {
         <span class="mod-badge">44 Âm</span>
       </button>
       <button type="button" class="mod-tab-btn" data-mod="grammar" onclick="switchModule('grammar')">
-        <span>🧩 5. Khung Ngữ Pháp</span>
+        <span>✍️ 5. Luyện Viết &amp; Ngữ Pháp</span>
         <span class="mod-badge">12 Mẫu</span>
       </button>
       <button type="button" class="mod-tab-btn" data-mod="game" onclick="switchModule('game')">
@@ -2226,9 +2229,20 @@ body {
             <button type="button" class="timer-btn primary" onclick="checkGrammarSentence()">✓ Kiểm Tra Cấu Trúc Câu</button>
             <button type="button" class="pill-btn" onclick="resetCurrentGrammarDrill()">↺ Xếp Lại</button>
             <button type="button" class="pill-btn" onclick="nextGrammarDrill()">Câu Tiếp Theo →</button>
+            <button type="button" class="pill-btn" onclick="openWritingPracticeDirect()">🌱 Mở Thang Tập Viết 3 Bậc (Mất Gốc) →</button>
           </div>
 
-          <div id="gramFeedbackBox" style="padding:12px 14px;border-radius:10px;font-size:12.5px;line-height:1.5;display:none;"></div>
+          <div style="margin-top:6px;padding-top:12px;border-top:1.5px dashed var(--border-strong);">
+            <div style="font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:6px;">
+              ✍️ Hoặc Tự Gõ Câu Tiếng Anh Để Luyện Viết Chủ Động (Chấm Điểm 3 Trục: LCS + Kendall’s τ + 18 Quy Tắc):
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="text" id="gramFreeWriteInput" placeholder="Tự gõ câu tiếng Anh tương ứng với đề bài tiếng Việt ở trên..." style="flex:1;min-width:220px;padding:10px 14px;border:1.5px solid var(--border-strong);border-radius:10px;font-size:14.5px;font-weight:600;" onkeydown="if(event.key==='Enter')checkGrammarTypedSentence()">
+              <button type="button" class="timer-btn primary" onclick="checkGrammarTypedSentence()">✍️ Chấm Bài Tự Viết</button>
+            </div>
+          </div>
+
+          <div id="gramFeedbackBox" style="padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.6;display:none;"></div>
         </div>
       </div>
     </div>
@@ -4214,6 +4228,50 @@ window.resetCurrentGrammarDrill = function() {
 
 window.nextGrammarDrill = function() {
   loadGrammarDrill(currentGramDrillIdx + 1);
+};
+
+window.openWritingPracticeDirect = function() {
+  switchModule('zerobase');
+  switchZeroSkillTab('write');
+};
+
+window.checkGrammarTypedSentence = function() {
+  const drill = GRAMMAR_DRILLS[currentGramDrillIdx];
+  const typed = (document.getElementById('gramFreeWriteInput').value || '').trim();
+  if (!typed) {
+    checkGrammarSentence();
+    return;
+  }
+  const targetSentence = drill.words.join(' ');
+  const metrics = computeLcsAndKendallTau(targetSentence.split(/\s+/), typed.split(/\s+/));
+  const morph = analyzeMorphosyntax18Rules(typed);
+  const box = document.getElementById('gramFeedbackBox');
+  box.style.display = 'block';
+
+  const normTyped = typed.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+  const normTarget = targetSentence.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+
+  if (normTyped === normTarget) {
+    box.style.background = 'var(--accent-emerald-soft)';
+    box.style.color = '#065f46';
+    box.innerHTML =
+      `<strong>✓ Chính xác 100%! (+25 XP)</strong> "${escapeHtml(targetSentence)}"<br>` +
+      `<span style="font-family:var(--font-mono);font-size:12px;">✓ Từ vựng (LCS): 100% · ✓ Trật tự từ (Kendall’s τ): 100% · ✓ Ngữ pháp: 100%</span><br>` +
+      `<span>💡 ${escapeHtml(drill.explain)}</span>`;
+    appState.gameStats.xp = (appState.gameStats.xp || 0) + 25;
+    saveAppState();
+    updateGameStatsUi();
+    speakText(targetSentence, 0.95);
+  } else {
+    box.style.background = 'var(--accent-amber-soft)';
+    box.style.color = '#92400e';
+    box.innerHTML =
+      `<strong>📊 Kết quả chấm bài viết: Từ vựng ${metrics.lexicalPct}% · Trật tự từ (τ) ${metrics.orderTauPct}%</strong><br>` +
+      (morph.hasErrors ? `<div>${morph.findings.map(f => escapeHtml(f)).join('<br>')}</div>` : '') +
+      `• Câu bạn gõ: <em>"${escapeHtml(typed)}"</em><br>` +
+      `• Đáp án chuẩn: <strong>"${escapeHtml(targetSentence)}"</strong><br>` +
+      `<span>💡 ${escapeHtml(drill.explain)}</span>`;
+  }
 };
 
 window.checkGrammarSentence = function() {
