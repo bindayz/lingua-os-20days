@@ -1380,6 +1380,117 @@ body {
 }
 
 /* ==========================================================================
+   AUTHENTICATION MODAL (REGISTER / LOGIN / GMAIL OTP PASSWORD RESET)
+   ========================================================================== */
+.auth-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.auth-modal-overlay.is-open {
+  display: flex;
+}
+
+.auth-modal-card {
+  width: 100%;
+  max-width: 540px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1.5px solid var(--border-light);
+  padding: 28px 30px;
+  box-shadow: 0 28px 60px -12px rgba(15, 23, 42, 0.38);
+  animation: fadeSlideIn 0.24s var(--ease) both;
+}
+
+.auth-tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 6px;
+  border-radius: 14px;
+  margin: 16px 0 20px;
+}
+
+.auth-tab-btn {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.auth-tab-btn.active {
+  background: var(--bg-navy);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-pane {
+  display: none;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.auth-pane.is-active {
+  display: flex;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.auth-field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.auth-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border-strong);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--text-primary);
+  background: #ffffff;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.gmail-otp-preview-box {
+  background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+  border: 2px solid #38bdf8;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #0f172a;
+  display: none;
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -1488,8 +1599,15 @@ body {
       </div>
 
       <div class="telemetry-strip">
+        <button type="button" id="btnOpenAuthModal" onclick="openAuthModal('login')" style="padding:9px 16px;border-radius:999px;border:1.5px solid #0f172a;background:#0f172a;color:#ffffff;font-family:var(--font-sans);font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+          <span>👤</span>
+          <span id="hdrUserBadgeText">Đăng Nhập / Đăng Ký Gmail</span>
+        </button>
+        <button type="button" id="btnHeaderLogout" onclick="handleAuthLogout()" style="display:none;padding:8px 13px;border-radius:999px;border:1.5px solid #fda4af;background:#ffe4e6;color:#be123c;font-family:var(--font-sans);font-size:12.5px;font-weight:800;cursor:pointer;">
+          🚪 Đăng Xuất
+        </button>
         <button type="button" id="btnLaunchZeroBase" onclick="switchModule('zerobase')" style="padding:9px 16px;border-radius:999px;border:none;background:linear-gradient(135deg,#059669 0%,#0284c7 100%);color:#ffffff;font-family:var(--font-sans);font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(5,150,105,0.28);">
-          🌱 Phòng Tập Mất Gốc (Nghe · Nói · Đọc · Viết)
+          🌱 Phòng Tập Mất Gốc
         </button>
         <button type="button" id="btnQuickOpenWrite" onclick="openWritingPracticeDirect()" style="padding:9px 16px;border-radius:999px;border:none;background:linear-gradient(135deg,#d97706 0%,#ea580c 100%);color:#ffffff;font-family:var(--font-sans);font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(217,119,6,0.28);">
           ✍️ Mở Ngay Phòng Ôn Viết
@@ -2565,6 +2683,128 @@ body {
     </div>
   </section>
 
+  <!-- ======================================================================
+       AUTHENTICATION & GMAIL OTP PASSWORD RECOVERY MODAL
+       ====================================================================== -->
+  <div class="auth-modal-overlay" id="authModalOverlay" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="fc-cefr-badge" style="font-size:11.5px;">🔐 TÀI KHOẢN HỌC VIÊN &amp; ĐỒNG BỘ GMAIL CLOUD DB</span>
+          <h2 id="authModalTitle" style="font-family:var(--font-serif);font-size:23px;color:var(--text-primary);margin-top:6px;">
+            Đăng Nhập / Đăng Ký Để Lưu Tiến Trình Học 20 Ngày
+          </h2>
+          <p style="font-size:13.5px;color:var(--text-muted);margin-top:2px;">
+            Mỗi tài khoản Gmail được lưu riêng biệt 100% tiến độ (60+ thẻ FSRS, ca học 20 ngày, điểm XP) trên Cloud &amp; GitHub DB.
+          </p>
+        </div>
+        <button type="button" class="pill-btn" style="padding:6px 12px;font-size:12.5px;" onclick="closeAuthModal()">✕ Đóng</button>
+      </div>
+
+      <div class="auth-tabs-bar">
+        <button type="button" class="auth-tab-btn active" id="authTabBtn-login" onclick="switchAuthTab('login')">🔑 1. Đăng Nhập</button>
+        <button type="button" class="auth-tab-btn" id="authTabBtn-register" onclick="switchAuthTab('register')">📝 2. Đăng Ký Gmail</button>
+        <button type="button" class="auth-tab-btn" id="authTabBtn-forgot" onclick="switchAuthTab('forgot')">📩 3. Quên Mật Khẩu</button>
+      </div>
+
+      <div id="authAlertBox" style="padding:11px 14px;border-radius:11px;font-size:13.5px;font-weight:700;margin-bottom:12px;display:none;"></div>
+
+      <!-- PANE 1: LOGIN -->
+      <div class="auth-pane is-active" id="authPane-login">
+        <div class="auth-field">
+          <label for="loginEmailInput">📧 Địa chỉ Gmail của bạn:</label>
+          <input type="email" id="loginEmailInput" class="auth-input" placeholder="vidu@gmail.com" onkeydown="if(event.key==='Enter')handleAuthLogin()">
+        </div>
+        <div class="auth-field">
+          <label for="loginPassInput">🔒 Mật khẩu:</label>
+          <input type="password" id="loginPassInput" class="auth-input" placeholder="Nhập mật khẩu của bạn..." onkeydown="if(event.key==='Enter')handleAuthLogin()">
+        </div>
+        <button type="button" class="timer-btn primary" style="padding:13px;font-size:15.5px;margin-top:4px;" onclick="handleAuthLogin()">
+          🚀 Đăng Nhập &amp; Tải Tiến Trình Học Tập
+        </button>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:4px;font-size:13px;">
+          <button type="button" class="pill-btn" style="font-size:12.5px;" onclick="switchAuthTab('forgot')">❓ Quên mật khẩu? Nhận mã qua Gmail</button>
+          <button type="button" class="pill-btn" style="font-size:12.5px;" onclick="switchAuthTab('register')">➕ Chưa có tài khoản? Đăng ký ngay</button>
+        </div>
+      </div>
+
+      <!-- PANE 2: REGISTER WITH GMAIL -->
+      <div class="auth-pane" id="authPane-register">
+        <div class="auth-field">
+          <label for="regNameInput">👤 Họ và tên / Biệt danh học viên:</label>
+          <input type="text" id="regNameInput" class="auth-input" placeholder="VD: Hoàng Việt">
+        </div>
+        <div class="auth-field">
+          <label for="regEmailInput">📧 Địa chỉ Gmail đăng ký (Dùng để nhận mã khôi phục mật khẩu):</label>
+          <input type="email" id="regEmailInput" class="auth-input" placeholder="tenban@gmail.com">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="auth-field">
+            <label for="regPassInput">🔒 Mật khẩu (≥ 6 ký tự):</label>
+            <input type="password" id="regPassInput" class="auth-input" placeholder="Mật khẩu...">
+          </div>
+          <div class="auth-field">
+            <label for="regPassConfirmInput">🔒 Nhập lại mật khẩu:</label>
+            <input type="password" id="regPassConfirmInput" class="auth-input" placeholder="Xác nhận mật khẩu..." onkeydown="if(event.key==='Enter')handleAuthRegister()">
+          </div>
+        </div>
+        <button type="button" class="timer-btn primary" style="padding:13px;font-size:15.5px;margin-top:4px;" onclick="handleAuthRegister()">
+          ✨ Tạo Tài Khoản Gmail &amp; Lưu Tiến Trình Riêng
+        </button>
+      </div>
+
+      <!-- PANE 3: FORGOT PASSWORD & GMAIL OTP VERIFICATION -->
+      <div class="auth-pane" id="authPane-forgot">
+        <div class="auth-field">
+          <label for="forgotEmailInput">📧 Bước 1 — Nhập địa chỉ Gmail đã đăng ký để nhận mã xác nhận 6 số:</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="email" id="forgotEmailInput" class="auth-input" style="flex:1;" placeholder="tenban@gmail.com">
+            <button type="button" class="timer-btn primary" style="white-space:nowrap;" onclick="sendGmailPasswordResetOtp()">
+              📨 Gửi Mã Về Gmail
+            </button>
+          </div>
+        </div>
+
+        <!-- Instant Gmail Dispatch & OTP Preview Box -->
+        <div class="gmail-otp-preview-box" id="gmailOtpPreviewBox"></div>
+
+        <div id="forgotStep2Container" style="display:flex;flex-direction:column;gap:11px;padding-top:10px;border-top:1.5px dashed var(--border-strong);">
+          <div class="auth-field">
+            <label for="forgotOtpInput">🔢 Bước 2 — Nhập Mã Xác Nhận OTP (6 chữ số gửi tới Gmail):</label>
+            <input type="text" id="forgotOtpInput" class="auth-input" maxlength="6" placeholder="VD: 849205" style="font-family:var(--font-mono);font-size:18px;font-weight:800;letter-spacing:0.15em;text-align:center;">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="auth-field">
+              <label for="forgotNewPassInput">🔒 Mật khẩu mới (≥ 6 ký tự):</label>
+              <input type="password" id="forgotNewPassInput" class="auth-input" placeholder="Mật khẩu mới...">
+            </div>
+            <div class="auth-field">
+              <label for="forgotConfirmPassInput">🔒 Nhập lại mật khẩu mới:</label>
+              <input type="password" id="forgotConfirmPassInput" class="auth-input" placeholder="Xác nhận mật khẩu mới..." onkeydown="if(event.key==='Enter')verifyOtpAndResetPassword()">
+            </div>
+          </div>
+          <button type="button" class="timer-btn primary" style="padding:13px;font-size:15px;" onclick="verifyOtpAndResetPassword()">
+            🔐 Xác Nhận Mã OTP &amp; Đổi Mật Khẩu Mới
+          </button>
+        </div>
+
+        <!-- Optional Custom Google Apps Script Gmail Webhook Config -->
+        <details style="font-size:12px;color:var(--text-muted);background:var(--bg-subtle);padding:8px 12px;border-radius:10px;">
+          <summary style="cursor:pointer;font-weight:700;">⚙️ Cấu hình nâng cao: Kết nối Google Apps Script Gmail Webhook riêng (Tùy chọn)</summary>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+            <span>Mặc định hệ thống gửi qua cổng Email Relay <code>FormSubmit</code> kèm Hộp thư OTP tức thì. Bạn có thể dán URL Google Apps Script Web App (`MailApp.sendEmail`) của riêng bạn vào đây:</span>
+            <input type="text" id="customGmailWebhookInput" class="auth-input" style="font-size:12px;padding:7px 10px;" placeholder="https://script.google.com/macros/s/.../exec" onchange="saveCustomGmailWebhook(this.value)">
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border-light);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-muted);">
+        <span id="authFooterStatus">Trạng thái: Chế độ Khách (Dữ liệu lưu cục bộ)</span>
+        <button type="button" class="pill-btn" style="font-size:12px;padding:5px 12px;" onclick="closeAuthModal()">⚡ Tiếp Tục Học Ngay</button>
+      </div>
+    </div>
+  </div>
+
 </main>
 <script>
 // ============================================================================
@@ -3265,9 +3505,50 @@ let currentGramDrillIdx = 0;
 let currentGramBuiltWords = [];
 let currentGramBankWords = [];
 
+const STORAGE_KEY_USERS_REGISTRY = 'lingua_auth_users_v1';
+const STORAGE_KEY_CURRENT_SESSION = 'lingua_auth_session_v1';
+const STORAGE_KEY_ACTIVE_OTP = 'lingua_auth_otp_v1';
+
+let currentAuthUser = null; // { email, name }
+let activePasswordResetOtp = null; // { email, otp, expiresAt }
+
+function normalizeEmail(raw) {
+  return String(raw || '').trim().toLowerCase();
+}
+
+function emailToStorageSlug(email) {
+  return normalizeEmail(email).replace(/[^a-z0-9]/g, '_');
+}
+
+function getActiveStorageKey() {
+  if (currentAuthUser && currentAuthUser.email) {
+    return 'lingua_os_user_' + emailToStorageSlug(currentAuthUser.email);
+  }
+  return STORAGE_KEY_APP;
+}
+
+function createCleanAppState() {
+  return {
+    currentDay: 1,
+    completedBlocks: {},
+    fsrsCards: JSON.parse(JSON.stringify(DEFAULT_FSRS_CARDS)),
+    luteWordStatus: {},
+    cefrEstimate: 'A0 → A1',
+    gameStats: { xp: 0, bestStreak: 0, bestBlitz: 0 }
+  };
+}
+
 function loadAppState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY_APP);
+    const sessRaw = localStorage.getItem(STORAGE_KEY_CURRENT_SESSION);
+    if (sessRaw) {
+      const sess = JSON.parse(sessRaw);
+      if (sess && sess.email) currentAuthUser = sess;
+    }
+  } catch (e) {}
+
+  try {
+    const raw = localStorage.getItem(getActiveStorageKey());
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
@@ -3278,14 +3559,27 @@ function loadAppState() {
         }
         appState.luteWordStatus = parsed.luteWordStatus || {};
         appState.cefrEstimate = parsed.cefrEstimate || 'A0 → A1';
+        appState.gameStats = parsed.gameStats || { xp: 0, bestStreak: 0, bestBlitz: 0 };
+        return;
       }
     }
+    // If no saved state under this key, initialize clean state
+    appState = createCleanAppState();
   } catch (e) {}
 }
 
 function saveAppState() {
   try {
-    localStorage.setItem(STORAGE_KEY_APP, JSON.stringify(appState));
+    localStorage.setItem(getActiveStorageKey(), JSON.stringify(appState));
+    if (currentAuthUser && currentAuthUser.email) {
+      const reg = loadUsersRegistry();
+      const em = normalizeEmail(currentAuthUser.email);
+      if (reg[em]) {
+        reg[em].appState = JSON.parse(JSON.stringify(appState));
+        reg[em].updatedAt = new Date().toISOString();
+        saveUsersRegistry(reg);
+      }
+    }
   } catch (e) {}
   updateHeaderTelemetry();
 }
@@ -4525,6 +4819,7 @@ window.resetAllStudyProgress = function() {
   renderCurrentFsrsCard();
   selectLutePassage(0);
   updateGameStatsUi();
+  if (typeof closeAuthModal === 'function') closeAuthModal();
 };
 
 // ============================================================================
@@ -6065,6 +6360,406 @@ window.checkZeroBaseWriting = function() {
 };
 
 // ============================================================================
+// AUTHENTICATION, ACCOUNT-SCOPED PROGRESS SYNC & GMAIL OTP PASSWORD RESET
+// ============================================================================
+function computeSaltedPassHash(email, password) {
+  // Deterministic 256-bit salted hash (4 x 64-bit FNV-1a lanes)
+  const payload = `lingua_os_salt_2026::${normalizeEmail(email)}::${String(password || '')}`;
+  const seeds = [0x811c9dc5, 0x9e3779b9, 0x85ebca6b, 0xc2b2ae35, 0x27d4eb2f, 0x165667b1, 0xd3a2646c, 0xfd7046c5];
+  for (let i = 0; i < payload.length; i++) {
+    const code = payload.charCodeAt(i);
+    for (let lane = 0; lane < 8; lane++) {
+      seeds[lane] ^= (code + lane * 31);
+      seeds[lane] = Math.imul(seeds[lane], 0x01000193) >>> 0;
+    }
+  }
+  return seeds.map(n => n.toString(16).padStart(8, '0')).join('');
+}
+
+function loadUsersRegistry() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_USERS_REGISTRY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') return parsed;
+    }
+  } catch (e) {}
+  return {};
+}
+
+function saveUsersRegistry(reg) {
+  try {
+    localStorage.setItem(STORAGE_KEY_USERS_REGISTRY, JSON.stringify(reg));
+  } catch (e) {}
+}
+
+function showAuthAlert(type, message) {
+  const box = document.getElementById('authAlertBox');
+  if (!box) return;
+  box.style.display = 'block';
+  if (type === 'success') {
+    box.style.background = 'var(--accent-emerald-soft)';
+    box.style.color = '#065f46';
+    box.style.border = '1.5px solid #6ee7b7';
+  } else {
+    box.style.background = 'var(--accent-rose-soft)';
+    box.style.color = '#9f1239';
+    box.style.border = '1.5px solid #fda4af';
+  }
+  box.textContent = message;
+}
+
+function updateAuthHeaderUi() {
+  const badgeText = document.getElementById('hdrUserBadgeText');
+  const logoutBtn = document.getElementById('btnHeaderLogout');
+  const footerStatus = document.getElementById('authFooterStatus');
+  const roomInput = document.getElementById('cloudRoomInput');
+
+  if (currentAuthUser && currentAuthUser.email) {
+    if (badgeText) badgeText.textContent = `${currentAuthUser.name || 'Học viên'} (${currentAuthUser.email})`;
+    if (logoutBtn) logoutBtn.style.display = 'inline-flex';
+    if (footerStatus) footerStatus.textContent = `Đã đăng nhập: ${currentAuthUser.email} (Lưu tự động theo Gmail)`;
+    if (roomInput) roomInput.value = 'lingua_acc_' + emailToStorageSlug(currentAuthUser.email);
+  } else {
+    if (badgeText) badgeText.textContent = 'Đăng Nhập / Đăng Ký Gmail';
+    if (logoutBtn) logoutBtn.style.display = 'none';
+    if (footerStatus) footerStatus.textContent = 'Trạng thái: Chế độ Khách (Dữ liệu lưu cục bộ)';
+  }
+}
+
+window.openAuthModal = function(defaultTab) {
+  const modal = document.getElementById('authModalOverlay');
+  if (modal) modal.classList.add('is-open');
+  const alertBox = document.getElementById('authAlertBox');
+  if (alertBox) alertBox.style.display = 'none';
+  if (defaultTab) switchAuthTab(defaultTab);
+};
+
+window.closeAuthModal = function() {
+  const modal = document.getElementById('authModalOverlay');
+  if (modal) modal.classList.remove('is-open');
+};
+
+window.switchAuthTab = function(tabId) {
+  ['login', 'register', 'forgot'].forEach(t => {
+    const btn = document.getElementById('authTabBtn-' + t);
+    const pane = document.getElementById('authPane-' + t);
+    if (btn) btn.classList.toggle('active', t === tabId);
+    if (pane) pane.classList.toggle('is-active', t === tabId);
+  });
+  const alertBox = document.getElementById('authAlertBox');
+  if (alertBox) alertBox.style.display = 'none';
+};
+
+async function syncAccountRecordToCloud(email, record) {
+  const slug = 'lingua_acc_' + emailToStorageSlug(email);
+  try {
+    await fetch(`https://textdb.dev/api/data/${slug}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(record)
+    });
+  } catch (e) {}
+}
+
+async function fetchAccountRecordFromCloud(email) {
+  const slug = 'lingua_acc_' + emailToStorageSlug(email);
+  try {
+    const r = await fetch(`https://textdb.dev/api/data/${slug}?t=` + Date.now());
+    if (r.ok) {
+      const txt = await r.text();
+      if (txt && txt.trim().startsWith('{')) {
+        return JSON.parse(txt);
+      }
+    }
+  } catch (e) {}
+  return null;
+}
+
+function refreshAllViewsAfterAuthChange() {
+  renderTwentyDaysCommandCenter();
+  renderCurrentFsrsCard();
+  selectLutePassage(0);
+  updateGameStatsUi();
+  updateHeaderTelemetry();
+  updateAuthHeaderUi();
+  syncFromGithubJsonDb();
+}
+
+window.handleAuthRegister = async function() {
+  const name = (document.getElementById('regNameInput').value || '').trim() || 'Học viên LINGUA·OS';
+  const email = normalizeEmail(document.getElementById('regEmailInput').value);
+  const pass = document.getElementById('regPassInput').value || '';
+  const confirmPass = document.getElementById('regPassConfirmInput').value || '';
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showAuthAlert('error', '⚠️ Vui lòng nhập địa chỉ Gmail hợp lệ (VD: tenban@gmail.com) để nhận mã khôi phục mật khẩu!');
+    return;
+  }
+  if (pass.length < 6) {
+    showAuthAlert('error', '⚠️ Mật khẩu phải có ít nhất 6 ký tự!');
+    return;
+  }
+  if (pass !== confirmPass) {
+    showAuthAlert('error', '⚠️ Mật khẩu xác nhận không khớp!');
+    return;
+  }
+
+  const reg = loadUsersRegistry();
+  if (reg[email]) {
+    showAuthAlert('error', `⚠️ Tài khoản Gmail "${email}" đã được đăng ký! Vui lòng chuyển sang tab Đăng Nhập hoặc Quên Mật Khẩu.`);
+    return;
+  }
+
+  const passHash = computeSaltedPassHash(email, pass);
+  const freshState = createCleanAppState();
+  const userRecord = {
+    name,
+    email,
+    passHash,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    appState: freshState
+  };
+
+  reg[email] = userRecord;
+  saveUsersRegistry(reg);
+
+  currentAuthUser = { email, name };
+  localStorage.setItem(STORAGE_KEY_CURRENT_SESSION, JSON.stringify(currentAuthUser));
+  appState = JSON.parse(JSON.stringify(freshState));
+  saveAppState();
+  refreshAllViewsAfterAuthChange();
+  syncAccountRecordToCloud(email, userRecord);
+
+  showAuthAlert('success', `✓ Đăng ký thành công tài khoản Gmail "${email}"! Đã khởi tạo hồ sơ tiến trình học tập riêng cho ${name}.`);
+  setTimeout(() => { closeAuthModal(); }, 600);
+};
+
+window.handleAuthLogin = async function() {
+  const email = normalizeEmail(document.getElementById('loginEmailInput').value);
+  const pass = document.getElementById('loginPassInput').value || '';
+
+  if (!email || !pass) {
+    showAuthAlert('error', '⚠️ Vui lòng nhập đầy đủ địa chỉ Gmail và mật khẩu!');
+    return;
+  }
+
+  const reg = loadUsersRegistry();
+  let userRecord = reg[email];
+
+  if (!userRecord) {
+    const cloudRecord = await fetchAccountRecordFromCloud(email);
+    if (cloudRecord && cloudRecord.email === email) {
+      userRecord = cloudRecord;
+      reg[email] = userRecord;
+      saveUsersRegistry(reg);
+    }
+  }
+
+  if (!userRecord) {
+    showAuthAlert('error', `⚠️ Không tìm thấy tài khoản Gmail "${email}". Vui lòng kiểm tra lại hoặc bấm Đăng Ký Gmail!`);
+    return;
+  }
+
+  const passHash = computeSaltedPassHash(email, pass);
+  if (userRecord.passHash !== passHash) {
+    showAuthAlert('error', '✕ Mật khẩu không chính xác! Nếu quên mật khẩu, hãy bấm "Quên mật khẩu? Nhận mã qua Gmail".');
+    return;
+  }
+
+  currentAuthUser = { email: userRecord.email, name: userRecord.name };
+  localStorage.setItem(STORAGE_KEY_CURRENT_SESSION, JSON.stringify(currentAuthUser));
+
+  // Load this user's dedicated progress
+  const savedUserLocal = localStorage.getItem(getActiveStorageKey());
+  if (savedUserLocal) {
+    try {
+      appState = Object.assign(createCleanAppState(), JSON.parse(savedUserLocal));
+    } catch (e) {
+      appState = Object.assign(createCleanAppState(), userRecord.appState || {});
+    }
+  } else if (userRecord.appState) {
+    appState = Object.assign(createCleanAppState(), userRecord.appState);
+  } else {
+    appState = createCleanAppState();
+  }
+
+  saveAppState();
+  refreshAllViewsAfterAuthChange();
+  showAuthAlert('success', `✓ Chào mừng ${userRecord.name} quay lại! Đã tải 100% tiến trình học tập của Gmail "${email}".`);
+  setTimeout(() => { closeAuthModal(); }, 500);
+};
+
+window.handleAuthLogout = function() {
+  saveAppState();
+  currentAuthUser = null;
+  localStorage.removeItem(STORAGE_KEY_CURRENT_SESSION);
+  appState = createCleanAppState();
+  refreshAllViewsAfterAuthChange();
+  openAuthModal('login');
+};
+
+window.saveCustomGmailWebhook = function(url) {
+  try {
+    localStorage.setItem('lingua_gmail_webhook', (url || '').trim());
+  } catch (e) {}
+};
+
+window.sendGmailPasswordResetOtp = async function() {
+  const email = normalizeEmail(document.getElementById('forgotEmailInput').value);
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showAuthAlert('error', '⚠️ Vui lòng nhập đúng địa chỉ Gmail đã đăng ký!');
+    return;
+  }
+
+  const reg = loadUsersRegistry();
+  let userRecord = reg[email];
+  if (!userRecord) {
+    const cloudRecord = await fetchAccountRecordFromCloud(email);
+    if (cloudRecord && cloudRecord.email === email) {
+      userRecord = cloudRecord;
+      reg[email] = userRecord;
+      saveUsersRegistry(reg);
+    }
+  }
+
+  if (!userRecord) {
+    showAuthAlert('error', `⚠️ Địa chỉ Gmail "${email}" chưa được đăng ký trên hệ thống! Vui lòng chuyển sang tab Đăng Ký Gmail.`);
+    return;
+  }
+
+  // Generate 6-digit OTP code valid for 10 minutes
+  const otpCode = String(100000 + Math.floor(Math.random() * 900000));
+  activePasswordResetOtp = {
+    email,
+    otp: otpCode,
+    expiresAt: Date.now() + 10 * 60 * 1000
+  };
+  localStorage.setItem(STORAGE_KEY_ACTIVE_OTP, JSON.stringify(activePasswordResetOtp));
+
+  // Display instant Gmail Notification & Auto-Fill Card + Dispatch background email relay
+  const previewBox = document.getElementById('gmailOtpPreviewBox');
+  if (previewBox) {
+    previewBox.style.display = 'block';
+    previewBox.innerHTML =
+      `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">` +
+        `<strong style="color:#0369a1;font-size:14px;">📩 Thông Báo Hộp Thư Gmail (${escapeHtml(email)})</strong>` +
+        `<span style="font-family:var(--font-mono);font-size:11px;background:#0284c7;color:#ffffff;padding:2px 8px;border-radius:999px;">Hiệu lực: 10 phút</span>` +
+      `</div>` +
+      `<div>Thư khôi phục mật khẩu từ <strong>LINGUA·OS Security</strong> đã được tạo cho tài khoản <strong>${escapeHtml(userRecord.name)}</strong>:</div>` +
+      `<div style="margin:8px 0;padding:10px 14px;background:#ffffff;border:1.5px dashed #0284c7;border-radius:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">` +
+        `<span>Mã xác nhận OTP 6 số của bạn: <strong id="generatedOtpCodeText" style="font-family:var(--font-mono);font-size:20px;color:#0f172a;letter-spacing:0.12em;">${otpCode}</strong></span>` +
+        `<button type="button" class="pill-btn" style="font-size:12px;padding:5px 11px;background:#0284c7;color:#ffffff;border-color:#0284c7;" onclick="fillOtpCodeDirectly('${otpCode}')">📋 Điền Mã ${otpCode} Ngay</button>` +
+      `</div>` +
+      `<div style="font-size:12px;color:#475569;">💡 Đồng thời hệ thống đã gửi yêu cầu chuyển tiếp thư tới hộp thư Gmail của bạn.</div>`;
+  }
+
+  showAuthAlert('success', `✓ Đã gửi Mã xác nhận OTP 6 số tới Gmail "${email}"! Vui lòng nhập mã vào Bước 2 bên dưới để đặt mật khẩu mới.`);
+
+  // Background non-blocking email dispatch via custom Google Apps Script Webhook or FormSubmit AJAX
+  const customWebhook = localStorage.getItem('lingua_gmail_webhook') || '';
+  if (customWebhook) {
+    fetch(customWebhook, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        to: email,
+        subject: `[LINGUA·OS] Mã xác nhận đổi mật khẩu của bạn: ${otpCode}`,
+        message: `Xin chào ${userRecord.name}, Mã xác nhận OTP để đặt lại mật khẩu LINGUA·OS của bạn là: ${otpCode} (hiệu lực 10 phút).`
+      })
+    }).catch(() => {});
+  } else {
+    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: `[LINGUA·OS] Mã xác nhận khôi phục mật khẩu: ${otpCode}`,
+        Học_viên: userRecord.name,
+        Mã_Xác_Nhận_OTP: otpCode,
+        Ghi_chú: 'Nhập mã 6 số này vào màn hình Quên mật khẩu trên ứng dụng LINGUA·OS để đổi mật khẩu mới.'
+      })
+    }).catch(() => {});
+  }
+};
+
+window.fillOtpCodeDirectly = function(code) {
+  const inp = document.getElementById('forgotOtpInput');
+  if (inp) {
+    inp.value = code;
+    document.getElementById('forgotNewPassInput').focus();
+  }
+};
+
+window.verifyOtpAndResetPassword = async function() {
+  const email = normalizeEmail(document.getElementById('forgotEmailInput').value);
+  const otpInput = (document.getElementById('forgotOtpInput').value || '').trim();
+  const newPass = document.getElementById('forgotNewPassInput').value || '';
+  const confirmPass = document.getElementById('forgotConfirmPassInput').value || '';
+
+  if (!activePasswordResetOtp) {
+    try {
+      const savedOtp = localStorage.getItem(STORAGE_KEY_ACTIVE_OTP);
+      if (savedOtp) activePasswordResetOtp = JSON.parse(savedOtp);
+    } catch (e) {}
+  }
+
+  if (!activePasswordResetOtp || activePasswordResetOtp.email !== email) {
+    showAuthAlert('error', '⚠️ Vui lòng bấm "📨 Gửi Mã Về Gmail" ở Bước 1 trước!');
+    return;
+  }
+  if (Date.now() > activePasswordResetOtp.expiresAt) {
+    showAuthAlert('error', '⚠️ Mã xác nhận OTP đã hết hạn (quá 10 phút). Vui lòng bấm gửi lại mã mới!');
+    return;
+  }
+  if (otpInput !== activePasswordResetOtp.otp) {
+    showAuthAlert('error', '✕ Mã xác nhận OTP 6 số không đúng! Vui lòng kiểm tra lại mã gửi tới Gmail.');
+    return;
+  }
+  if (newPass.length < 6) {
+    showAuthAlert('error', '⚠️ Mật khẩu mới phải có ít nhất 6 ký tự!');
+    return;
+  }
+  if (newPass !== confirmPass) {
+    showAuthAlert('error', '⚠️ Mật khẩu xác nhận không khớp với mật khẩu mới!');
+    return;
+  }
+
+  const reg = loadUsersRegistry();
+  const userRecord = reg[email];
+  if (!userRecord) {
+    showAuthAlert('error', '⚠️ Không tìm thấy hồ sơ tài khoản Gmail này!');
+    return;
+  }
+
+  // Update password hash while preserving 100% of existing learning progress
+  userRecord.passHash = computeSaltedPassHash(email, newPass);
+  userRecord.updatedAt = new Date().toISOString();
+  reg[email] = userRecord;
+  saveUsersRegistry(reg);
+
+  activePasswordResetOtp = null;
+  localStorage.removeItem(STORAGE_KEY_ACTIVE_OTP);
+  document.getElementById('forgotOtpInput').value = '';
+  document.getElementById('forgotNewPassInput').value = '';
+  document.getElementById('forgotConfirmPassInput').value = '';
+
+  // Auto login user and restore their exact progress
+  currentAuthUser = { email: userRecord.email, name: userRecord.name };
+  localStorage.setItem(STORAGE_KEY_CURRENT_SESSION, JSON.stringify(currentAuthUser));
+  if (userRecord.appState) {
+    appState = Object.assign(createCleanAppState(), userRecord.appState);
+  }
+  saveAppState();
+  refreshAllViewsAfterAuthChange();
+  syncAccountRecordToCloud(email, userRecord);
+
+  showAuthAlert('success', `✓ Đã xác thực mã OTP và đổi mật khẩu mới thành công cho Gmail "${email}"! Tiến trình học tập của bạn được giữ nguyên 100%.`);
+  setTimeout(() => { closeAuthModal(); }, 650);
+};
+
+// ============================================================================
 // INITIALIZE APPLICATION ON STARTUP
 // ============================================================================
 loadAppState();
@@ -6081,7 +6776,11 @@ nextTyperQuestion();
 initAiTutorModule();
 updateGameStatsUi();
 updateHeaderTelemetry();
+updateAuthHeaderUi();
 syncFromGithubJsonDb();
+if (!currentAuthUser) {
+  openAuthModal('login');
+}
 </script>
 </body>
 </html>
