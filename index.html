@@ -3,48 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LINGUA·OS — Chiến Lược 20 Ngày Chinh Phục Tiếng Anh A0 → B1/B2 (Open-Source Science & GitHub DB Edition)</title>
+<title>LINGUA·OS v3 — Học Tiếng Anh Từ Mất Gốc (A0 → B1/B2 · Nghe Nói Đọc Viết · GitHub DB)</title>
 <meta name="theme-color" content="#0f172a">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-app: #f8fafc;
+  --bg-app: #f3f6fb;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
+  --bg-subtle: #f8fafc;
   --bg-muted: #e2e8f0;
   --bg-navy: #0f172a;
   --bg-navy-elevated: #1e293b;
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #64748b;
-  --text-on-dark: #f8fafc;
   --border-light: #e2e8f0;
   --border-strong: #cbd5e1;
+
   --accent-primary: #0284c7;
   --accent-primary-hover: #0369a1;
-  --accent-primary-soft: rgba(2, 132, 199, 0.1);
+  --accent-primary-soft: #e0f2fe;
   --accent-emerald: #059669;
-  --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+  --accent-emerald-soft: #d1fae5;
   --accent-amber: #d97706;
-  --accent-amber-soft: rgba(217, 119, 6, 0.12);
+  --accent-amber-soft: #fef3c7;
   --accent-rose: #e11d48;
-  --accent-rose-soft: rgba(225, 29, 72, 0.1);
+  --accent-rose-soft: #ffe4e6;
   --accent-indigo: #4f46e5;
-  --accent-indigo-soft: rgba(79, 70, 229, 0.1);
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 6px 18px -4px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 16px 36px -8px rgba(15, 23, 42, 0.12);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --accent-indigo-soft: #e0e7ff;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Fraunces', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 44px -12px rgba(2, 132, 199, 0.16);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -54,42 +57,36 @@
   padding: 0;
 }
 
-html, body {
-  width: 100%;
-  min-height: 100vh;
-  font-family: var(--font-sans);
-  color: var(--text-primary);
-  background: var(--bg-app);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
 body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: radial-gradient(circle at 15% 0%, #e0f2fe 0%, #f3f6fb 45%, #f8fafc 100%);
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* ==========================================================================
-   TOP NAVIGATION & TELEMETRY HEADER
+   SPACIOUS, UNCLUTTERED HEADER & LARGE NAVIGATION BAR
    ========================================================================== */
 .app-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
+  position: relative;
+  z-index: 20;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
 }
 
 .header-inner {
-  max-width: 1280px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 10px 20px;
+  padding: 16px 24px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .header-top-row {
@@ -103,42 +100,43 @@ body {
 .brand-lockup {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .brand-logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
   background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%);
   color: #ffffff;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: -0.5px;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.25);
+  flex-shrink: 0;
 }
 
 .brand-titles {
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 
 .brand-kicker {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--accent-primary);
+  text-transform: uppercase;
 }
 
 .brand-name {
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: -0.02em;
@@ -147,110 +145,114 @@ body {
 .telemetry-strip {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .telemetry-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
+  gap: 7px;
+  padding: 7px 14px;
   border-radius: var(--radius-pill);
   background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  border: 1.5px solid var(--border-light);
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-secondary);
 }
 
 .telemetry-pill strong {
   color: var(--text-primary);
+  font-weight: 800;
 }
 
 .telemetry-pill.accent {
   background: var(--accent-primary-soft);
-  border-color: rgba(2, 132, 199, 0.28);
+  border-color: #bae6fd;
   color: var(--accent-primary-hover);
 }
 
 .telemetry-pill.emerald {
   background: var(--accent-emerald-soft);
-  border-color: rgba(5, 150, 105, 0.28);
-  color: var(--accent-emerald);
+  border-color: #a7f3d0;
+  color: #065f46;
 }
 
-/* 8-Module Navigation Tabs (2x4 Responsive Grid) */
+/* Large, Clean Module Tabs */
 .module-nav {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  background: var(--bg-subtle);
-  padding: 6px;
-  border-radius: 12px;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 8px;
+  border-radius: 18px;
   border: 1px solid var(--border-light);
 }
 
 .mod-tab-btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: none;
-  background: transparent;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background: #ffffff;
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 12.2px;
-  font-weight: 600;
+  font-size: 14.5px;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s var(--ease);
-  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
 }
 
 .mod-tab-btn:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.7);
+  border-color: #bae6fd;
+  transform: translateY(-1px);
 }
 
 .mod-tab-btn.active {
-  background: var(--bg-navy);
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
   color: #ffffff;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
 }
 
 .mod-badge {
   font-family: var(--font-mono);
-  font-size: 10px;
-  padding: 1px 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.2);
   color: inherit;
+  flex-shrink: 0;
 }
 
 .mod-tab-btn:not(.active) .mod-badge {
-  background: var(--bg-muted);
+  background: #e2e8f0;
   color: var(--text-secondary);
 }
 
 /* ==========================================================================
-   MAIN STAGE & MODULE VIEWS
+   MAIN STAGE & SPACIOUS CARDS
    ========================================================================== */
 .app-main {
-  max-width: 1280px;
+  max-width: 1360px;
   width: 100%;
   margin: 0 auto;
-  padding: 18px 20px 32px;
+  padding: 24px 24px 56px;
   flex: 1;
 }
 
 .mod-view {
   display: none;
   flex-direction: column;
-  gap: 16px;
-  animation: fadeSlideIn 0.24s var(--ease) both;
+  gap: 22px;
+  animation: fadeSlideIn 0.25s var(--ease) both;
 }
 
 .mod-view.is-active {
@@ -258,112 +260,32 @@ body {
 }
 
 @keyframes fadeSlideIn {
-  from { opacity: 0; transform: translateY(5px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Hero Banner Card */
-.hero-banner {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0c4a6e 100%);
-  color: #ffffff;
-  border-radius: var(--radius-lg);
-  padding: 22px 26px;
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 24px;
-  align-items: center;
-  box-shadow: var(--shadow-md);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-}
-
-.hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(56, 189, 248, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  color: #7dd3fc;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.hero-banner h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(20px, 2.3vw, 26px);
-  line-height: 1.25;
-  margin-bottom: 8px;
-  color: #ffffff;
-}
-
-.hero-banner p {
-  font-size: 13.2px;
-  color: #cbd5e1;
-  line-height: 1.55;
-}
-
-.hero-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.hero-stat-box {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  padding: 11px 13px;
-}
-
-.hero-stat-box small {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: #94a3b8;
-  text-transform: uppercase;
-}
-
-.hero-stat-box strong {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 18px;
-  color: #38bdf8;
-  margin-top: 2px;
-}
-
-.hero-stat-box span {
-  font-size: 11px;
-  color: #e2e8f0;
-}
-
-/* Generic Card Styles */
 .card {
   background: var(--bg-surface);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
-  box-shadow: var(--shadow-sm);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-md);
 }
 
 .card-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-light);
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid #f1f5f9;
   flex-wrap: wrap;
 }
 
 .card-title {
   font-family: var(--font-serif);
-  font-size: 16.5px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--text-primary);
   display: flex;
@@ -372,66 +294,319 @@ body {
 }
 
 .card-sub {
-  font-size: 12px;
+  font-size: 14.5px;
   color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.5;
 }
 
 /* ==========================================================================
-   MODULE 1: 20-DAY COMMAND CENTER, ULTRADIAN TIMER & FEASIBILITY AUDIT
+   ZERO-BASE 4-SKILL STUDIO (NGHE - NÓI - ĐỌC - VIẾT CHO HỌC SINH MẤT GỐC)
    ========================================================================== */
+.zero-hero-bar {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+  color: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-lg);
+}
+
+.skill-steps-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.skill-step-tab {
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 2px solid var(--border-light);
+  background: #ffffff;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  transition: all 0.2s var(--ease);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+}
+
+.skill-step-tab:hover {
+  border-color: #7dd3fc;
+  transform: translateY(-2px);
+}
+
+.skill-step-tab.active {
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 12px 24px -6px rgba(2, 132, 199, 0.35);
+}
+
+.skill-step-tab small {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.skill-step-tab strong {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.skill-step-pane {
+  display: none;
+}
+
+.skill-step-pane.is-active {
+  display: block;
+}
+
+/* Word breakdown cards for Zero-Base Listening & Reading */
+.word-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.word-breakdown-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: var(--shadow-sm);
+}
+
+.word-breakdown-card:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.word-breakdown-card .wb-role {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+.wb-role.subj { background: #dbeafe; color: #1d4ed8; }
+.wb-role.verb { background: #d1fae5; color: #047857; }
+.wb-role.obj  { background: #fef3c7; color: #b45309; }
+
+.word-breakdown-card .wb-en {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.word-breakdown-card .wb-ipa {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.word-breakdown-card .wb-phonetic-vi {
+  font-size: 13px;
+  color: #d97706;
+  font-weight: 700;
+  background: #fffbeb;
+  padding: 2px 8px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+.word-breakdown-card .wb-vi {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Chunking Speaking Cards */
+.chunk-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.chunk-card {
+  background: #ffffff;
+  border: 2px solid #bae6fd;
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Writing Ladder Steps */
+.ladder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.ladder-step-box {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--bg-subtle);
+  border: 2px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ladder-step-box.active {
+  background: #f0f9ff;
+  border-color: #0284c7;
+}
+
+/* ==========================================================================
+   MODULE 1: 20-DAY INTENSIVE COMMAND CENTER
+   ========================================================================== */
+.hero-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0f172a 100%);
+  color: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hero-banner h1 {
+  font-family: var(--font-serif);
+  font-size: 27px;
+  line-height: 1.28;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.hero-banner p {
+  font-size: 15px;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.hero-stat-box {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 15px 16px;
+}
+
+.hero-stat-box small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.hero-stat-box strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: #38bdf8;
+  margin: 3px 0;
+}
+
+.hero-stat-box span {
+  font-size: 12.5px;
+  color: #e2e8f0;
+}
+
 .command-grid {
   display: grid;
-  grid-template-columns: 330px 1fr;
-  gap: 16px;
+  grid-template-columns: 390px 1fr;
+  gap: 20px;
   align-items: start;
 }
 
 .days-matrix {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 14px;
 }
 
 .day-pill-btn {
-  padding: 8px 6px;
-  border-radius: 9px;
-  border: 1px solid var(--border-light);
-  background: var(--bg-subtle);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  transition: all 0.18s var(--ease);
-}
-
-.day-pill-btn small {
-  font-size: 9px;
-  font-weight: 600;
-  opacity: 0.75;
+  justify-content: center;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-light);
+  background: var(--bg-subtle);
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+  font-family: var(--font-sans);
 }
 
 .day-pill-btn:hover {
   border-color: var(--accent-primary);
-  color: var(--accent-primary);
+  background: var(--accent-primary-soft);
 }
 
 .day-pill-btn.active {
-  background: var(--accent-primary);
+  background: var(--bg-navy);
+  border-color: var(--bg-navy);
   color: #ffffff;
-  border-color: var(--accent-primary);
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.2);
 }
 
 .day-pill-btn.is-done {
+  border-color: rgba(5, 150, 105, 0.45);
   background: var(--accent-emerald-soft);
-  border-color: rgba(5, 150, 105, 0.4);
-  color: var(--accent-emerald);
+  color: #065f46;
 }
 
 .day-pill-btn.is-done.active {
@@ -439,58 +614,74 @@ body {
   color: #ffffff;
 }
 
-/* Ultradian Pomodoro Timer Box */
+.day-pill-btn span {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.day-pill-btn small {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+/* Ultradian Study Timer */
 .timer-box {
   background: var(--bg-navy);
   color: #ffffff;
-  border-radius: 14px;
-  padding: 15px 16px;
+  border-radius: 18px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .timer-display-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
 }
 
 .timer-clock {
   font-family: var(--font-mono);
-  font-size: 30px;
-  font-weight: 800;
+  font-size: 34px;
+  font-weight: 700;
   color: #38bdf8;
-  letter-spacing: -1px;
+  letter-spacing: -0.02em;
 }
 
 .timer-mode-badge {
   font-family: var(--font-mono);
-  font-size: 10px;
-  padding: 3px 8px;
+  font-size: 11.5px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.15);
+  background: rgba(56, 189, 248, 0.16);
   color: #7dd3fc;
 }
 
-.timer-presets, .timer-controls {
-  display: flex;
+.timer-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 6px;
-  flex-wrap: wrap;
+}
+
+.timer-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 .timer-btn {
-  flex: 1;
-  padding: 6px 9px;
-  border-radius: 7px;
+  padding: 11px 16px;
+  border-radius: 11px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
+  color: #ffffff;
   font-family: var(--font-sans);
-  font-size: 11.2px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
+  transition: all 0.16s ease;
 }
 
 .timer-btn:hover {
@@ -498,52 +689,56 @@ body {
 }
 
 .timer-btn.primary {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: #ffffff;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  border-color: #0284c7;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
 }
 
-/* Daily 5-Block Schedule List */
+.timer-btn.primary:hover {
+  background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+}
+
+/* Day Schedule Blocks */
 .day-detail-header {
   background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-  border: 1px solid #bae6fd;
-  border-radius: 12px;
-  padding: 14px 16px;
-  margin-bottom: 14px;
+  border: 1.5px solid #bae6fd;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
 .day-cefr-tag {
   display: inline-block;
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: var(--bg-navy);
   color: #38bdf8;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .blocks-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .study-block-item {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 11px;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
   background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
+  border: 1.5px solid var(--border-light);
   transition: all 0.18s ease;
 }
 
@@ -553,16 +748,16 @@ body {
 }
 
 .block-check-btn {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   border: 2px solid var(--border-strong);
   background: #ffffff;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 15px;
   color: #ffffff;
 }
 
@@ -574,39 +769,36 @@ body {
 .block-meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .block-time-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--accent-primary-hover);
   font-weight: 700;
 }
 
 .block-title {
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .block-desc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-secondary);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .block-go-btn {
-  padding: 6px 11px;
-  border-radius: 8px;
-  border: 1px solid var(--border-strong);
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
   background: #ffffff;
   color: var(--text-primary);
-  font-size: 11.2px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -617,54 +809,53 @@ body {
   border-color: var(--bg-navy);
 }
 
-/* Feasibility Audit Grid */
+/* Feasibility Audit Strip */
 .feasibility-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  gap: 14px;
 }
 
 .feas-card {
   background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-  border-left: 3.5px solid var(--accent-primary);
-  border-radius: 11px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+  border: 1.5px solid var(--border-light);
+  border-radius: 14px;
+  padding: 16px 18px;
+  border-top: 4px solid var(--accent-primary);
 }
 
-.feas-card.emerald { border-left-color: var(--accent-emerald); }
-.feas-card.amber { border-left-color: var(--accent-amber); }
-.feas-card.indigo { border-left-color: var(--accent-indigo); }
+.feas-card.emerald { border-top-color: var(--accent-emerald); }
+.feas-card.amber { border-top-color: var(--accent-amber); }
+.feas-card.indigo { border-top-color: var(--accent-indigo); }
 
 .feas-card small {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
 }
 
 .feas-card strong {
-  font-size: 13.5px;
+  display: block;
+  font-size: 16px;
   color: var(--text-primary);
+  margin: 4px 0 6px;
 }
 
 .feas-card p {
-  font-size: 11.8px;
+  font-size: 13.5px;
   color: var(--text-secondary);
-  line-height: 1.46;
+  line-height: 1.55;
 }
 
 /* ==========================================================================
-   MODULE 2: FSRS i+1 SPACED REPETITION FLASHCARD ENGINE
+   MODULE 2: FSRS-4.5 FLASHCARD ENGINE (LARGE, SPACIOUS STAGE)
    ========================================================================== */
 .fsrs-layout {
   display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 16px;
+  grid-template-columns: 1fr 370px;
+  gap: 20px;
   align-items: start;
 }
 
@@ -672,61 +863,64 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .filter-pills {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .pill-btn {
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
   background: #ffffff;
   color: var(--text-secondary);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
   cursor: pointer;
+  transition: all 0.16s ease;
 }
 
-.pill-btn.active, .pill-btn:hover {
-  background: var(--accent-primary);
-  color: #ffffff;
+.pill-btn:hover {
   border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.pill-btn.active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
 }
 
 .flashcard-stage {
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border: 1.5px solid var(--border-strong);
-  border-radius: 16px;
-  padding: 28px 26px;
-  min-height: 310px;
+  border: 2px solid var(--border-strong);
+  border-radius: 22px;
+  padding: 28px 32px;
+  min-height: 390px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
   box-shadow: var(--shadow-md);
-  position: relative;
 }
 
 .fc-top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .fc-cefr-badge {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 5px 13px;
   border-radius: 999px;
   background: var(--accent-indigo-soft);
   color: var(--accent-indigo);
@@ -734,84 +928,86 @@ body {
 
 .fc-audio-btns {
   display: flex;
-  gap: 6px;
+  gap: 8px;
 }
 
 .audio-pill-btn {
-  padding: 5px 11px;
+  padding: 7px 14px;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
+  border: 1.5px solid var(--border-strong);
   background: #ffffff;
   color: var(--text-primary);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .audio-pill-btn:hover {
+  background: var(--accent-primary-soft);
   border-color: var(--accent-primary);
-  color: var(--accent-primary);
 }
 
 .fc-center {
+  margin: 22px 0;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  margin: auto 0;
+  gap: 10px;
 }
 
 .fc-word {
   font-family: var(--font-serif);
-  font-size: clamp(26px, 3vw, 34px);
+  font-size: 44px;
   font-weight: 700;
   color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
 
 .fc-ipa {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 17px;
   color: var(--accent-primary);
+  font-weight: 600;
 }
 
 .fc-sentence-box {
-  margin-top: 6px;
-  padding: 12px 16px;
-  border-radius: 11px;
-  background: var(--bg-subtle);
-  border-left: 3.5px solid var(--accent-primary);
-  max-width: 580px;
+  margin-top: 8px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: #f1f5f9;
+  border-left: 4px solid var(--accent-primary);
+  max-width: 680px;
   width: 100%;
   text-align: left;
 }
 
 .fc-sentence-en {
-  font-size: 14.5px;
+  font-size: 19px;
   font-weight: 600;
   color: var(--text-primary);
-  line-height: 1.45;
+  line-height: 1.55;
 }
 
 .fc-sentence-en mark {
   background: #fef08a;
   color: #0f172a;
-  padding: 0 4px;
-  border-radius: 4px;
+  padding: 1px 6px;
+  border-radius: 5px;
 }
 
 .fc-answer-reveal {
   display: none;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--border-strong);
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--border-strong);
   width: 100%;
-  max-width: 580px;
+  max-width: 680px;
   text-align: left;
 }
 
@@ -820,82 +1016,82 @@ body {
 }
 
 .fc-meaning-vi {
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 21px;
+  font-weight: 800;
   color: var(--accent-emerald);
 }
 
 .fc-sentence-vi {
-  font-size: 13px;
+  font-size: 15.5px;
   color: var(--text-secondary);
 }
 
 .fc-rating-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: 10px;
 }
 
 .rate-btn {
-  padding: 10px 8px;
-  border-radius: 10px;
-  border: 1px solid var(--border-strong);
+  padding: 13px 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
   font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   transition: transform 0.15s ease;
 }
 
 .rate-btn:hover { transform: translateY(-2px); }
-.rate-btn small { font-family: var(--font-mono); font-size: 10px; opacity: 0.85; }
+.rate-btn small { font-family: var(--font-mono); font-size: 11.5px; opacity: 0.9; }
 .rate-btn.again { background: var(--accent-rose-soft); border-color: #fda4af; color: var(--accent-rose); }
 .rate-btn.hard { background: var(--accent-amber-soft); border-color: #fcd34d; color: var(--accent-amber); }
 .rate-btn.good { background: var(--accent-primary-soft); border-color: #7dd3fc; color: var(--accent-primary-hover); }
 .rate-btn.easy { background: var(--accent-emerald-soft); border-color: #6ee7b7; color: var(--accent-emerald); }
 
 /* ==========================================================================
-   MODULE 3: LUTE-STYLE INTERACTIVE GRADED READER & CLICK-TO-MINE
+   MODULE 3: LUTE-STYLE INTERACTIVE GRADED READER (LARGE 20PX PRINT)
    ========================================================================== */
 .lute-grid {
   display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 16px;
+  grid-template-columns: 1fr 370px;
+  gap: 20px;
   align-items: start;
 }
 
 .lute-passage-box {
   background: #fdfbf7;
-  border: 1px solid #e5dec9;
-  border-radius: 14px;
-  padding: 20px 24px;
-  line-height: 2;
-  font-size: 16px;
+  border: 1.5px solid #e5dec9;
+  border-radius: 18px;
+  padding: 26px 30px;
+  line-height: 2.15;
+  font-size: 20px;
   color: #1e293b;
 }
 
 .lute-word {
   display: inline-block;
-  padding: 0 3px;
+  padding: 1px 5px;
   margin: 0 1px;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.15s ease;
-  border-bottom: 2px solid transparent;
+  border-bottom: 2.5px solid transparent;
 }
 
 .lute-word:hover {
-  background: rgba(2, 132, 199, 0.18) !important;
+  background: rgba(2, 132, 199, 0.2) !important;
 }
 
 .lute-word.st-1 {
   background: rgba(2, 132, 199, 0.14);
   border-bottom-color: #0284c7;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .lute-word.st-2 {
@@ -909,7 +1105,7 @@ body {
 }
 
 .lute-word.is-selected {
-  outline: 2px solid var(--bg-navy);
+  outline: 2.5px solid var(--bg-navy);
   background: #fef08a !important;
 }
 
@@ -919,20 +1115,20 @@ body {
 .shadow-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 16px;
+  gap: 20px;
   align-items: start;
 }
 
 .ipa-grid {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
-  gap: 5px;
+  gap: 7px;
 }
 
 .ipa-btn {
-  padding: 6px 4px;
-  border-radius: 7px;
-  border: 1px solid var(--border-light);
+  padding: 9px 5px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-light);
   background: var(--bg-subtle);
   cursor: pointer;
   text-align: center;
@@ -948,7 +1144,7 @@ body {
 .ipa-btn strong {
   display: block;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent-primary);
 }
 
@@ -957,8 +1153,8 @@ body {
 }
 
 .ipa-btn small {
-  font-size: 10px;
-  opacity: 0.85;
+  font-size: 11px;
+  opacity: 0.9;
 }
 
 /* ==========================================================================
@@ -967,27 +1163,27 @@ body {
 .grammar-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 20px;
 }
 
 .word-bank-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  min-height: 46px;
-  padding: 10px;
-  border-radius: 10px;
+  gap: 9px;
+  min-height: 58px;
+  padding: 14px;
+  border-radius: 14px;
   background: var(--bg-subtle);
-  border: 1px dashed var(--border-strong);
+  border: 2px dashed var(--border-strong);
 }
 
 .word-chip-btn {
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border-strong);
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
   background: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15.5px;
+  font-weight: 700;
   color: var(--text-primary);
   cursor: pointer;
   box-shadow: var(--shadow-sm);
@@ -996,36 +1192,37 @@ body {
 .word-chip-btn:hover {
   border-color: var(--accent-primary);
   color: var(--accent-primary);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
-   MODULE 6: VOCABULARY MINI-GAME ARCADE (3 COGNITIVE GAMES)
+   MODULE 6: VOCABULARY MINI-GAME ARCADE (LARGE GRAPHICAL TILES)
    ========================================================================== */
 .game-mode-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 .game-tab-btn {
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border-strong);
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-strong);
   background: var(--bg-subtle);
   color: var(--text-secondary);
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 14.5px;
+  font-weight: 800;
   cursor: pointer;
   transition: all 0.18s ease;
   text-align: center;
 }
 
 .game-tab-btn.active {
-  background: var(--bg-navy);
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
   color: #ffffff;
-  border-color: var(--bg-navy);
-  box-shadow: var(--shadow-sm);
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
 }
 
 .game-pane {
@@ -1039,29 +1236,31 @@ body {
 .blitz-options-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 12px;
+  gap: 14px;
+  margin-top: 16px;
 }
 
 .blitz-opt-btn {
-  padding: 13px 14px;
-  border-radius: 11px;
-  border: 1.5px solid var(--border-strong);
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 2px solid var(--border-strong);
   background: #ffffff;
   color: var(--text-primary);
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   cursor: pointer;
   text-align: left;
   transition: all 0.15s ease;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
 }
 
 .blitz-opt-btn:hover {
   border-color: var(--accent-primary);
   background: var(--accent-primary-soft);
+  transform: translateY(-2px);
 }
 
 .blitz-opt-btn.is-correct {
@@ -1079,31 +1278,33 @@ body {
 .match-board-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 12px;
+  gap: 14px;
+  margin-top: 16px;
 }
 
 .match-tile-btn {
-  min-height: 76px;
-  padding: 10px;
-  border-radius: 11px;
-  border: 1.5px solid var(--border-strong);
+  min-height: 96px;
+  padding: 14px;
+  border-radius: 15px;
+  border: 2px solid var(--border-strong);
   background: #ffffff;
   color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15.5px;
+  font-weight: 700;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 3px;
+  gap: 5px;
   transition: all 0.16s ease;
+  box-shadow: var(--shadow-sm);
 }
 
 .match-tile-btn:hover {
   border-color: var(--accent-primary);
+  transform: translateY(-2px);
 }
 
 .match-tile-btn.is-selected {
@@ -1117,13 +1318,6 @@ body {
   border-color: var(--accent-emerald);
   color: #065f46;
   cursor: default;
-  opacity: 0.88;
-}
-
-.match-tile-btn.is-mismatch {
-  background: var(--accent-rose-soft);
-  border-color: var(--accent-rose);
-  color: #9f1239;
 }
 
 /* ==========================================================================
@@ -1131,35 +1325,35 @@ body {
    ========================================================================== */
 .ai-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 16px;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
   align-items: start;
 }
 
 .ai-chat-box {
-  height: 360px;
+  height: 400px;
   overflow-y: auto;
-  padding: 14px;
-  border-radius: 12px;
+  padding: 18px;
+  border-radius: 16px;
   background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
+  border: 1.5px solid var(--border-light);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .ai-msg-bubble {
-  max-width: 88%;
-  padding: 11px 14px;
-  border-radius: 12px;
-  font-size: 13px;
-  line-height: 1.55;
+  max-width: 90%;
+  padding: 14px 18px;
+  border-radius: 15px;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .ai-msg-bubble.assistant {
   align-self: flex-start;
   background: #ffffff;
-  border: 1px solid var(--border-light);
+  border: 1.5px solid var(--border-light);
   color: var(--text-primary);
   box-shadow: var(--shadow-sm);
 }
@@ -1173,32 +1367,47 @@ body {
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .hero-banner,
   .command-grid,
   .fsrs-layout,
   .lute-grid,
   .shadow-grid,
   .grammar-grid,
-  .ai-grid {
+  .ai-grid,
+  .chunk-cards-grid,
+  .ladder-grid {
     grid-template-columns: 1fr;
+  }
+  .skill-steps-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .feasibility-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .module-nav {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 580px) {
   .header-inner,
   .app-main {
     padding-left: 12px;
     padding-right: 12px;
   }
-  .module-nav {
+  .card {
+    padding: 18px 16px;
+  }
+  .module-nav,
+  .skill-steps-nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mod-tab-btn {
+    white-space: normal;
+    font-size: 12px;
+    padding: 9px 10px;
+    line-height: 1.25;
   }
   .game-mode-tabs,
   .blitz-options-grid {
@@ -1206,21 +1415,6 @@ body {
   }
   .match-board-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .mod-tab-btn {
-    white-space: normal;
-    font-size: 11px;
-    padding: 7px 8px;
-    justify-content: space-between;
-    text-align: left;
-    line-height: 1.25;
-  }
-  .hero-banner {
-    padding: 16px;
-  }
-  .hero-kicker {
-    white-space: normal;
-    line-height: 1.35;
   }
   .hero-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1262,17 +1456,20 @@ body {
       </div>
 
       <div class="telemetry-strip">
-        <span class="telemetry-pill accent">📅 Ngày: <strong id="hdrCurrentDay">Day 01 / 20 (A0→A1)</strong></span>
-        <span class="telemetry-pill emerald">⏱️ Giờ học: <strong id="hdrHoursLogged">0.0 / 150h</strong></span>
+        <button type="button" id="btnLaunchZeroBase" onclick="switchModule('zerobase')" style="padding:9px 18px;border-radius:999px;border:none;background:linear-gradient(135deg,#059669 0%,#0284c7 100%);color:#ffffff;font-family:var(--font-sans);font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(5,150,105,0.28);">
+          🌱 Mở Phòng Tập Mất Gốc (Nghe · Nói · Đọc · Viết A0)
+        </button>
+        <span class="telemetry-pill accent">📅 <strong id="hdrCurrentDay">Day 01 / 20</strong></span>
+        <span class="telemetry-pill emerald">⏱️ <strong id="hdrHoursLogged">0.0 / 150h</strong></span>
         <span class="telemetry-pill">🧠 FSRS: <strong id="hdrCardsMastered">0</strong></span>
-        <span class="telemetry-pill accent">🎮 XP Game: <strong id="hdrGameXp">0 XP</strong></span>
-        <span class="telemetry-pill emerald">🐙 GitHub DB: <strong id="hdrDbStatus">Synced (24 từ)</strong></span>
-        <span class="telemetry-pill">🎯 CEFR: <strong id="hdrCefrBadge">A0 → A1</strong></span>
+        <span class="telemetry-pill accent">🎮 <strong id="hdrGameXp">0 XP</strong></span>
+        <span class="telemetry-pill emerald">🐙 <strong id="hdrDbStatus">Synced</strong></span>
+        <span class="telemetry-pill" style="display:none;"><strong id="hdrCefrBadge">A0 → A1</strong></span>
       </div>
     </div>
 
     <nav class="module-nav" id="moduleNav" aria-label="Main Modules">
-      <button type="button" class="mod-tab-btn active" data-mod="plan" onclick="switchModule('plan')">
+      <button type="button" class="mod-tab-btn" data-mod="plan" onclick="switchModule('plan')">
         <span>🧭 1. Lộ Trình 20 Ngày</span>
         <span class="mod-badge">150h</span>
       </button>
@@ -1311,9 +1508,264 @@ body {
 <main class="app-main">
 
   <!-- ======================================================================
+       MODULE 0 (DEFAULT LANDING): ZERO-BASE 4-SKILL STUDIO (NGHE - NÓI - ĐỌC - VIẾT)
+       ====================================================================== -->
+  <section class="mod-view is-active" id="mod-zerobase">
+    <div class="zero-hero-bar">
+      <div style="max-width:740px;">
+        <div class="hero-kicker" style="background:rgba(16,185,129,0.22);border-color:rgba(16,185,129,0.45);color:#6ee7b7;">
+          🌱 PHƯƠNG PHÁP CẦM TAY CHỈ VIỆC CHO HỌC SINH MẤT GỐC (A0 → B1)
+        </div>
+        <h1 style="font-family:var(--font-serif);font-size:30px;line-height:1.25;margin-bottom:8px;">
+          Phòng Tập 4 Kỹ Năng Toàn Diện: Nghe Chậm · Nói Cụm · Đọc Tô Màu · Viết Bắc Cầu
+        </h1>
+        <p style="font-size:16px;color:#e2e8f0;line-height:1.55;">
+          Không dùng thuật ngữ phức tạp, không bắt học vẹt câu dài. Bạn chỉ cần chọn 1 bài học bên phải và đi tuần tự qua <strong>4 bước lớn: Nghe → Nói → Đọc → Viết</strong> với chữ cỡ lớn và hướng dẫn từng từ một.
+        </p>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.22);border-radius:18px;padding:18px 22px;min-width:320px;display:flex;flex-direction:column;gap:10px;">
+        <label for="zeroLessonSelect" style="font-family:var(--font-mono);font-size:12px;color:#7dd3fc;font-weight:700;">
+          📚 CHỌN BÀI HỌC TỪ MẤT GỐC (A0 → B1):
+        </label>
+        <select id="zeroLessonSelect" onchange="selectZeroBaseLesson(this.value)" style="padding:12px 14px;border-radius:12px;border:2px solid #38bdf8;background:#0f172a;color:#ffffff;font-size:15.5px;font-weight:700;cursor:pointer;"></select>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#cbd5e1;">
+          <span id="zeroLessonProgressText">Tiến độ bài này: 4 bước thực hành</span>
+          <button type="button" class="pill-btn" style="padding:5px 12px;font-size:12px;" onclick="nextZeroBaseLesson()">Bài Tiếp Theo →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Large Skill Step Tabs (Nghe -> Nói -> Đọc -> Viết) -->
+    <div class="skill-steps-nav" id="zeroSkillTabs">
+      <button type="button" class="skill-step-tab active" id="zeroTab-listen" onclick="switchZeroSkillTab('listen')">
+        <small>BƯỚC 1 / 4 · LISTENING</small>
+        <strong>🎧 1. Tập Nghe Bắt Âm</strong>
+        <span style="font-size:13px;opacity:0.9;">Nghe 3 tốc độ (0.65x → 1.0x) &amp; bóc tách từng chữ</span>
+      </button>
+      <button type="button" class="skill-step-tab" id="zeroTab-speak" onclick="switchZeroSkillTab('speak')">
+        <small>BƯỚC 2 / 4 · SPEAKING</small>
+        <strong>🎙️ 2. Tập Nói Từng Cụm</strong>
+        <span style="font-size:13px;opacity:0.9;">Đọc bồi + IPA, tập nói 3 cụm ngắn rồi ghép cả câu</span>
+      </button>
+      <button type="button" class="skill-step-tab" id="zeroTab-read" onclick="switchZeroSkillTab('read')">
+        <small>BƯỚC 3 / 4 · READING</small>
+        <strong>📖 3. Tập Đọc Phân Màu</strong>
+        <span style="font-size:13px;opacity:0.9;">Nhìn màu biết ngay [Ai] + [Làm gì] + [Cái gì]</span>
+      </button>
+      <button type="button" class="skill-step-tab" id="zeroTab-write" onclick="switchZeroSkillTab('write')">
+        <small>BƯỚC 4 / 4 · WRITING</small>
+        <strong>✍️ 4. Tập Viết 3 Bậc</strong>
+        <span style="font-size:13px;opacity:0.9;">Tập viết từ câu 3 từ lên câu 10 từ có chấm lỗi</span>
+      </button>
+    </div>
+
+    <!-- ====================================================================
+         SKILL STEP 1: LISTENING FOR ZERO-BASE (NGHE CHẬM & BẮT TỪ)
+         ==================================================================== -->
+    <div class="skill-step-pane is-active" id="zeroPane-listen">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🎧 Bước 1: Luyện Nghe Tách Chữ Từ Con Số 0 (Slow-Motion Audio &amp; Bóc Tách Từ)</div>
+            <div class="card-sub">Người mất gốc không nghe được vì người bản xứ đọc lướt quá nhanh. Hãy bấm <strong>"🐢 Nghe Chậm Từng Chữ (0.65x)"</strong> trước, sau đó bấm vào từng thẻ từ bên dưới!</div>
+          </div>
+          <button type="button" class="timer-btn primary" onclick="switchZeroSkillTab('speak')">Sang Bước 2: Tập Nói →</button>
+        </div>
+
+        <!-- Giant Audio Stage -->
+        <div style="background:var(--bg-navy);color:#ffffff;border-radius:20px;padding:26px 30px;display:flex;flex-direction:column;gap:16px;margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <span class="timer-mode-badge" id="zeroListenLevelTag" style="font-size:13px;padding:5px 14px;">BÀI 01 · MẤT GỐC A0 · CÂU TRỌNG TÂM</span>
+            <span style="font-family:var(--font-mono);font-size:15px;color:#38bdf8;" id="zeroListenIpaLine">/ˈev.ri ˈmɔː.nɪŋ aɪ ˈfɒl.əʊ ə klɪə ˈʃed.juːl/</span>
+          </div>
+
+          <div style="font-family:var(--font-serif);font-size:32px;line-height:1.35;color:#ffffff;" id="zeroListenSentenceEn">
+            Every morning I follow a clear schedule.
+          </div>
+
+          <div style="font-size:18px;color:#fde68a;font-weight:700;" id="zeroListenPhoneticVi">
+            🔊 Đọc nối âm dễ nhớ: "Ép-vơ-ri mo-ninh / ai phó-lầu / ờ khơ-liơ sét-điu."
+          </div>
+
+          <div style="font-size:17px;color:#cbd5e1;" id="zeroListenSentenceVi">
+            🇻🇳 Nghĩa câu: Mỗi buổi sáng tôi làm theo một lịch trình rõ ràng.
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;">
+            <button type="button" class="timer-btn primary" style="font-size:15.5px;padding:13px 22px;" onclick="speakZeroBaseSentence(0.62)">
+              🐢 1. Nghe Cực Chậm Từng Chữ (0.65x)
+            </button>
+            <button type="button" class="timer-btn primary" style="font-size:15.5px;padding:13px 22px;" onclick="speakZeroBaseSentence(0.82)">
+              🚶 2. Nghe Tốc Độ Vừa (0.82x)
+            </button>
+            <button type="button" class="timer-btn" style="font-size:15.5px;padding:13px 22px;" onclick="speakZeroBaseSentence(1.0)">
+              🏃 3. Nghe Tốc Độ Bản Xứ (1.0x)
+            </button>
+          </div>
+        </div>
+
+        <!-- Word-by-Word Interactive Audio Cards -->
+        <div>
+          <h3 style="font-size:18px;font-weight:800;margin-bottom:6px;color:var(--text-primary);">
+            👆 Bấm Vào Từng Thẻ Từ Dưới Đây Để Nghe Riêng Từng Chữ &amp; Học Cách Đọc:
+          </h3>
+          <div class="word-strip-grid" id="zeroWordStripGrid"></div>
+        </div>
+
+        <!-- Listening Catch-the-Word Mini Exercise -->
+        <div style="margin-top:22px;padding:22px 24px;border-radius:18px;background:#f0f9ff;border:2px solid #bae6fd;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <strong style="font-size:17px;color:#0369a1;">🎯 Bài Tập Phản Xạ Nghe Bắt Từ (Listening Check):</strong>
+            <button type="button" class="audio-pill-btn" onclick="speakZeroBaseSentence(0.78)">🔊 Nghe Lại Câu Để Điền Từ</button>
+          </div>
+          <div style="font-size:20px;font-weight:700;color:var(--text-primary);margin-bottom:14px;" id="zeroListenClozePrompt">
+            Every morning I follow a clear [ _______ ].
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;" id="zeroListenChoicesRow"></div>
+          <div id="zeroListenQuizFeedback" style="margin-top:12px;font-size:15.5px;font-weight:700;display:none;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         SKILL STEP 2: SPEAKING CHUNKING FOR ZERO-BASE (TẬP NÓI TỪNG CỤM)
+         ==================================================================== -->
+    <div class="skill-step-pane" id="zeroPane-speak">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🎙️ Bước 2: Tập Nói Theo Cụm Ngắn (Chunking) &amp; Chấm Điểm Phát Âm Cỡ Lớn</div>
+            <div class="card-sub">Bí quyết hết ngọng cho học sinh mất gốc: Chia câu thành <strong>3 cụm ngắn (2–3 chữ)</strong>. Tập nói trơn tru từng cụm từ trái sang phải rồi mới ghép lại cả câu!</div>
+          </div>
+          <button type="button" class="timer-btn primary" onclick="switchZeroSkillTab('read')">Sang Bước 3: Tập Đọc →</button>
+        </div>
+
+        <!-- 3 Chunking Cards -->
+        <div class="chunk-cards-grid" id="zeroSpeakChunksGrid"></div>
+
+        <!-- Full Sentence Speaking & Dictation Scorer -->
+        <div style="margin-top:20px;padding:24px;border-radius:18px;background:var(--bg-subtle);border:2px solid var(--border-strong);display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <strong style="font-size:19px;color:var(--text-primary);">🏆 Ghép Cả 3 Cụm Thành Câu Hoàn Chỉnh &amp; Chấm Điểm:</strong>
+              <div style="font-size:15px;color:var(--text-secondary);margin-top:2px;">Bấm Thu âm giọng đọc của bạn qua Mic (hoặc gõ lại câu bạn vừa đọc vào ô bên dưới)</div>
+            </div>
+            <span class="telemetry-pill emerald" style="font-size:14px;" id="zeroSpeakScoreBadge">Sẵn sàng chấm điểm</span>
+          </div>
+
+          <div style="font-family:var(--font-serif);font-size:26px;color:var(--accent-primary-hover);background:#ffffff;padding:16px 20px;border-radius:14px;border:1.5px solid var(--border-light);" id="zeroSpeakTargetFull">
+            Every morning I follow a clear schedule.
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="timer-btn primary" style="font-size:15px;padding:12px 20px;" onclick="speakZeroBaseSentence(0.75)">🐢 Nghe Mẫu Chậm (0.75x)</button>
+            <button type="button" class="timer-btn primary" style="font-size:15px;padding:12px 20px;" id="zeroSpeakMicBtn" onclick="startZeroBaseMicRecognition()">🎙️ Bấm Thu Âm Giọng Đọc Của Bạn</button>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <input type="text" id="zeroSpeakManualInput" placeholder="Hoặc gõ câu bạn vừa đọc vào đây để kiểm tra từng chữ..." style="flex:1;min-width:240px;padding:12px 16px;border:2px solid var(--border-strong);border-radius:12px;font-size:16px;font-weight:600;">
+            <button type="button" class="timer-btn primary" style="font-size:15px;" onclick="gradeZeroBaseSpeaking(document.getElementById('zeroSpeakManualInput').value)">✓ Chấm Điểm Từng Chữ</button>
+          </div>
+
+          <div id="zeroSpeakDiffBox" style="font-size:18px;line-height:1.7;padding:12px 16px;border-radius:12px;background:#ffffff;border:1px solid var(--border-light);">
+            Kết quả chấm từng từ sẽ hiển thị cỡ lớn tại đây.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         SKILL STEP 3: COLOR-CODED SVO READING FOR ZERO-BASE (ĐỌC TÔ MÀU)
+         ==================================================================== -->
+    <div class="skill-step-pane" id="zeroPane-read">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📖 Bước 3: Luyện Đọc Phân Màu Cấu Trúc (Nhìn Màu Hiểu Ngay: Ai? · Làm Gì? · Cái Gì?)</div>
+            <div class="card-sub">Học sinh mất gốc sợ đọc vì thấy chữ dính vào nhau. Khi tô màu 3 thành phần câu và bấm vào từng chữ để nghe nghĩa, bạn sẽ đọc hiểu ngay lập tức!</div>
+          </div>
+          <button type="button" class="timer-btn primary" onclick="switchZeroSkillTab('write')">Sang Bước 4: Tập Viết →</button>
+        </div>
+
+        <!-- Legend Bar -->
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px;background:var(--bg-subtle);border-radius:14px;font-size:15px;font-weight:700;">
+          <span>🎨 Quy tắc 3 màu câu tiếng Anh:</span>
+          <span style="background:#dbeafe;color:#1d4ed8;padding:4px 12px;border-radius:8px;">🟦 1. Chủ Ngữ (Ai / Cái gì?)</span>
+          <span style="background:#d1fae5;color:#047857;padding:4px 12px;border-radius:8px;">🟩 2. Động Từ (Làm hành động gì?)</span>
+          <span style="background:#fef3c7;color:#b45309;padding:4px 12px;border-radius:8px;">🟧 3. Tân Ngữ / Thời Gian (Cái gì / Khi nào?)</span>
+        </div>
+
+        <!-- Color-coded SVO Sentences -->
+        <div id="zeroReadColorSentences" style="display:flex;flex-direction:column;gap:14px;"></div>
+
+        <!-- Reading Comprehension 1-Click Check -->
+        <div style="margin-top:20px;padding:20px 24px;border-radius:16px;background:#f0fdf4;border:2px solid #86efac;">
+          <strong style="font-size:17px;color:#065f46;display:block;margin-bottom:8px;" id="zeroReadQuestionText">
+            💡 Câu hỏi hiểu bài: Trong bài đọc trên, người viết làm gì vào mỗi buổi sáng?
+          </strong>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;" id="zeroReadOptionsRow"></div>
+          <div id="zeroReadQuizFeedback" style="margin-top:10px;font-size:15.5px;font-weight:700;display:none;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         SKILL STEP 4: 3-STEP GUIDED WRITING LADDER FOR ZERO-BASE (TẬP VIẾT)
+         ==================================================================== -->
+    <div class="skill-step-pane" id="zeroPane-write">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">✍️ Bước 4: Tập Viết Bắc Cầu 3 Bậc (Từ Câu Đơn 3 Chữ Lên Câu Hoàn Chỉnh 10 Chữ)</div>
+            <div class="card-sub">Đừng sợ viết câu dài! Mọi câu tiếng Anh B1/B2 đều bắt đầu từ <strong>Bậc 1 (3 chữ cốt lõi)</strong>, sau đó gắn thêm thời gian (Bậc 2) và mục đích <code>to + động từ</code> (Bậc 3).</div>
+          </div>
+          <button type="button" class="timer-btn primary" onclick="nextZeroBaseLesson()">🎉 Hoàn Tất &amp; Sang Bài Tiếp Theo →</button>
+        </div>
+
+        <!-- 3-Step Writing Ladder Cards -->
+        <div class="ladder-grid" id="zeroWriteLadderGrid"></div>
+
+        <!-- Interactive Writing Practice: Click-to-Build + Free Typing with Word-by-Word Grading -->
+        <div style="padding:24px;border-radius:18px;background:var(--bg-subtle);border:2px solid var(--border-strong);display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <span class="fc-cefr-badge" style="font-size:13px;">THỰC HÀNH VIẾT CÂU HOÀN CHỈNH (BẤM GHÉP THẺ TỪ HOẶC TỰ GÕ)</span>
+            <div style="font-size:20px;font-weight:800;color:var(--text-primary);margin-top:8px;" id="zeroWritePromptVi">
+              🇻🇳 Đề bài dịch Việt → Anh: "Mỗi buổi sáng tôi làm theo một lịch trình rõ ràng."
+            </div>
+          </div>
+
+          <!-- Method A: Click Word Chips to Build Sentence -->
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">
+              CÁCH 1 — Bấm vào các thẻ từ gợi ý bên dưới để xếp thành câu (bấm lại từ đã chọn để bỏ ra):
+            </div>
+            <div class="word-bank-row" id="zeroWriteBuiltRow" style="background:#ffffff;border-style:solid;"></div>
+            <div class="word-bank-row" id="zeroWriteBankRow" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- Method B: Type Directly & Check Word-by-Word -->
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">
+              CÁCH 2 — Hoặc tự gõ cả câu tiếng Anh bằng bàn phím để rèn phản xạ viết thực tế:
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <input type="text" id="zeroWriteManualInput" placeholder="Gõ câu tiếng Anh của bạn vào đây..." style="flex:1;min-width:260px;padding:13px 16px;border:2px solid var(--border-strong);border-radius:12px;font-size:16.5px;font-weight:600;" onkeydown="if(event.key==='Enter')checkZeroBaseWriting()">
+              <button type="button" class="timer-btn primary" style="font-size:15.5px;padding:12px 22px;" onclick="checkZeroBaseWriting()">✓ Chấm Bài Viết Từng Chữ</button>
+              <button type="button" class="pill-btn" onclick="resetZeroBaseWriting()">↺ Xếp Lại Từ Đầu</button>
+            </div>
+          </div>
+
+          <div id="zeroWriteFeedbackBox" style="padding:16px 20px;border-radius:14px;font-size:16px;line-height:1.6;display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
        MODULE 1: 20-DAY INTENSIVE COMMAND CENTER (6-8H/DAY)
        ====================================================================== -->
-  <section class="mod-view is-active" id="mod-plan">
+  <section class="mod-view" id="mod-plan">
     <div class="hero-banner">
       <div>
         <div class="hero-kicker">✦ KHOA HỌC NHẬN THỨC &amp; TÀI NGUYÊN MÃ NGUỒN MỞ (NGSL 2800 + NAWL + TATOEBA)</div>
@@ -4426,9 +4878,556 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 }
 
 // ============================================================================
+// MODULE 0: ZERO-BASE 4-SKILL STUDIO (NGHE - NÓI - ĐỌC - VIẾT CHO NGƯỜI MẤT GỐC)
+// ============================================================================
+const ZERO_BASE_LESSONS = [
+  {
+    id: 0,
+    title: 'Bài 01 (Mất Gốc A0) · Thói Quen Học Tiếng Anh Mỗi Sáng',
+    levelTag: 'BÀI 01 · MẤT GỐC A0 · CẤU TRÚC CỐT LÕI',
+    sentenceEn: 'Every morning I follow a clear schedule.',
+    ipaLine: '/ˈev.ri ˈmɔː.nɪŋ aɪ ˈfɒl.əʊ ə klɪə ˈʃed.juːl/',
+    phoneticVi: '🔊 Đọc nối âm dễ nhớ: "Ép-vơ-ri mo-ninh / ai phó-lầu / ờ khơ-liơ sét-điu."',
+    sentenceVi: 'Mỗi buổi sáng tôi làm theo một lịch trình rõ ràng.',
+    words: [
+      { en: 'Every morning', ipa: '/ˈev.ri ˈmɔː.nɪŋ/', pVi: 'ép-vơ-ri mo-ninh', vi: 'Mỗi buổi sáng', role: 'obj', roleLabel: 'THỜI GIAN' },
+      { en: 'I', ipa: '/aɪ/', pVi: 'ai', vi: 'Tôi (Chủ ngữ)', role: 'subj', roleLabel: 'AI? (CHỦ NGỮ)' },
+      { en: 'follow', ipa: '/ˈfɒl.əʊ/', pVi: 'phó-lầu', vi: 'làm theo', role: 'verb', roleLabel: 'LÀM GÌ? (ĐỘNG TỪ)' },
+      { en: 'a clear', ipa: '/ə klɪə/', pVi: 'ờ khơ-liơ', vi: 'một ... rõ ràng', role: 'obj', roleLabel: 'TÍNH TỪ' },
+      { en: 'schedule', ipa: '/ˈʃed.juːl/', pVi: 'sét-điu', vi: 'lịch trình', role: 'obj', roleLabel: 'CÁI GÌ? (TÂN NGỮ)' }
+    ],
+    listenCloze: {
+      prompt: 'Every morning I follow a clear [ _______ ].',
+      ans: 'schedule',
+      options: ['schedule (lịch trình)', 'habit (thói quen)', 'context (ngữ cảnh)']
+    },
+    chunks: [
+      { step: 'Cụm 1 (Thời gian)', en: 'Every morning', ipa: '/ˈev.ri ˈmɔː.nɪŋ/', pVi: 'Ép-vơ-ri mo-ninh', vi: 'Mỗi buổi sáng' },
+      { step: 'Cụm 2 (Ai + Làm gì)', en: 'I follow', ipa: '/aɪ ˈfɒl.əʊ/', pVi: 'Ai phó-lầu', vi: 'tôi làm theo' },
+      { step: 'Cụm 3 (Cái gì)', en: 'a clear schedule.', ipa: '/ə klɪə ˈʃed.juːl/', pVi: 'ờ khơ-liơ sét-điu', vi: 'một lịch trình rõ ràng.' }
+    ],
+    readPassage: [
+      {
+        subj: 'I', verb: 'wake up', obj: 'early every morning.',
+        vi: 'Tôi thức dậy sớm vào mỗi buổi sáng.'
+      },
+      {
+        subj: 'I', verb: 'follow', obj: 'a clear study schedule.',
+        vi: 'Tôi làm theo một lịch trình học tập rõ ràng.'
+      },
+      {
+        subj: 'This simple habit', verb: 'gives', obj: 'me real confidence.',
+        vi: 'Thói quen đơn giản này mang lại cho tôi sự tự tin thực sự.'
+      }
+    ],
+    readQuiz: {
+      q: '💡 Câu hỏi hiểu bài: Điều gì mang lại sự tự tin (confidence) cho người học trong bài?',
+      opts: ['Thói quen làm theo lịch trình rõ ràng mỗi sáng', 'Học thuộc lòng từ rời rạc không cần câu', 'Thức khuya học không cần nghỉ ngơi'],
+      ans: 0
+    },
+    ladder: [
+      { step: 'BẬC 1 · CÂU LÕI 4 CHỮ', en: 'I follow a schedule.', vi: 'Tôi làm theo một lịch trình.', note: 'Ghép [Ai: I] + [Làm gì: follow] + [Cái gì: a schedule].' },
+      { step: 'BẬC 2 · MỞ RỘNG 7 CHỮ', en: 'Every morning I follow a clear schedule.', vi: 'Mỗi buổi sáng tôi làm theo một lịch trình rõ ràng.', note: 'Thêm thời gian "Every morning" và tính từ "clear".' },
+      { step: 'BẬC 3 · CÂU B1 HOÀN CHỈNH', en: 'Every morning I follow a clear schedule to improve my English.', vi: 'Mỗi sáng tôi theo một lịch trình rõ ràng để cải thiện tiếng Anh.', note: 'Thêm mục đích "to improve my English".' }
+    ],
+    writeTokens: ['Every', 'morning', 'I', 'follow', 'a', 'clear', 'schedule.']
+  },
+  {
+    id: 1,
+    title: 'Bài 02 (Mất Gốc A0) · Đọc To Câu Tiếng Anh Để Nhớ Lâu',
+    levelTag: 'BÀI 02 · MẤT GỐC A0 · PHẢN XẠ PHÁT ÂM',
+    sentenceEn: 'I read short English sentences aloud every day.',
+    ipaLine: '/aɪ riːd ʃɔːt ˈɪŋ.ɡlɪʃ ˈsen.tən.sɪz əˈlaʊd ˈev.ri deɪ/',
+    phoneticVi: '🔊 Đọc nối âm dễ nhớ: "Ai ri-đờ / soót Inh-gờ-lịt / sen-tần-sịt ờ-lao-đờ / ép-vơ-ri đây."',
+    sentenceVi: 'Tôi đọc to các câu tiếng Anh ngắn mỗi ngày.',
+    words: [
+      { en: 'I', ipa: '/aɪ/', pVi: 'ai', vi: 'Tôi', role: 'subj', roleLabel: 'AI? (CHỦ NGỮ)' },
+      { en: 'read', ipa: '/riːd/', pVi: 'ri-đờ', vi: 'đọc', role: 'verb', roleLabel: 'LÀM GÌ? (ĐỘNG TỪ)' },
+      { en: 'short sentences', ipa: '/ʃɔːt ˈsen.tən.sɪz/', pVi: 'soót sen-tần-sịt', vi: 'các câu ngắn', role: 'obj', roleLabel: 'CÁI GÌ? (TÂN NGỮ)' },
+      { en: 'aloud', ipa: '/əˈlaʊd/', pVi: 'ờ-lao-đờ', vi: 'to thành tiếng', role: 'obj', roleLabel: 'CÁCH THỨC' },
+      { en: 'every day', ipa: '/ˈev.ri deɪ/', pVi: 'ép-vơ-ri đây', vi: 'mỗi ngày', role: 'obj', roleLabel: 'THỜI GIAN' }
+    ],
+    listenCloze: {
+      prompt: 'I read short English sentences [ _______ ] every day.',
+      ans: 'aloud',
+      options: ['aloud (to thành tiếng)', 'isolated (rời rạc)', 'early (sớm)']
+    },
+    chunks: [
+      { step: 'Cụm 1 (Ai + Làm gì)', en: 'I read', ipa: '/aɪ riːd/', pVi: 'Ai ri-đờ', vi: 'Tôi đọc' },
+      { step: 'Cụm 2 (Cái gì)', en: 'short English sentences', ipa: '/ʃɔːt ˈɪŋ.ɡlɪʃ ˈsen.tən.sɪz/', pVi: 'soót Inh-gờ-lịt sen-tần-sịt', vi: 'các câu tiếng Anh ngắn' },
+      { step: 'Cụm 3 (Như thế nào)', en: 'aloud every day.', ipa: '/əˈlaʊd ˈev.ri deɪ/', pVi: 'ờ-lao-đờ ép-vơ-ri đây', vi: 'to thành tiếng mỗi ngày.' }
+    ],
+    readPassage: [
+      {
+        subj: 'Many learners', verb: 'memorize', obj: 'isolated words.',
+        vi: 'Nhiều người học chỉ học vẹt các từ rời rạc.'
+      },
+      {
+        subj: 'I', verb: 'read', obj: 'short English sentences aloud every day.',
+        vi: 'Tôi đọc to các câu tiếng Anh ngắn mỗi ngày.'
+      },
+      {
+        subj: 'My mouth muscles', verb: 'adapt', obj: 'to natural English rhythm.',
+        vi: 'Cơ miệng của tôi thích nghi với nhịp điệu tiếng Anh tự nhiên.'
+      }
+    ],
+    readQuiz: {
+      q: '💡 Câu hỏi hiểu bài: Đọc to cả câu tiếng Anh (read sentences aloud) giúp ích gì?',
+      opts: ['Giúp cơ miệng thích nghi với nhịp điệu tự nhiên và nhớ từ trong ngữ cảnh', 'Làm tốn thời gian hơn học từ rời rạc', 'Chỉ dành cho người đã giỏi sẵn'],
+      ans: 0
+    },
+    ladder: [
+      { step: 'BẬC 1 · CÂU LÕI 3 CHỮ', en: 'I read sentences.', vi: 'Tôi đọc các câu văn.', note: 'Ghép [Ai: I] + [Làm gì: read] + [Cái gì: sentences].' },
+      { step: 'BẬC 2 · MỞ RỘNG 6 CHỮ', en: 'I read short English sentences aloud.', vi: 'Tôi đọc to các câu tiếng Anh ngắn.', note: 'Thêm tính từ "short English" và trạng từ "aloud".' },
+      { step: 'BẬC 3 · CÂU HOÀN CHỈNH 8 CHỮ', en: 'I read short English sentences aloud every day.', vi: 'Tôi đọc to các câu tiếng Anh ngắn mỗi ngày.', note: 'Thêm cụm thời gian "every day" ở cuối câu.' }
+    ],
+    writeTokens: ['I', 'read', 'short', 'English', 'sentences', 'aloud', 'every', 'day.']
+  },
+  {
+    id: 2,
+    title: 'Bài 03 (Cơ Bản A1) · Học Từ Vựng Qua Ngữ Cảnh Câu Chuyện',
+    levelTag: 'BÀI 03 · CƠ BẢN A1 · GHI NHỚ TỰ NHIÊN',
+    sentenceEn: 'You should learn new words inside a real context.',
+    ipaLine: '/juː ʃʊd lɜːn njuː wɜːdz ɪnˈsaɪd ə rɪəl ˈkɒn.tekst/',
+    phoneticVi: '🔊 Đọc nối âm dễ nhớ: "Diu sút lơn / niu guộc-đờ / in-sai-đờ ờ ri-ồ con-téc-xt."',
+    sentenceVi: 'Bạn nên học các từ mới bên trong một ngữ cảnh thực tế.',
+    words: [
+      { en: 'You', ipa: '/juː/', pVi: 'diu', vi: 'Bạn', role: 'subj', roleLabel: 'AI? (CHỦ NGỮ)' },
+      { en: 'should learn', ipa: '/ʃʊd lɜːn/', pVi: 'sút lơn', vi: 'nên học', role: 'verb', roleLabel: 'LÀM GÌ? (ĐỘNG TỪ)' },
+      { en: 'new words', ipa: '/njuː wɜːdz/', pVi: 'niu guộc-đờ', vi: 'các từ mới', role: 'obj', roleLabel: 'CÁI GÌ? (TÂN NGỮ)' },
+      { en: 'inside a real context', ipa: '/ɪnˈsaɪd ə rɪəl ˈkɒn.tekst/', pVi: 'in-sai ờ ri-ồ con-téc', vi: 'trong một ngữ cảnh thực tế', role: 'obj', roleLabel: 'Ở ĐÂU?' }
+    ],
+    listenCloze: {
+      prompt: 'You should learn new words inside a real [ _______ ].',
+      ans: 'context',
+      options: ['context (ngữ cảnh)', 'decision (quyết định)', 'instrument (nhạc cụ)']
+    },
+    chunks: [
+      { step: 'Cụm 1 (Ai + Nên làm gì)', en: 'You should learn', ipa: '/juː ʃʊd lɜːn/', pVi: 'Diu sút lơn', vi: 'Bạn nên học' },
+      { step: 'Cụm 2 (Cái gì)', en: 'new words', ipa: '/njuː wɜːdz/', pVi: 'niu guộc-đờ', vi: 'các từ mới' },
+      { step: 'Cụm 3 (Ở đâu)', en: 'inside a real context.', ipa: '/ɪnˈsaɪd ə rɪəl ˈkɒn.tekst/', pVi: 'in-sai ờ ri-ồ con-téc', vi: 'trong một ngữ cảnh thực tế.' }
+    ],
+    readPassage: [
+      {
+        subj: 'Human memory', verb: 'works', obj: 'best with real stories.',
+        vi: 'Trí nhớ con người hoạt động tốt nhất với các câu chuyện thật.'
+      },
+      {
+        subj: 'You', verb: 'should learn', obj: 'new words inside a real context.',
+        vi: 'Bạn nên học các từ mới bên trong một ngữ cảnh thực tế.'
+      },
+      {
+        subj: 'Your brain', verb: 'will remember', obj: 'the meaning naturally.',
+        vi: 'Não của bạn sẽ ghi nhớ ý nghĩa một cách tự nhiên.'
+      }
+    ],
+    readQuiz: {
+      q: '💡 Câu hỏi hiểu bài: Trí nhớ con người hoạt động tốt nhất khi nào?',
+      opts: ['Khi từ mới được đặt trong câu chuyện và ngữ cảnh thực tế', 'Khi chỉ chép một từ đơn lẻ 100 lần', 'Khi không bao giờ nghe phát âm'],
+      ans: 0
+    },
+    ladder: [
+      { step: 'BẬC 1 · CÂU LÕI 4 CHỮ', en: 'You learn new words.', vi: 'Bạn học các từ mới.', note: 'Câu khẳng định đơn giản nhất.' },
+      { step: 'BẬC 2 · THÊM LỜI KHUYÊN SHOULD', en: 'You should learn new words.', vi: 'Bạn nên học các từ mới.', note: 'Thêm "should" (nên) trước động từ nguyên mẫu "learn".' },
+      { step: 'BẬC 3 · CÂU HOÀN CHỈNH 9 CHỮ', en: 'You should learn new words inside a real context.', vi: 'Bạn nên học từ mới bên trong một ngữ cảnh thực tế.', note: 'Thêm cụm giới từ chỉ nơi chốn/ngữ cảnh.' }
+    ],
+    writeTokens: ['You', 'should', 'learn', 'new', 'words', 'inside', 'a', 'real', 'context.']
+  },
+  {
+    id: 3,
+    title: 'Bài 04 (Giao Tiếp A2) · Luyện Tập Mỗi Ngày Xây Dựng Sự Tự Tin',
+    levelTag: 'BÀI 04 · GIAO TIẾP A2 · HIỆN TẠI HOÀN THÀNH',
+    sentenceEn: 'Daily practice builds strong speaking confidence.',
+    ipaLine: '/ˈdeɪ.li ˈpræk.tɪs bɪldz strɒŋ ˈspiː.kɪŋ ˈkɒn.fɪ.dəns/',
+    phoneticVi: '🔊 Đọc nối âm dễ nhớ: "Đây-li pờ-rác-tịt / biu-đờ-z / sờ-trong sờ-pi-kinh con-phi-đần-s."',
+    sentenceVi: 'Thực hành hàng ngày xây dựng sự tự tin giao tiếp vững chắc.',
+    words: [
+      { en: 'Daily practice', ipa: '/ˈdeɪ.li ˈpræk.tɪs/', pVi: 'đây-li pờ-rác-tịt', vi: 'Thực hành hàng ngày', role: 'subj', roleLabel: 'CÁI GÌ? (CHỦ NGỮ)' },
+      { en: 'builds', ipa: '/bɪldz/', pVi: 'biu-đờ-z', vi: 'xây dựng, tạo nên', role: 'verb', roleLabel: 'LÀM GÌ? (ĐỘNG TỪ)' },
+      { en: 'strong speaking confidence', ipa: '/strɒŋ ˈspiː.kɪŋ ˈkɒn.fɪ.dəns/', pVi: 'sờ-trong sờ-pi-kinh con-phi-đần-s', vi: 'sự tự tin nói vững chắc', role: 'obj', roleLabel: 'KẾT QUẢ (TÂN NGỮ)' }
+    ],
+    listenCloze: {
+      prompt: 'Daily practice builds strong speaking [ _______ ].',
+      ans: 'confidence',
+      options: ['confidence (sự tự tin)', 'exhaustion (sự kiệt sức)', 'interference (sự nhiễu)']
+    },
+    chunks: [
+      { step: 'Cụm 1 (Chủ ngữ)', en: 'Daily practice', ipa: '/ˈdeɪ.li ˈpræk.tɪs/', pVi: 'Đây-li pờ-rác-tịt', vi: 'Thực hành hàng ngày' },
+      { step: 'Cụm 2 (Động từ)', en: 'builds', ipa: '/bɪldz/', pVi: 'biu-đờ-z', vi: 'xây dựng nên' },
+      { step: 'Cụm 3 (Tân ngữ)', en: 'strong speaking confidence.', ipa: '/strɒŋ ˈspiː.kɪŋ ˈkɒn.fɪ.dəns/', pVi: 'sờ-trong sờ-pi-kinh con-phi-đần-s', vi: 'sự tự tin nói vững chắc.' }
+    ],
+    readPassage: [
+      {
+        subj: 'Daily practice', verb: 'builds', obj: 'strong speaking confidence.',
+        vi: 'Thực hành hàng ngày xây dựng sự tự tin nói vững chắc.'
+      },
+      {
+        subj: 'Focused learners', verb: 'can achieve', obj: 'B1 fluency in twenty days.',
+        vi: 'Những người học tập trung có thể đạt độ trôi chảy B1 trong 20 ngày.'
+      },
+      {
+        subj: 'Mastering English', verb: 'opens', obj: 'global career opportunities.',
+        vi: 'Làm chủ tiếng Anh mở ra các cơ hội nghề nghiệp toàn cầu.'
+      }
+    ],
+    readQuiz: {
+      q: '💡 Câu hỏi hiểu bài: Việc làm chủ tiếng Anh (Mastering English) mở ra điều gì?',
+      opts: ['Các cơ hội nghề nghiệp toàn cầu (global career opportunities)', 'Chỉ giúp đọc sách ngữ pháp', 'Không thay đổi gì'],
+      ans: 0
+    },
+    ladder: [
+      { step: 'BẬC 1 · CÂU LÕI 3 CHỮ', en: 'Practice builds confidence.', vi: 'Thực hành tạo nên sự tự tin.', note: 'Chủ ngữ số ít "Practice" đi với động từ thêm -s "builds".' },
+      { step: 'BẬC 2 · MỞ RỘNG 5 CHỮ', en: 'Daily practice builds speaking confidence.', vi: 'Thực hành hàng ngày tạo nên sự tự tin nói.', note: 'Thêm tính từ "Daily" và "speaking".' },
+      { step: 'BẬC 3 · CÂU HOÀN CHỈNH 6 CHỮ', en: 'Daily practice builds strong speaking confidence.', vi: 'Thực hành hàng ngày xây dựng sự tự tin giao tiếp vững chắc.', note: 'Câu khẩu hiệu chuẩn mực và súc tích.' }
+    ],
+    writeTokens: ['Daily', 'practice', 'builds', 'strong', 'speaking', 'confidence.']
+  },
+  {
+    id: 4,
+    title: 'Bài 05 (Độc Lập B1) · Ôn Ghi Chú Gốc Trước Khi Dùng Bản Tóm Tắt AI',
+    levelTag: 'BÀI 05 · ĐỘC LẬP B1 · TƯ DUY HỌC THUẬT',
+    sentenceEn: 'Reviewing original notes helps students understand grammar deeply.',
+    ipaLine: '/rɪˈvjuː.ɪŋ əˈrɪdʒ.ən.əl nəʊts helps ˈstjuː.dənts ˌʌn.dəˈstænd ˈɡræm.ər ˈdiːp.li/',
+    phoneticVi: '🔊 Đọc nối âm dễ nhớ: "Ri-viu-inh ờ-ri-gi-nồ nốt-s / hép-s sờ-tiu-đần-s / ăn-đơ-sờ-tan gờ-ram-mờ đíp-li."',
+    sentenceVi: 'Việc ôn lại ghi chú gốc giúp sinh viên hiểu sâu ngữ pháp.',
+    words: [
+      { en: 'Reviewing original notes', ipa: '/rɪˈvjuː.ɪŋ əˈrɪdʒ.ən.əl nəʊts/', pVi: 'ri-viu-inh ờ-ri-gi-nồ nốt-s', vi: 'Việc ôn lại ghi chú gốc', role: 'subj', roleLabel: 'VIỆC GÌ? (CHỦ NGỮ V-ING)' },
+      { en: 'helps', ipa: '/helps/', pVi: 'hép-s', vi: 'giúp cho', role: 'verb', roleLabel: 'LÀM GÌ? (ĐỘNG TỪ)' },
+      { en: 'students', ipa: '/ˈstjuː.dənts/', pVi: 'sờ-tiu-đần-s', vi: 'các sinh viên', role: 'obj', roleLabel: 'AI? (TÂN NGỮ)' },
+      { en: 'understand grammar deeply', ipa: '/ˌʌn.dəˈstænd ˈɡræm.ər ˈdiːp.li/', pVi: 'ăn-đơ-sờ-tan gờ-ram-mờ đíp-li', vi: 'hiểu ngữ pháp một cách sâu sắc', role: 'obj', roleLabel: 'KẾT QUẢ' }
+    ],
+    listenCloze: {
+      prompt: 'Reviewing [ _______ ] notes helps students understand grammar deeply.',
+      ans: 'original',
+      options: ['original (nguyên bản, gốc)', 'isolated (rời rạc)', 'exhausted (kiệt sức)']
+    },
+    chunks: [
+      { step: 'Cụm 1 (Chủ ngữ V-ing)', en: 'Reviewing original notes', ipa: '/rɪˈvjuː.ɪŋ əˈrɪdʒ.ən.əl nəʊts/', pVi: 'Ri-viu-inh ờ-ri-gi-nồ nốt-s', vi: 'Việc ôn lại ghi chú gốc' },
+      { step: 'Cụm 2 (Động từ + Tân ngữ)', en: 'helps students', ipa: '/helps ˈstjuː.dənts/', pVi: 'hép-s sờ-tiu-đần-s', vi: 'giúp các sinh viên' },
+      { step: 'Cụm 3 (Mục tiêu)', en: 'understand grammar deeply.', ipa: '/ˌʌn.dəˈstænd ˈɡræm.ər ˈdiːp.li/', pVi: 'ăn-đơ-sờ-tan gờ-ram-mờ đíp-li', vi: 'hiểu sâu ngữ pháp.' }
+    ],
+    readPassage: [
+      {
+        subj: 'Automated AI summaries', verb: 'save', obj: 'study time for learners.',
+        vi: 'Các bản tóm tắt AI tự động giúp tiết kiệm thời gian học tập.'
+      },
+      {
+        subj: 'However, short summaries', verb: 'may overlook', obj: 'crucial grammar details.',
+        vi: 'Tuy nhiên, các bản tóm tắt ngắn có thể bỏ sót chi tiết ngữ pháp quan trọng.'
+      },
+      {
+        subj: 'Reviewing original notes', verb: 'helps', obj: 'students understand grammar deeply.',
+        vi: 'Việc ôn lại ghi chú gốc giúp sinh viên hiểu sâu ngữ pháp.'
+      }
+    ],
+    readQuiz: {
+      q: '💡 Câu hỏi hiểu bài: Tại sao không nên chỉ đọc mỗi bản tóm tắt ngắn của AI?',
+      opts: ['Vì bản tóm tắt ngắn có thể bỏ sót (overlook) các chi tiết ngữ pháp quan trọng', 'Vì AI không biết tiếng Anh', 'Vì ghi chú gốc ngắn hơn tóm tắt'],
+      ans: 0
+    },
+    ladder: [
+      { step: 'BẬC 1 · CÂU LÕI 4 CHỮ', en: 'Reviewing notes helps students.', vi: 'Việc ôn ghi chú giúp sinh viên.', note: 'Dùng V-ing ("Reviewing notes") làm chủ ngữ số ít -> động từ "helps".' },
+      { step: 'BẬC 2 · MỞ RỘNG 6 CHỮ', en: 'Reviewing original notes helps students understand.', vi: 'Việc ôn ghi chú gốc giúp sinh viên hiểu bài.', note: 'Cấu trúc "help + somebody + Verb nguyên mẫu".' },
+      { step: 'BẬC 3 · CÂU B1+ HOÀN CHỈNH', en: 'Reviewing original notes helps students understand grammar deeply.', vi: 'Việc ôn lại ghi chú gốc giúp sinh viên hiểu sâu ngữ pháp.', note: 'Câu B1+ chuẩn mực dùng trong cả Speaking và Writing.' }
+    ],
+    writeTokens: ['Reviewing', 'original', 'notes', 'helps', 'students', 'understand', 'grammar', 'deeply.']
+  }
+];
+
+let currentZeroLessonIdx = 0;
+let currentZeroBuiltWords = [];
+let currentZeroBankWords = [];
+
+function initZeroBaseStudio() {
+  const sel = document.getElementById('zeroLessonSelect');
+  if (!sel) return;
+  sel.innerHTML = ZERO_BASE_LESSONS.map((les, idx) =>
+    `<option value="${idx}">${escapeHtml(les.title)}</option>`
+  ).join('');
+  selectZeroBaseLesson(0);
+}
+
+window.switchZeroSkillTab = function(tabId) {
+  ['listen', 'speak', 'read', 'write'].forEach(t => {
+    const btn = document.getElementById('zeroTab-' + t);
+    const pane = document.getElementById('zeroPane-' + t);
+    if (btn) btn.classList.toggle('active', t === tabId);
+    if (pane) pane.classList.toggle('is-active', t === tabId);
+  });
+};
+
+window.selectZeroBaseLesson = function(idx) {
+  currentZeroLessonIdx = parseInt(idx, 10) || 0;
+  const les = ZERO_BASE_LESSONS[currentZeroLessonIdx] || ZERO_BASE_LESSONS[0];
+  const sel = document.getElementById('zeroLessonSelect');
+  if (sel) sel.value = String(currentZeroLessonIdx);
+
+  // 1. Render Listening Step
+  document.getElementById('zeroListenLevelTag').textContent = les.levelTag;
+  document.getElementById('zeroListenIpaLine').textContent = les.ipaLine;
+  document.getElementById('zeroListenSentenceEn').textContent = les.sentenceEn;
+  document.getElementById('zeroListenPhoneticVi').textContent = les.phoneticVi;
+  document.getElementById('zeroListenSentenceVi').textContent = '🇻🇳 Nghĩa câu: ' + les.sentenceVi;
+
+  const stripEl = document.getElementById('zeroWordStripGrid');
+  stripEl.innerHTML = les.words.map((w) =>
+    `<div class="word-breakdown-card" onclick="speakText('${escapeHtml(w.en.replace(/'/g, ''))}', 0.75)">` +
+      `<span class="wb-role ${w.role}">${escapeHtml(w.roleLabel)}</span>` +
+      `<div class="wb-en">${escapeHtml(w.en)}</div>` +
+      `<div class="wb-ipa">${escapeHtml(w.ipa)}</div>` +
+      `<div class="wb-phonetic-vi">Đọc dễ nhớ: "${escapeHtml(w.pVi)}"</div>` +
+      `<div class="wb-vi">🇻🇳 ${escapeHtml(w.vi)}</div>` +
+      `<small style="font-size:11.5px;color:var(--accent-primary);font-weight:700;margin-top:4px;">🔊 Bấm để nghe từ này</small>` +
+    `</div>`
+  ).join('');
+
+  document.getElementById('zeroListenClozePrompt').textContent = les.listenCloze.prompt;
+  const lChoices = document.getElementById('zeroListenChoicesRow');
+  lChoices.innerHTML = les.listenCloze.options.map((opt) => {
+    const cleanWord = opt.split(' ')[0];
+    return `<button type="button" class="blitz-opt-btn" style="font-size:16px;padding:12px 18px;" onclick="checkZeroListenQuiz('${escapeHtml(cleanWord)}')">${escapeHtml(opt)}</button>`;
+  }).join('');
+  document.getElementById('zeroListenQuizFeedback').style.display = 'none';
+
+  // 2. Render Speaking Step (3 Chunks)
+  const chunksEl = document.getElementById('zeroSpeakChunksGrid');
+  chunksEl.innerHTML = les.chunks.map((c, cIdx) =>
+    `<div class="chunk-card">` +
+      `<div>` +
+        `<span class="fc-cefr-badge" style="font-size:11.5px;">BƯỚC ${cIdx + 1}: ${escapeHtml(c.step)}</span>` +
+        `<div style="font-family:var(--font-serif);font-size:26px;font-weight:700;color:var(--text-primary);margin:8px 0 4px;">"${escapeHtml(c.en)}"</div>` +
+        `<div style="font-family:var(--font-mono);font-size:13.5px;color:var(--accent-primary);">${escapeHtml(c.ipa)}</div>` +
+        `<div style="font-size:14px;color:#d97706;font-weight:700;margin-top:4px;">Đọc bồi: "${escapeHtml(c.pVi)}"</div>` +
+        `<div style="font-size:15px;color:var(--text-secondary);font-weight:600;margin-top:2px;">🇻🇳 ${escapeHtml(c.vi)}</div>` +
+      `</div>` +
+      `<div style="display:flex;gap:8px;margin-top:6px;">` +
+        `<button type="button" class="timer-btn primary" style="flex:1;padding:10px;font-size:13.5px;" onclick="speakText('${escapeHtml(c.en.replace(/'/g, ''))}', 0.72)">🐢 Nghe Chậm</button>` +
+        `<button type="button" class="pill-btn" style="padding:10px;font-size:13.5px;" onclick="speakText('${escapeHtml(c.en.replace(/'/g, ''))}', 0.98)">🔊 Chuẩn</button>` +
+      `</div>` +
+    `</div>`
+  ).join('');
+
+  document.getElementById('zeroSpeakTargetFull').textContent = les.sentenceEn;
+  document.getElementById('zeroSpeakManualInput').value = '';
+  document.getElementById('zeroSpeakScoreBadge').textContent = 'Sẵn sàng chấm điểm';
+  document.getElementById('zeroSpeakDiffBox').textContent = 'Tập nói 3 cụm phía trên trước, sau đó bấm Thu âm hoặc gõ câu vừa đọc để kiểm tra.';
+
+  // 3. Render Color-Coded SVO Reading Step
+  const readBox = document.getElementById('zeroReadColorSentences');
+  readBox.innerHTML = les.readPassage.map((row, rIdx) => {
+    const fullEn = `${row.subj} ${row.verb} ${row.obj}`;
+    return (
+      `<div style="padding:18px 22px;border-radius:16px;background:#ffffff;border:2px solid var(--border-light);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;">` +
+        `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">` +
+          `<div style="font-size:22px;font-weight:700;line-height:1.6;">` +
+            `<span style="background:#dbeafe;color:#1e40af;padding:4px 10px;border-radius:8px;margin-right:6px;" title="Chủ ngữ (Ai/Cái gì)">${escapeHtml(row.subj)}</span>` +
+            `<span style="background:#d1fae5;color:#065f46;padding:4px 10px;border-radius:8px;margin-right:6px;" title="Động từ (Làm gì)">${escapeHtml(row.verb)}</span>` +
+            `<span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:8px;" title="Tân ngữ / Thời gian">${escapeHtml(row.obj)}</span>` +
+          `</div>` +
+          `<button type="button" class="audio-pill-btn" onclick="speakText('${escapeHtml(fullEn.replace(/'/g, ''))}', 0.82)">🔊 Nghe Câu ${rIdx + 1}</button>` +
+        `</div>` +
+        `<div style="font-size:16px;color:var(--text-secondary);font-weight:600;">🇻🇳 Dịch sát nghĩa: ${escapeHtml(row.vi)}</div>` +
+      `</div>`
+    );
+  }).join('');
+
+  document.getElementById('zeroReadQuestionText').textContent = les.readQuiz.q;
+  document.getElementById('zeroReadOptionsRow').innerHTML = les.readQuiz.opts.map((opt, oIdx) =>
+    `<button type="button" class="blitz-opt-btn" style="font-size:15.5px;padding:12px 16px;" onclick="checkZeroReadQuiz(${oIdx})">${escapeHtml(opt)}</button>`
+  ).join('');
+  document.getElementById('zeroReadQuizFeedback').style.display = 'none';
+
+  // 4. Render 3-Step Guided Writing Ladder
+  const ladderEl = document.getElementById('zeroWriteLadderGrid');
+  ladderEl.innerHTML = les.ladder.map((st, sIdx) =>
+    `<div class="ladder-step-box ${sIdx === 2 ? 'active' : ''}">` +
+      `<span class="fc-cefr-badge" style="align-self:flex-start;font-size:11.5px;">${escapeHtml(st.step)}</span>` +
+      `<div style="font-family:var(--font-serif);font-size:21px;font-weight:700;color:var(--text-primary);margin-top:4px;">"${escapeHtml(st.en)}"</div>` +
+      `<div style="font-size:14.5px;color:var(--accent-emerald);font-weight:700;">🇻🇳 ${escapeHtml(st.vi)}</div>` +
+      `<div style="font-size:13.5px;color:var(--text-secondary);">💡 ${escapeHtml(st.note)}</div>` +
+      `<button type="button" class="audio-pill-btn" style="align-self:flex-start;margin-top:4px;" onclick="speakText('${escapeHtml(st.en.replace(/'/g, ''))}', 0.85)">🔊 Nghe Bậc ${sIdx + 1}</button>` +
+    `</div>`
+  ).join('');
+
+  document.getElementById('zeroWritePromptVi').textContent = `🇻🇳 Đề bài dịch Việt → Anh: "${les.sentenceVi}"`;
+  resetZeroBaseWriting();
+};
+
+window.nextZeroBaseLesson = function() {
+  const nextIdx = (currentZeroLessonIdx + 1) % ZERO_BASE_LESSONS.length;
+  selectZeroBaseLesson(nextIdx);
+  switchZeroSkillTab('listen');
+};
+
+window.speakZeroBaseSentence = function(rate) {
+  const les = ZERO_BASE_LESSONS[currentZeroLessonIdx] || ZERO_BASE_LESSONS[0];
+  speakText(les.sentenceEn, rate || 0.85);
+};
+
+window.checkZeroListenQuiz = function(chosenWord) {
+  const les = ZERO_BASE_LESSONS[currentZeroLessonIdx] || ZERO_BASE_LESSONS[0];
+  const fb = document.getElementById('zeroListenQuizFeedback');
+  fb.style.display = 'block';
+  if (chosenWord.toLowerCase() === les.listenCloze.ans.toLowerCase()) {
+    fb.style.color = '#059669';
+    fb.textContent = `✓ Tuyệt vời! Từ cần điền chính là "${les.listenCloze.ans}". Bạn đã bắt đúng âm của từ này (+15 XP)!`;
+    appState.gameStats.xp = (appState.gameStats.xp || 0) + 15;
+    saveAppState();
+    updateGameStatsUi();
+    speakText(les.sentenceEn, 0.9);
+  } else {
+    fb.style.color = '#d97706';
+    fb.textContent = `⚠️ Gần đúng rồi! Hãy bấm "🔊 Nghe Lại Câu" và chọn từ "${les.listenCloze.ans}".`;
+  }
+};
+
+window.gradeZeroBaseSpeaking = function(spokenRaw) {
+  const les = ZERO_BASE_LESSONS[currentZeroLessonIdx] || ZERO_BASE_LESSONS[0];
+  const targetWords = les.sentenceEn.split(/\s+/);
+  const spokenSet = {};
+  String(spokenRaw || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .forEach(w => { spokenSet[w] = true; });
+
+  let matched = 0;
+  const html = targetWords.map(w => {
+    const clean = w.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (spokenSet[clean]) {
+      matched++;
+      return `<span style="background:#d1fae5;color:#065f46;padding:3px 10px;border-radius:8px;font-weight:800;margin-right:6px;display:inline-block;">✓ ${escapeHtml(w)}</span>`;
+    }
+    return `<span style="background:#fef3c7;color:#92400e;padding:3px 10px;border-radius:8px;font-weight:700;margin-right:6px;display:inline-block;">${escapeHtml(w)}</span>`;
+  }).join(' ');
+
+  const pct = Math.round((matched / Math.max(1, targetWords.length)) * 100);
+  document.getElementById('zeroSpeakScoreBadge').textContent = `Độ khớp: ${pct}% (${matched}/${targetWords.length} chữ)`;
+  document.getElementById('zeroSpeakDiffBox').innerHTML = html;
+};
+
+window.startZeroBaseMicRecognition = function() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const les = ZERO_BASE_LESSONS[currentZeroLessonIdx] || ZERO_BASE_LESSONS[0];
+  if (!SR) {
+    document.getElementById('zeroSpeakManualInput').value = les.sentenceEn;
+    gradeZeroBaseSpeaking(les.sentenceEn);
+    return;
+  }
+  try {
+    const rec = new SR();
+    rec.lang = 'en-US';
+    const btn = document.getElementById('zeroSpeakMicBtn');
+    btn.textContent = '🔴 Đang nghe giọng của bạn...';
+    rec.onresult = (ev) => {
+      const txt = ev.results[0][0].transcript;
+      document.getElementById('zeroSpeakManualInput').value = txt;
+      gradeZeroBaseSpeaking(txt);
+      btn.textContent = '🎙️ Bấm Thu Âm Giọng Đọc Của Bạn';
+    };
+    rec.onerror = () => { btn.textContent = '🎙️ Bấm Thu Âm Giọng Đọc Của Bạn'; };
+    rec.onend = () => { btn.textContent = '🎙️ Bấm Thu Âm Giọng Đọc Của Bạn'; };
+    rec.start();
+  } catch (e) {}
+};
+
+window.checkZeroReadQuiz = function(optIdx) {
+  const les = ZERO_BASE_LESSONS[currentZeroLessonIdx] || ZERO_BASE_LESSONS[0];
+  const fb = document.getElementById('zeroReadQuizFeedback');
+  fb.style.display = 'block';
+  if (optIdx === les.readQuiz.ans) {
+    fb.style.color = '#059669';
+    fb.textContent = '✓ Chính xác 100%! Bạn đã nắm chắc ý nghĩa của đoạn văn phân màu (+15 XP). Hãy bấm "Sang Bước 4: Tập Viết →"!';
+    appState.gameStats.xp = (appState.gameStats.xp || 0) + 15;
+    saveAppState();
+    updateGameStatsUi();
+  } else {
+    fb.style.color = '#d97706';
+    fb.textContent = '⚠️ Chưa chính xác. Hãy nhìn lại câu phân màu thứ 2 và thứ 3 ở trên nhé!';
+  }
+};
+
+window.resetZeroBaseWriting = function() {
+  const les = ZERO_BASE_LESSONS[currentZeroLessonIdx] || ZERO_BASE_LESSONS[0];
+  currentZeroBuiltWords = [];
+  currentZeroBankWords = les.writeTokens.map((w, i) => ({ w, id: i })).sort((a, b) => a.w.localeCompare(b.w));
+  document.getElementById('zeroWriteManualInput').value = '';
+  document.getElementById('zeroWriteFeedbackBox').style.display = 'none';
+  renderZeroWriteChips();
+};
+
+function renderZeroWriteChips() {
+  const builtEl = document.getElementById('zeroWriteBuiltRow');
+  const bankEl = document.getElementById('zeroWriteBankRow');
+  if (!builtEl || !bankEl) return;
+
+  builtEl.innerHTML = currentZeroBuiltWords.length === 0
+    ? `<span style="font-size:15px;color:var(--text-muted);margin:auto 6px;">Bấm vào các thẻ từ bên dưới theo đúng trật tự: [Ai] + [Làm gì] + [Cái gì]...</span>`
+    : currentZeroBuiltWords.map((item, idx) =>
+        `<button type="button" class="word-chip-btn" onclick="removeZeroBuiltChip(${idx})">${escapeHtml(item.w)}</button>`
+      ).join('');
+
+  bankEl.innerHTML = currentZeroBankWords.map((item, idx) =>
+    `<button type="button" class="word-chip-btn" onclick="pickZeroBankChip(${idx})">${escapeHtml(item.w)}</button>`
+  ).join('');
+}
+
+window.pickZeroBankChip = function(idx) {
+  const item = currentZeroBankWords.splice(idx, 1)[0];
+  if (item) {
+    currentZeroBuiltWords.push(item);
+    document.getElementById('zeroWriteManualInput').value = currentZeroBuiltWords.map(x => x.w).join(' ');
+    renderZeroWriteChips();
+  }
+};
+
+window.removeZeroBuiltChip = function(idx) {
+  const item = currentZeroBuiltWords.splice(idx, 1)[0];
+  if (item) {
+    currentZeroBankWords.push(item);
+    document.getElementById('zeroWriteManualInput').value = currentZeroBuiltWords.map(x => x.w).join(' ');
+    renderZeroWriteChips();
+  }
+};
+
+window.checkZeroBaseWriting = function() {
+  const les = ZERO_BASE_LESSONS[currentZeroLessonIdx] || ZERO_BASE_LESSONS[0];
+  const typed = document.getElementById('zeroWriteManualInput').value.trim();
+  const candidate = typed || currentZeroBuiltWords.map(x => x.w).join(' ');
+  const target = les.sentenceEn.trim();
+  const box = document.getElementById('zeroWriteFeedbackBox');
+  box.style.display = 'block';
+
+  const normCandidate = candidate.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+  const normTarget = target.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+
+  if (normCandidate === normTarget) {
+    box.style.background = 'var(--accent-emerald-soft)';
+    box.style.color = '#065f46';
+    box.innerHTML =
+      `<strong>🎉 Tuyệt vời! Bạn đã tự viết đúng 100% câu hoàn chỉnh (+30 XP):</strong><br>` +
+      `<span style="font-size:20px;font-weight:800;">"${escapeHtml(target)}"</span><br>` +
+      `<span>🇻🇳 ${escapeHtml(les.sentenceVi)}</span>`;
+    appState.gameStats.xp = (appState.gameStats.xp || 0) + 30;
+    saveAppState();
+    updateGameStatsUi();
+    speakText(target, 0.92);
+  } else {
+    box.style.background = 'var(--accent-amber-soft)';
+    box.style.color = '#92400e';
+    box.innerHTML =
+      `<strong>💡 Gợi ý sửa từng chữ cho bạn:</strong><br>` +
+      `• Câu bạn viết: <em>"${escapeHtml(candidate || '...')}"</em><br>` +
+      `• Câu chuẩn cần viết: <strong>"${escapeHtml(target)}"</strong>`;
+  }
+};
+
+// ============================================================================
 // INITIALIZE APPLICATION ON STARTUP
 // ============================================================================
 loadAppState();
+initZeroBaseStudio();
 renderTwentyDaysCommandCenter();
 renderCurrentFsrsCard();
 initLutePassagesSelect();
