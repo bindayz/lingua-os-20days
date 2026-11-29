@@ -57,6 +57,21 @@
   padding: 0;
 }
 
+input, select, textarea, button {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.command-grid > *,
+.grammar-grid > *,
+.fsrs-layout > *,
+.lute-grid > *,
+.shadow-grid > *,
+.ai-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 body {
   font-family: var(--font-sans);
   font-size: 16px;
@@ -1396,8 +1411,25 @@ body {
     padding-left: 12px;
     padding-right: 12px;
   }
-  .card {
-    padding: 18px 16px;
+  .card,
+  .zero-hero-bar,
+  .hero-banner,
+  .flashcard-stage,
+  .lute-passage-box {
+    padding: 16px 14px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .zero-hero-bar > div {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .fc-word {
+    font-size: 32px;
+  }
+  .timer-presets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .module-nav,
   .skill-steps-nav {
@@ -1762,8 +1794,9 @@ body {
               CÁCH 2 — Hoặc tự gõ cả câu tiếng Anh bằng bàn phím để rèn phản xạ viết thực tế:
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <input type="text" id="zeroWriteManualInput" placeholder="Gõ câu tiếng Anh của bạn vào đây..." style="flex:1;min-width:260px;padding:13px 16px;border:2px solid var(--border-strong);border-radius:12px;font-size:16.5px;font-weight:600;" onkeydown="if(event.key==='Enter')checkZeroBaseWriting()">
+              <input type="text" id="zeroWriteManualInput" placeholder="Gõ câu tiếng Anh của bạn vào đây..." style="flex:1;min-width:220px;padding:13px 16px;border:2px solid var(--border-strong);border-radius:12px;font-size:16.5px;font-weight:600;" onkeydown="if(event.key==='Enter')checkZeroBaseWriting()">
               <button type="button" class="timer-btn primary" style="font-size:15.5px;padding:12px 22px;" onclick="checkZeroBaseWriting()">✓ Chấm Bài Viết Từng Chữ</button>
+              <button type="button" class="pill-btn" onclick="hintNextZeroBaseWord()">💡 Gợi Ý Từ Tiếp Theo</button>
               <button type="button" class="pill-btn" onclick="resetZeroBaseWriting()">↺ Xếp Lại Từ Đầu</button>
             </div>
           </div>
@@ -5015,25 +5048,45 @@ window.startAiVoiceInput = function() {
 // ============================================================================
 // 18-RULE MORPHOSYNTACTIC GRAMMAR PARSER & KENDALL'S TAU / LCS WRITING ANALYZER
 // ============================================================================
+function inflect3rdPersonSingular(verb) {
+  const v = String(verb || '').toLowerCase();
+  if (v === 'have') return 'has';
+  if (v === 'do') return 'does';
+  if (v === 'go') return 'goes';
+  if (/[^aeiou]y$/.test(v)) return v.slice(0, -1) + 'ies';
+  if (/(s|sh|ch|x|z)$/.test(v)) return v + 'es';
+  return v + 's';
+}
+
+function inflectGerundIng(verb) {
+  const v = String(verb || '').toLowerCase();
+  if (/[^e]e$/.test(v)) return v.slice(0, -1) + 'ing';
+  return v + 'ing';
+}
+
 const MORPHOSYNTAX_18_RULES = [
   { id: 'R01', re: /\bwant\s+(get|learn|speak|study|go|work|have|make|be)\b/i, fix: 'want to $1', msg: 'Thiếu giới từ nguyên mẫu "to" sau động từ "want" ("want + V" → "want to + V").' },
   { id: 'R02', re: /\bdecide\s+(get|learn|speak|study|go|start)\b/i, fix: 'decide to $1', msg: 'Sau "decide" phải dùng động từ nguyên mẫu có "to" ("decide to + V").' },
-  { id: 'R03', re: /\b(I|we|they|you)\s+is\b/i, fix: '$1 are', msg: 'Sai hòa hợp Chủ ngữ – Động từ To Be ("I am" / "You/We/They are").' },
-  { id: 'R04', re: /\b(he|she|it)\s+(have|do|study|follow|work|learn|make)\b/i, fix: '$1 $2s', msg: 'Chủ ngữ ngôi thứ 3 số ít (He/She/It) ở Hiện tại đơn phải chia động từ thêm -s/-es (has/does/studies/follows).' },
-  { id: 'R05', re: /\bI\s+(very|so|really)\s+(happy|busy|tired|ready|confident)\b/i, fix: 'I am $1 $2', msg: 'Lỗi kinh điển của người Việt: Thiếu động từ "to be" (am/is/are) khi nối Chủ ngữ với Tính từ ("I very busy" → "I am very busy").' },
+  { id: 'R03', re: /\b(I|we|they|you)\s+is\b/i, fix: (_, p1) => (p1.toLowerCase() === 'i' ? 'I am' : `${p1} are`), msg: 'Sai hòa hợp Chủ ngữ – Động từ To Be ("I am" / "You/We/They are").' },
+  { id: 'R04', re: /\b(he|she|it)\s+(have|do|study|follow|work|learn|make)\b/i, fix: (_, subj, v) => `${subj} ${inflect3rdPersonSingular(v)}`, msg: 'Chủ ngữ ngôi thứ 3 số ít (He/She/It) ở Hiện tại đơn phải chia động từ thêm -s/-es (has/does/studies/follows).' },
+  { id: 'R05', re: /\b(I|he|she|it|we|they|you)\s+(still\s+)?(very|so|really)\s+(happy|busy|tired|ready|confident)\b/i, fix: (_, subj, advOpt, deg, adj) => {
+      const sLow = subj.toLowerCase();
+      const be = sLow === 'i' ? 'am' : (['he', 'she', 'it'].includes(sLow) ? 'is' : 'are');
+      return `${subj} ${be} ${advOpt || ''}${deg} ${adj}`;
+    }, msg: 'Lỗi kinh điển của người Việt: Thiếu động từ "to be" (am/is/are) khi nối Chủ ngữ với Tính từ ("he still very tired" → "he is still very tired").' },
   { id: 'R06', re: /\b(can|should|must|will|might)\s+to\s+(\w+)\b/i, fix: '$1 $2', msg: 'Sau Động từ khuyết thiếu (can/should/must/will) là động từ nguyên mẫu KHÔNG có "to".' },
-  { id: 'R07', re: /\b(can|should|must|will)\s+(speaks|learns|studies|works|goes|helps)\b/i, fix: '$1 speak', msg: 'Sau Động từ khuyết thiếu (Modal Verb), động từ giữ nguyên mẫu, không thêm -s.' },
+  { id: 'R07', re: /\b(can|should|must|will)\s+(speaks|learns|studies|works|goes|helps)\b/i, fix: (_, mod, v) => `${mod} ${v.replace(/ies$/i, 'y').replace(/es$/i, '').replace(/s$/i, '')}`, msg: 'Sau Động từ khuyết thiếu (Modal Verb), động từ giữ nguyên mẫu, không thêm -s.' },
   { id: 'R08', re: /\b(get|find|have|follow)\s+(good|clear|new|great)\s+(job|schedule|habit|idea|plan)\b/i, fix: '$1 a $2 $3', msg: 'Thiếu mạo từ "a/an" trước cụm Danh từ đếm được số ít ("get a good job", "follow a clear schedule").' },
-  { id: 'R09', re: /\binstead\s+of\s+(memorize|learn|read|study)\b/i, fix: 'instead of $1ing', msg: 'Sau giới từ ("instead of / by / without / before / after"), động từ phải chia ở dạng V-ing.' },
-  { id: 'R10', re: /\balthough\b([^.!?]+)\bbut\b/i, fix: 'Although$1,', msg: 'Trong tiếng Anh, đã dùng "Although" (Mặc dù) ở đầu câu thì TUYỆT ĐỐI không dùng "but" (nhưng) ở vế sau.' },
-  { id: 'R11', re: /\bbecause\b([^.!?]+)\bso\b/i, fix: 'Because$1,', msg: 'Không dùng cả "Because" lẫn "so" trong cùng một câu tiếng Anh (chỉ chọn 1 trong 2).' },
+  { id: 'R09', re: /\binstead\s+of\s+(memorize|learn|read|study)\b/i, fix: (_, v) => `instead of ${inflectGerundIng(v)}`, msg: 'Sau giới từ ("instead of / by / without / before / after"), động từ phải chia ở dạng V-ing (bỏ -e câm trước khi thêm -ing).' },
+  { id: 'R10', re: /\balthough\b([^,]+),\s*but\s+/i, fix: 'Although$1, ', msg: 'Trong tiếng Anh, đã dùng "Although" (Mặc dù) ở đầu câu thì TUYỆT ĐỐI không dùng "but" (nhưng) ở vế sau.' },
+  { id: 'R11', re: /\bbecause\b([^,]+),\s*so\s+/i, fix: 'Because$1, ', msg: 'Không dùng cả "Because" lẫn "so" trong cùng một câu tiếng Anh (chỉ chọn 1 trong 2).' },
   { id: 'R12', re: /\bdespite\s+of\b/i, fix: 'despite', msg: '"Despite" không đi kèm giới từ "of" (dùng "Despite + N/V-ing" hoặc "In spite of + N/V-ing").' },
-  { id: 'R13', re: /\blook\s+forward\s+to\s+(meet|see|hear|learn|work)\b/i, fix: 'look forward to $1ing', msg: 'Trong cấu trúc "look forward to", chữ "to" là giới từ nên theo sau phải là V-ing.' },
-  { id: 'R14', re: /\benjoy\s+(to\s+)?(read|learn|play|study|speak)\b/i, fix: 'enjoy $2ing', msg: 'Sau động từ "enjoy" luôn là danh động từ V-ing ("enjoy learning").' },
+  { id: 'R13', re: /\blook\s+forward\s+to\s+(meet|see|hear|learn|work)\b/i, fix: (_, v) => `look forward to ${inflectGerundIng(v)}`, msg: 'Trong cấu trúc "look forward to", chữ "to" là giới từ nên theo sau phải là V-ing.' },
+  { id: 'R14', re: /\benjoy\s+(to\s+)?(read|learn|play|study|speak)\b/i, fix: (_, _to, v) => `enjoy ${inflectGerundIng(v)}`, msg: 'Sau động từ "enjoy" luôn là danh động từ V-ing ("enjoy learning").' },
   { id: 'R15', re: /\bused\s+to\s+(learning|studying|working)\b/i, fix: 'used to study', msg: '"used to + V nguyên mẫu" chỉ thói quen trong quá khứ; còn "be used to + V-ing" mới là quen với việc gì.' },
-  { id: 'R16', re: /\binformations|vocabularies|knowledges|advices|equipments\b/i, fix: 'information / vocabulary / knowledge', msg: 'Các danh từ không đếm được (information, vocabulary, knowledge, advice) không bao giờ thêm -s số nhiều.' },
+  { id: 'R16', re: /\b(informations|vocabularies|knowledges|advices|equipments)\b/i, fix: (m) => m.replace(/ies$/i, 'y').replace(/s$/i, ''), msg: 'Các danh từ không đếm được (information, vocabulary, knowledge, advice, equipment) không bao giờ thêm -s/-es số nhiều.' },
   { id: 'R17', re: /\bmore\s+(better|faster|easier|stronger)\b/i, fix: 'much $1', msg: 'Không dùng "more" trước tính từ đã chia so sánh hơn (-er); hãy dùng "much + tính từ-er".' },
-  { id: 'R18', re: /\byesterday\s+I\s+(go|see|make|take|have|learn|study)\b/i, fix: 'yesterday I studied/went', msg: 'Câu có trạng từ quá khứ ("yesterday / last week") phải chia động từ ở Quá khứ đơn (V2/ed).' }
+  { id: 'R18', re: /\byesterday\s+I\s+(go|see|make|take|have|learn|study)\b/i, fix: 'yesterday I studied', msg: 'Câu có trạng từ quá khứ ("yesterday / last week") phải chia động từ ở Quá khứ đơn (V2/ed).' }
 ];
 
 function analyzeMorphosyntax18Rules(rawText) {
@@ -5914,6 +5967,16 @@ window.checkZeroReadQuiz = function(optIdx) {
     fb.style.color = '#d97706';
     fb.textContent = '⚠️ Chưa chính xác. Hãy nhìn lại câu phân màu thứ 2 và thứ 3 ở trên nhé!';
   }
+};
+
+window.hintNextZeroBaseWord = function() {
+  const les = ZERO_BASE_LESSONS[currentZeroLessonIdx] || ZERO_BASE_LESSONS[0];
+  const targetTokens = les.writeTokens;
+  const inp = document.getElementById('zeroWriteManualInput');
+  const currentTyped = (inp.value || '').trim().split(/\s+/).filter(Boolean);
+  const nextIdx = Math.min(targetTokens.length, currentTyped.length + 1);
+  inp.value = targetTokens.slice(0, nextIdx).join(' ');
+  inp.focus();
 };
 
 window.resetZeroBaseWriting = function() {
