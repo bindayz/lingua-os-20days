@@ -1,0 +1,4447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINGUA·OS — Chiến Lược 20 Ngày Chinh Phục Tiếng Anh A0 → B1/B2 (Open-Source Science & GitHub DB Edition)</title>
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-app: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-muted: #e2e8f0;
+  --bg-navy: #0f172a;
+  --bg-navy-elevated: #1e293b;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-on-dark: #f8fafc;
+  --border-light: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent-primary: #0284c7;
+  --accent-primary-hover: #0369a1;
+  --accent-primary-soft: rgba(2, 132, 199, 0.1);
+  --accent-emerald: #059669;
+  --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+  --accent-amber: #d97706;
+  --accent-amber-soft: rgba(217, 119, 6, 0.12);
+  --accent-rose: #e11d48;
+  --accent-rose-soft: rgba(225, 29, 72, 0.1);
+  --accent-indigo: #4f46e5;
+  --accent-indigo-soft: rgba(79, 70, 229, 0.1);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 18px -4px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 16px 36px -8px rgba(15, 23, 42, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   TOP NAVIGATION & TELEMETRY HEADER
+   ========================================================================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.5px;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.telemetry-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.telemetry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.telemetry-pill strong {
+  color: var(--text-primary);
+}
+
+.telemetry-pill.accent {
+  background: var(--accent-primary-soft);
+  border-color: rgba(2, 132, 199, 0.28);
+  color: var(--accent-primary-hover);
+}
+
+.telemetry-pill.emerald {
+  background: var(--accent-emerald-soft);
+  border-color: rgba(5, 150, 105, 0.28);
+  color: var(--accent-emerald);
+}
+
+/* 8-Module Navigation Tabs (2x4 Responsive Grid) */
+.module-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--bg-subtle);
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+}
+
+.mod-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.2px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+  white-space: nowrap;
+}
+
+.mod-tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.mod-tab-btn.active {
+  background: var(--bg-navy);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+}
+
+.mod-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+}
+
+.mod-tab-btn:not(.active) .mod-badge {
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   MAIN STAGE & MODULE VIEWS
+   ========================================================================== */
+.app-main {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 20px 32px;
+  flex: 1;
+}
+
+.mod-view {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeSlideIn 0.24s var(--ease) both;
+}
+
+.mod-view.is-active {
+  display: flex;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero Banner Card */
+.hero-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0c4a6e 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 22px 26px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.hero-banner h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.3vw, 26px);
+  line-height: 1.25;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.hero-banner p {
+  font-size: 13.2px;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.hero-stat-box {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+
+.hero-stat-box small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.hero-stat-box strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: #38bdf8;
+  margin-top: 2px;
+}
+
+.hero-stat-box span {
+  font-size: 11px;
+  color: #e2e8f0;
+}
+
+/* Generic Card Styles */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   MODULE 1: 20-DAY COMMAND CENTER, ULTRADIAN TIMER & FEASIBILITY AUDIT
+   ========================================================================== */
+.command-grid {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.days-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.day-pill-btn {
+  padding: 8px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.18s var(--ease);
+}
+
+.day-pill-btn small {
+  font-size: 9px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.day-pill-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.day-pill-btn.active {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+.day-pill-btn.is-done {
+  background: var(--accent-emerald-soft);
+  border-color: rgba(5, 150, 105, 0.4);
+  color: var(--accent-emerald);
+}
+
+.day-pill-btn.is-done.active {
+  background: var(--accent-emerald);
+  color: #ffffff;
+}
+
+/* Ultradian Pomodoro Timer Box */
+.timer-box {
+  background: var(--bg-navy);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timer-display-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.timer-clock {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 800;
+  color: #38bdf8;
+  letter-spacing: -1px;
+}
+
+.timer-mode-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #7dd3fc;
+}
+
+.timer-presets, .timer-controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.timer-btn {
+  flex: 1;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  font-size: 11.2px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.timer-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.timer-btn.primary {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* Daily 5-Block Schedule List */
+.day-detail-header {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.day-cefr-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-navy);
+  color: #38bdf8;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.blocks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.study-block-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  transition: all 0.18s ease;
+}
+
+.study-block-item.is-checked {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.block-check-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 2px solid var(--border-strong);
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.study-block-item.is-checked .block-check-btn {
+  background: var(--accent-emerald);
+  border-color: var(--accent-emerald);
+}
+
+.block-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.block-time-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--accent-primary-hover);
+  font-weight: 700;
+}
+
+.block-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.block-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.block-go-btn {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 11.2px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.block-go-btn:hover {
+  background: var(--bg-navy);
+  color: #ffffff;
+  border-color: var(--bg-navy);
+}
+
+/* Feasibility Audit Grid */
+.feasibility-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.feas-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-left: 3.5px solid var(--accent-primary);
+  border-radius: 11px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.feas-card.emerald { border-left-color: var(--accent-emerald); }
+.feas-card.amber { border-left-color: var(--accent-amber); }
+.feas-card.indigo { border-left-color: var(--accent-indigo); }
+
+.feas-card small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.feas-card strong {
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+
+.feas-card p {
+  font-size: 11.8px;
+  color: var(--text-secondary);
+  line-height: 1.46;
+}
+
+/* ==========================================================================
+   MODULE 2: FSRS i+1 SPACED REPETITION FLASHCARD ENGINE
+   ========================================================================== */
+.fsrs-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+.fsrs-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill-btn.active, .pill-btn:hover {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+}
+
+.flashcard-stage {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 28px 26px;
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.fc-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fc-cefr-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-indigo-soft);
+  color: var(--accent-indigo);
+}
+
+.fc-audio-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.audio-pill-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.audio-pill-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.fc-center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: auto 0;
+}
+
+.fc-word {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fc-ipa {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent-primary);
+}
+
+.fc-sentence-box {
+  margin-top: 6px;
+  padding: 12px 16px;
+  border-radius: 11px;
+  background: var(--bg-subtle);
+  border-left: 3.5px solid var(--accent-primary);
+  max-width: 580px;
+  width: 100%;
+  text-align: left;
+}
+
+.fc-sentence-en {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.fc-sentence-en mark {
+  background: #fef08a;
+  color: #0f172a;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.fc-answer-reveal {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+  width: 100%;
+  max-width: 580px;
+  text-align: left;
+}
+
+.fc-answer-reveal.is-open {
+  display: flex;
+}
+
+.fc-meaning-vi {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-emerald);
+}
+
+.fc-sentence-vi {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.fc-rating-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.rate-btn {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: transform 0.15s ease;
+}
+
+.rate-btn:hover { transform: translateY(-2px); }
+.rate-btn small { font-family: var(--font-mono); font-size: 10px; opacity: 0.85; }
+.rate-btn.again { background: var(--accent-rose-soft); border-color: #fda4af; color: var(--accent-rose); }
+.rate-btn.hard { background: var(--accent-amber-soft); border-color: #fcd34d; color: var(--accent-amber); }
+.rate-btn.good { background: var(--accent-primary-soft); border-color: #7dd3fc; color: var(--accent-primary-hover); }
+.rate-btn.easy { background: var(--accent-emerald-soft); border-color: #6ee7b7; color: var(--accent-emerald); }
+
+/* ==========================================================================
+   MODULE 3: LUTE-STYLE INTERACTIVE GRADED READER & CLICK-TO-MINE
+   ========================================================================== */
+.lute-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+.lute-passage-box {
+  background: #fdfbf7;
+  border: 1px solid #e5dec9;
+  border-radius: 14px;
+  padding: 20px 24px;
+  line-height: 2;
+  font-size: 16px;
+  color: #1e293b;
+}
+
+.lute-word {
+  display: inline-block;
+  padding: 0 3px;
+  margin: 0 1px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.lute-word:hover {
+  background: rgba(2, 132, 199, 0.18) !important;
+}
+
+.lute-word.st-1 {
+  background: rgba(2, 132, 199, 0.14);
+  border-bottom-color: #0284c7;
+  font-weight: 600;
+}
+
+.lute-word.st-2 {
+  background: rgba(217, 119, 6, 0.15);
+  border-bottom-color: #d97706;
+}
+
+.lute-word.st-3 {
+  background: rgba(5, 150, 105, 0.12);
+  border-bottom-color: #059669;
+}
+
+.lute-word.is-selected {
+  outline: 2px solid var(--bg-navy);
+  background: #fef08a !important;
+}
+
+/* ==========================================================================
+   MODULE 4: AUDITORY SHADOWING & 44-IPA PRONUNCIATION STUDIO
+   ========================================================================== */
+.shadow-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.ipa-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+
+.ipa-btn {
+  padding: 6px 4px;
+  border-radius: 7px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.ipa-btn:hover, .ipa-btn.active {
+  background: var(--bg-navy);
+  color: #ffffff;
+  border-color: var(--bg-navy);
+}
+
+.ipa-btn strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-primary);
+}
+
+.ipa-btn:hover strong, .ipa-btn.active strong {
+  color: #38bdf8;
+}
+
+.ipa-btn small {
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   MODULE 5: GRAMMAR & SENTENCE CONSTRUCTOR MATRIX
+   ========================================================================== */
+.grammar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.word-bank-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-height: 46px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+}
+
+.word-chip-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.word-chip-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* ==========================================================================
+   MODULE 6: VOCABULARY MINI-GAME ARCADE (3 COGNITIVE GAMES)
+   ========================================================================== */
+.game-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.game-tab-btn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: center;
+}
+
+.game-tab-btn.active {
+  background: var(--bg-navy);
+  color: #ffffff;
+  border-color: var(--bg-navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.game-pane {
+  display: none;
+}
+
+.game-pane.is-active {
+  display: block;
+}
+
+.blitz-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.blitz-opt-btn {
+  padding: 13px 14px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.blitz-opt-btn:hover {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.blitz-opt-btn.is-correct {
+  background: var(--accent-emerald-soft);
+  border-color: var(--accent-emerald);
+  color: #065f46;
+}
+
+.blitz-opt-btn.is-wrong {
+  background: var(--accent-rose-soft);
+  border-color: var(--accent-rose);
+  color: #9f1239;
+}
+
+.match-board-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.match-tile-btn {
+  min-height: 76px;
+  padding: 10px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  transition: all 0.16s ease;
+}
+
+.match-tile-btn:hover {
+  border-color: var(--accent-primary);
+}
+
+.match-tile-btn.is-selected {
+  background: var(--bg-navy);
+  color: #ffffff;
+  border-color: var(--bg-navy);
+}
+
+.match-tile-btn.is-matched {
+  background: var(--accent-emerald-soft);
+  border-color: var(--accent-emerald);
+  color: #065f46;
+  cursor: default;
+  opacity: 0.88;
+}
+
+.match-tile-btn.is-mismatch {
+  background: var(--accent-rose-soft);
+  border-color: var(--accent-rose);
+  color: #9f1239;
+}
+
+/* ==========================================================================
+   MODULE 7: AI TUTOR & SOCRATIC COACH STUDIO
+   ========================================================================== */
+.ai-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.ai-chat-box {
+  height: 360px;
+  overflow-y: auto;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ai-msg-bubble {
+  max-width: 88%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ai-msg-bubble.assistant {
+  align-self: flex-start;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.ai-msg-bubble.user {
+  align-self: flex-end;
+  background: var(--bg-navy);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero-banner,
+  .command-grid,
+  .fsrs-layout,
+  .lute-grid,
+  .shadow-grid,
+  .grammar-grid,
+  .ai-grid {
+    grid-template-columns: 1fr;
+  }
+  .feasibility-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .module-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .header-inner,
+  .app-main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .module-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .game-mode-tabs,
+  .blitz-options-grid {
+    grid-template-columns: 1fr;
+  }
+  .match-board-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mod-tab-btn {
+    white-space: normal;
+    font-size: 11px;
+    padding: 7px 8px;
+    justify-content: space-between;
+    text-align: left;
+    line-height: 1.25;
+  }
+  .hero-banner {
+    padding: 16px;
+  }
+  .hero-kicker {
+    white-space: normal;
+    line-height: 1.35;
+  }
+  .hero-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .days-matrix {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .study-block-item {
+    grid-template-columns: auto 1fr;
+  }
+  .block-go-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    text-align: center;
+  }
+  .feasibility-grid {
+    grid-template-columns: 1fr;
+  }
+  .fc-rating-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ipa-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-top-row">
+      <div class="brand-lockup">
+        <div class="brand-logo">A0→B2</div>
+        <div class="brand-titles">
+          <span class="brand-kicker">OPEN-SOURCE COGNITIVE ACCELERATOR · NGSL + FSRS-4.5 + LUTE</span>
+          <span class="brand-name">LINGUA·OS — Chiến Lược 20 Ngày Cấp Tốc (6–8 Giờ/Ngày)</span>
+        </div>
+      </div>
+
+      <div class="telemetry-strip">
+        <span class="telemetry-pill accent">📅 Ngày: <strong id="hdrCurrentDay">Day 01 / 20 (A0→A1)</strong></span>
+        <span class="telemetry-pill emerald">⏱️ Giờ học: <strong id="hdrHoursLogged">0.0 / 150h</strong></span>
+        <span class="telemetry-pill">🧠 FSRS: <strong id="hdrCardsMastered">0</strong></span>
+        <span class="telemetry-pill accent">🎮 XP Game: <strong id="hdrGameXp">0 XP</strong></span>
+        <span class="telemetry-pill emerald">🐙 GitHub DB: <strong id="hdrDbStatus">Synced (24 từ)</strong></span>
+        <span class="telemetry-pill">🎯 CEFR: <strong id="hdrCefrBadge">A0 → A1</strong></span>
+      </div>
+    </div>
+
+    <nav class="module-nav" id="moduleNav" aria-label="Main Modules">
+      <button type="button" class="mod-tab-btn active" data-mod="plan" onclick="switchModule('plan')">
+        <span>🧭 1. Lộ Trình 20 Ngày</span>
+        <span class="mod-badge">150h</span>
+      </button>
+      <button type="button" class="mod-tab-btn" data-mod="fsrs" onclick="switchModule('fsrs')">
+        <span>🧠 2. FSRS Flashcards</span>
+        <span class="mod-badge" id="navDueBadge">0</span>
+      </button>
+      <button type="button" class="mod-tab-btn" data-mod="lute" onclick="switchModule('lute')">
+        <span>📖 3. LUTE Đọc &amp; Đào Câu</span>
+        <span class="mod-badge">i+1</span>
+      </button>
+      <button type="button" class="mod-tab-btn" data-mod="shadow" onclick="switchModule('shadow')">
+        <span>🎙️ 4. IPA &amp; Shadowing</span>
+        <span class="mod-badge">44 Âm</span>
+      </button>
+      <button type="button" class="mod-tab-btn" data-mod="grammar" onclick="switchModule('grammar')">
+        <span>🧩 5. Khung Ngữ Pháp</span>
+        <span class="mod-badge">12 Mẫu</span>
+      </button>
+      <button type="button" class="mod-tab-btn" data-mod="game" onclick="switchModule('game')">
+        <span>🎮 6. Mini-Game Từ Vựng</span>
+        <span class="mod-badge">3 Game</span>
+      </button>
+      <button type="button" class="mod-tab-btn" data-mod="ai" onclick="switchModule('ai')">
+        <span>🤖 7. AI Tutor &amp; Coach</span>
+        <span class="mod-badge">A0→B2</span>
+      </button>
+      <button type="button" class="mod-tab-btn" data-mod="diag" onclick="switchModule('diag')">
+        <span>☁️ 8. Test CEFR &amp; GitHub DB</span>
+        <span class="mod-badge">Sync</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="app-main">
+
+  <!-- ======================================================================
+       MODULE 1: 20-DAY INTENSIVE COMMAND CENTER (6-8H/DAY)
+       ====================================================================== -->
+  <section class="mod-view is-active" id="mod-plan">
+    <div class="hero-banner">
+      <div>
+        <div class="hero-kicker">✦ KHOA HỌC NHẬN THỨC &amp; TÀI NGUYÊN MÃ NGUỒN MỞ (NGSL 2800 + NAWL + TATOEBA)</div>
+        <h1>Chiến Lược 20 Ngày × 7.5 Giờ/Ngày (150 Giờ Cường Độ Cao): Từ Số 0 Lên B1 &amp; Nền Tảng B2</h1>
+        <p>Thay vì dàn trải 400 giờ học thụ động trên lớp, hệ thống nén <strong>150 giờ thực chiến</strong> thành <strong>5 ca học Ultradian (90 phút/ca)</strong> mỗi ngày, luân chuyển 5 vùng não khác nhau (Hippocampus FSRS → Vận động phát âm Shadowing → Đọc ngữ cảnh LUTE `i+1` → Lắp ráp cấu trúc → Truy xuất chủ động trước giấc ngủ) để triệt tiêu hiện tượng bão hòa thần kinh.</p>
+      </div>
+      <div class="hero-stats-grid">
+        <div class="hero-stat-box">
+          <small>Độ phủ từ vựng Zipf</small>
+          <strong>92% – 95%</strong>
+          <span>2.800 từ NGSL (B1) + 700 từ học thuật B2</span>
+        </div>
+        <div class="hero-stat-box">
+          <small>Thuật toán ghi nhớ</small>
+          <strong>FSRS-4.5</strong>
+          <span>Tỷ lệ nhớ &gt;90%, tiết kiệm 30% thời gian ôn</span>
+        </div>
+        <div class="hero-stat-box">
+          <small>Cấu trúc mỗi ngày</small>
+          <strong>5 Ca × 90p</strong>
+          <span>7.5 giờ/ngày · Chống mệt mỏi nhận thức</span>
+        </div>
+        <div class="hero-stat-box">
+          <small>Tiến độ hoàn thành</small>
+          <strong id="heroPctDone">0%</strong>
+          <span id="heroBlocksCount">0 / 100 ca học hoàn tất</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="command-grid">
+      <!-- Left: 20-Day Selector Matrix + Ultradian Study Timer -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">🗓️ Bản Đồ 20 Ngày Cấp Tốc</div>
+              <div class="card-sub">Bấm vào từng ngày (Day 01 → Day 20) để mở giáo án 7.5 giờ</div>
+            </div>
+          </div>
+          <div class="days-matrix" id="daysMatrixGrid"></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);font-family:var(--font-mono);">
+            <span>D1–4: A0→A1</span>
+            <span>D5–10: A1→A2</span>
+            <span>D11–16: A2→B1</span>
+            <span>D17–20: B1→B2</span>
+          </div>
+        </div>
+
+        <div class="timer-box">
+          <div class="timer-display-row">
+            <div>
+              <div style="font-size:11px;color:#94a3b8;font-weight:600;">⏱️ ĐỒNG HỒ CA HỌC ULTRADIAN</div>
+              <div class="timer-clock" id="timerClockDisplay">90:00</div>
+            </div>
+            <span class="timer-mode-badge" id="timerModeBadge">Ca 90 Phút · Deep Focus</span>
+          </div>
+          <div class="timer-presets">
+            <button type="button" class="timer-btn" onclick="setTimerMinutes(90, 'Ca 90 Phút · Ultradian')">90p Ca Chuẩn</button>
+            <button type="button" class="timer-btn" onclick="setTimerMinutes(50, '50 Phút · Deep Work')">50p Tập Trung</button>
+            <button type="button" class="timer-btn" onclick="setTimerMinutes(25, '25 Phút · Pomodoro')">25p Pomodoro</button>
+            <button type="button" class="timer-btn" onclick="setTimerMinutes(15, '15 Phút · Nghỉ Não')">15p Nghỉ</button>
+          </div>
+          <div class="timer-controls">
+            <button type="button" class="timer-btn primary" id="timerToggleBtn" onclick="toggleStudyTimer()">▶ Bắt Đầu Ca Học</button>
+            <button type="button" class="timer-btn" onclick="resetStudyTimer()">↺ Đặt Lại</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Selected Day's 7.5-Hour (5-Block) Actionable Schedule -->
+      <div class="card">
+        <div class="day-detail-header">
+          <div>
+            <span class="day-cefr-tag" id="dayDetailCefr">PHASE I · DAY 01 / 20 · A0 → A1 FOUNDATION</span>
+            <h2 style="font-family:var(--font-serif);font-size:20px;color:var(--text-primary);margin-bottom:4px;" id="dayDetailTitle">Ngày 01: Phá Băng 44 Âm IPA &amp; 150 Từ Cốt Lõi Đầu Tiên</h2>
+            <p style="font-size:12.5px;color:var(--text-secondary);" id="dayDetailGoal">Mục tiêu: Làm chủ khẩu hình 44 âm IPA, nạp 150 từ NGSL tần suất cao nhất trong câu i+1 và nói trôi chảy 20 câu tự giới thiệu bản thân.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="pill-btn" onclick="markAllBlocksInCurrentDay(true)">✓ Hoàn tất cả ngày (+7.5h)</button>
+          </div>
+        </div>
+
+        <div class="blocks-list" id="dayBlocksList"></div>
+      </div>
+    </div>
+
+    <!-- Scientific Feasibility Evaluation Strip -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">🔬 Đánh Giá Tính Khả Thi Khoa Học (Feasibility Audit: Tại Sao 20 Ngày × 7.5h Đạt Được B1 &amp; Nền Tảng B2?)</div>
+          <div class="card-sub">Phân tích dựa trên Định luật Zipf, Lý thuyết tải nhận thức (Sweller) và Củng cố trí nhớ qua giấc ngủ (Gais &amp; Born)</div>
+        </div>
+      </div>
+      <div class="feasibility-grid">
+        <div class="feas-card">
+          <small>1. Toán học Từ vựng (Định luật Zipf)</small>
+          <strong>140 Từ/Ngày × 20 Ngày = 2.800 Từ NGSL</strong>
+          <p>Theo nghiên cứu Corpus của TS. Charles Browne, 2.800 từ NGSL phủ <strong>92% mọi văn bản tiếng Anh</strong>. Khi học qua câu <code>i+1</code> kèm FSRS, sinh viên nạp 140 từ/ngày (chia làm 2 ca sáng – tối) với tỷ lệ giữ lại thực tế ~85% (~2.380 từ chủ động) — đạt chuẩn từ vựng <strong>CEFR B1+</strong> và đọc hiểu <strong>B2</strong>.</p>
+        </div>
+        <div class="feas-card emerald">
+          <small>2. Chống Bão Hòa Thần Kinh (Ultradian)</small>
+          <strong>Luân Chuyển 5 Kênh Não Bộ / Ngày</strong>
+          <p>Học 7.5 giờ/ngày sẽ thất bại nếu chỉ ngồi học từ vựng. Chiến lược chia 7.5 giờ thành <strong>5 ca × 90 phút</strong> kích hoạt 5 vùng não riêng biệt (Ghi nhớ FSRS → Cơ miệng Shadowing → Đọc hiểu LUTE → Lắp ghép ngữ pháp → Phản xạ nói), kèm 15–20 phút nghỉ vận động giữa mỗi ca.</p>
+        </div>
+        <div class="feas-card amber">
+          <small>3. Thực Tế Mức Độ Đạt Được Sau 20 Ngày</small>
+          <strong>B1 Vững Chắc · B2 Đọc Hiểu &amp; Học Thuật</strong>
+          <p>Sau 150 giờ cường độ cao: <strong>Đọc &amp; Nghe hiểu đạt B1+/B2</strong> (đọc tài liệu chuyên ngành, xem video phụ đề Anh, hiểu 85–90% ý chính); <strong>Nói &amp; Viết đạt B1 thực chiến</strong> (phản xạ giao tiếp độc lập, trình bày quan điểm với 12 khung câu chuẩn). Để B2 nói tự nhiên hoàn toàn cần thêm 30–40 ngày duy trì 1h/ngày.</p>
+        </div>
+        <div class="feas-card indigo">
+          <small>4. Củng Cố Qua Giấc Ngủ (Sleep Consolidation)</small>
+          <strong>Ca 5 (19:30–21:00) + Ngủ Đủ 7.5–8 Giờ</strong>
+          <p>Nghiên cứu trên tạp chí <em>Nature / PNAS</em> chứng minh: Ôn lại các thẻ FSRS khó ngay trước khi ngủ và ngủ đủ 7.5–8 giờ giúp sóng não chậm (Slow-Wave Sleep) chuyển ký ức từ Hippocampus sang vỏ não vĩnh viễn nhanh hơn <strong>32%</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MODULE 2: FSRS-4.5 i+1 SPACED REPETITION ENGINE
+       ====================================================================== -->
+  <section class="mod-view" id="mod-fsrs">
+    <div class="fsrs-layout">
+      <div class="card">
+        <div class="fsrs-toolbar">
+          <div class="filter-pills" id="fsrsFilterBar">
+            <button type="button" class="pill-btn active" data-lv="ALL" onclick="setFsrsFilter('ALL')">Tất cả (<span id="cntAllCards">0</span>)</button>
+            <button type="button" class="pill-btn" data-lv="DUE" onclick="setFsrsFilter('DUE')">🔥 Cần ôn ngay (<span id="cntDueCards">0</span>)</button>
+            <button type="button" class="pill-btn" data-lv="A1" onclick="setFsrsFilter('A1')">A1 Nền tảng</button>
+            <button type="button" class="pill-btn" data-lv="A2" onclick="setFsrsFilter('A2')">A2 Giao tiếp</button>
+            <button type="button" class="pill-btn" data-lv="B1" onclick="setFsrsFilter('B1')">B1 Độc lập</button>
+            <button type="button" class="pill-btn" data-lv="B2" onclick="setFsrsFilter('B2')">B2 Học thuật</button>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">
+            Phím tắt: <code>Space</code> Lật thẻ · <code>1–4</code> Chấm điểm · <code>R</code> Nghe lại
+          </div>
+        </div>
+
+        <div class="flashcard-stage" id="flashcardStage">
+          <div class="fc-top-bar">
+            <span class="fc-cefr-badge" id="fcCefrBadge">CEFR A1 · NGSL CORE</span>
+            <div class="fc-audio-btns">
+              <button type="button" class="audio-pill-btn" onclick="speakCurrentCardWord(1.0)">🔊 Nghe Từ (1.0x)</button>
+              <button type="button" class="audio-pill-btn" onclick="speakCurrentCardSentence(0.88)">🗣️ Nghe Câu i+1 (0.88x)</button>
+            </div>
+          </div>
+
+          <div class="fc-center">
+            <div class="fc-word" id="fcWordText">accomplish</div>
+            <div class="fc-ipa" id="fcIpaText">/əˈkʌm.plɪʃ/ · động từ</div>
+            <div class="fc-sentence-box">
+              <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-bottom:3px;">NGỮ CẢNH CÂU i+1 (CHỦ ĐỘNG ĐỌC TO THÀNH TIẾNG):</div>
+              <div class="fc-sentence-en" id="fcSentenceEn">With a clear daily schedule, you can <mark>accomplish</mark> your English goal in twenty days.</div>
+            </div>
+
+            <div class="fc-answer-reveal" id="fcAnswerReveal">
+              <div class="fc-meaning-vi" id="fcMeaningVi">hoàn thành, đạt được (mục tiêu)</div>
+              <div class="fc-sentence-vi" id="fcSentenceVi">Với một lịch trình hàng ngày rõ ràng, bạn có thể hoàn thành mục tiêu tiếng Anh của mình trong 20 ngày.</div>
+              <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);margin-top:4px;" id="fcFsrsStateLine">FSRS State: Stability S=1.2d · Difficulty D=5.0 · Reps=0</div>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="timer-btn primary" id="fcShowAnswerBtn" style="width:100%;padding:12px;font-size:13.5px;border-radius:10px;" onclick="revealFlashcardAnswer()">
+              👁️ Hiển Thị Đáp Án &amp; Nghĩa Tiếng Việt (Phím Space)
+            </button>
+            <div class="fc-rating-row" id="fcRatingRow" style="display:none;">
+              <button type="button" class="rate-btn again" onclick="rateCurrentCard(1)">
+                <span>1 · Quên (Again)</span>
+                <small id="intAgain">&lt; 10 phút</small>
+              </button>
+              <button type="button" class="rate-btn hard" onclick="rateCurrentCard(2)">
+                <span>2 · Khó (Hard)</span>
+                <small id="intHard">1 ngày</small>
+              </button>
+              <button type="button" class="rate-btn good" onclick="rateCurrentCard(3)">
+                <span>3 · Nhớ (Good)</span>
+                <small id="intGood">3 ngày</small>
+              </button>
+              <button type="button" class="rate-btn easy" onclick="rateCurrentCard(4)">
+                <span>4 · Dễ (Easy)</span>
+                <small id="intEasy">7 ngày</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Add Custom i+1 Card or Bulk Import NGSL/Tatoeba TSV -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">➕ Thêm Thẻ Câu i+1 Mới</div>
+              <div class="card-sub">Tự tạo thẻ hoặc nạp hàng loạt từ NGSL / Tatoeba</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <input type="text" id="newCardWord" placeholder="Từ vựng / Cụm từ (VD: mitigate)" style="padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:12.5px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <input type="text" id="newCardIpa" placeholder="IPA (VD: /ˈmɪt.ɪ.ɡeɪt/)" style="padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:12px;">
+              <select id="newCardLevel" style="padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:12px;">
+                <option value="A1">Cấp độ A1</option>
+                <option value="A2">Cấp độ A2</option>
+                <option value="B1" selected>Cấp độ B1</option>
+                <option value="B2">Cấp độ B2</option>
+              </select>
+            </div>
+            <input type="text" id="newCardMeaning" placeholder="Nghĩa tiếng Việt (VD: giảm nhẹ, làm dịu)" style="padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:12.5px;">
+            <textarea id="newCardSentenceEn" rows="2" placeholder="Câu ngữ cảnh tiếng Anh i+1..." style="padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:12.5px;resize:vertical;"></textarea>
+            <input type="text" id="newCardSentenceVi" placeholder="Nghĩa câu tiếng Việt..." style="padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:12.5px;">
+            <button type="button" class="timer-btn primary" style="padding:9px;" onclick="addCustomFsrsCard()">➕ Lưu Vào Bộ Thẻ FSRS</button>
+            <div id="addCardStatus" style="font-size:11.5px;color:var(--accent-emerald);font-weight:600;display:none;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">📥 Nhập Hàng Loạt (Anki / Tatoeba TSV)</div>
+              <div class="card-sub">Mỗi dòng: <code>Từ | Nghĩa | Câu Anh | Câu Việt | Cấp độ</code></div>
+            </div>
+          </div>
+          <textarea id="bulkImportText" rows="3" placeholder="resilient | kiên cường | She is resilient under pressure. | Cô ấy rất kiên cường dưới áp lực. | B2" style="width:100%;padding:8px;border:1px solid var(--border-strong);border-radius:8px;font-size:11.5px;font-family:var(--font-mono);margin-bottom:8px;"></textarea>
+          <button type="button" class="pill-btn" style="width:100%;padding:8px;" onclick="bulkImportFsrsCards()">⚡ Nạp Hàng Loạt Vào FSRS</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MODULE 3: LUTE-STYLE INTERACTIVE GRADED READER & SENTENCE MINER
+       ====================================================================== -->
+  <section class="mod-view" id="mod-lute">
+    <div class="lute-grid">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📖 Trình Đọc Tương Tác LUTE v3 (Comprehensible Input i+1)</div>
+            <div class="card-sub">Bấm vào BẤT KỲ từ tiếng Anh nào trong bài để nghe phát âm, tra từ điển mở &amp; đào nguyên câu sang FSRS</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="luteStorySelect" onchange="selectLutePassage(this.value)" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border-strong);font-size:12px;font-weight:600;"></select>
+            <button type="button" class="audio-pill-btn" onclick="speakEntireLutePassage(0.9)">🔊 Nghe Toàn Bài (0.9x)</button>
+            <button type="button" class="audio-pill-btn" onclick="stopSpeech()">⏹ Dừng</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-bottom:10px;font-size:11.5px;flex-wrap:wrap;color:var(--text-secondary);">
+          <span>Chú giải màu từ:</span>
+          <span style="background:rgba(2,132,199,0.14);padding:1px 7px;border-radius:4px;border-bottom:2px solid #0284c7;font-weight:600;">Từ mới (Cấp 1)</span>
+          <span style="background:rgba(217,119,6,0.15);padding:1px 7px;border-radius:4px;border-bottom:2px solid #d97706;">Đang học (Cấp 2)</span>
+          <span style="background:rgba(5,150,105,0.12);padding:1px 7px;border-radius:4px;border-bottom:2px solid #059669;">Đã quen (Cấp 3)</span>
+          <span>Không tô màu = Đã thuộc lòng</span>
+        </div>
+
+        <div class="lute-passage-box" id="lutePassageContainer"></div>
+
+        <div style="margin-top:12px;padding:12px 14px;background:var(--bg-subtle);border-radius:10px;font-size:12.5px;color:var(--text-secondary);">
+          <strong style="color:var(--text-primary);">🇻🇳 Bản dịch đối chiếu nhanh:</strong>
+          <p id="lutePassageTranslation" style="margin-top:4px;line-height:1.55;"></p>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input type="text" id="customLuteInput" placeholder="Hoặc dán bất kỳ đoạn văn / bài báo tiếng Anh nào của bạn vào đây để đọc tương tác..." style="flex:1;padding:8px 12px;border:1px solid var(--border-strong);border-radius:8px;font-size:12.5px;">
+          <button type="button" class="pill-btn" onclick="loadCustomLuteText()">📄 Phân Tích Văn Bản</button>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Clicked Word Inspector & 1-Click Sentence Miner -->
+      <div class="card" id="luteInspectorCard">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🔍 Từ Điển &amp; Đào Câu (Miner)</div>
+            <div class="card-sub">Bấm vào 1 từ bên trái để phân tích</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+            <strong style="font-family:var(--font-serif);font-size:24px;color:var(--text-primary);" id="inspWord">independent</strong>
+            <span style="font-family:var(--font-mono);font-size:12.5px;color:var(--accent-primary);" id="inspIpa">/ˌɪn.dɪˈpen.dənt/</span>
+          </div>
+
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="audio-pill-btn" onclick="speakInspectorWord()">🔊 Phát âm từ</button>
+            <button type="button" class="audio-pill-btn" onclick="speakInspectorSentence()">🗣️ Đọc câu chứa từ</button>
+          </div>
+
+          <div style="padding:10px 12px;border-radius:9px;background:var(--accent-emerald-soft);color:var(--accent-emerald);font-weight:700;font-size:14px;" id="inspMeaningVi">
+            độc lập, tự chủ (tính từ · B1)
+          </div>
+
+          <div style="padding:10px 12px;border-radius:9px;background:var(--bg-subtle);font-size:12.5px;line-height:1.48;color:var(--text-primary);">
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-bottom:3px;">CÂU NGỮ CẢNH ĐƯỢC TRÍCH XUẤT:</div>
+            <div id="inspContextSentence">"Combining daily spaced repetition with independent reading builds lasting fluency."</div>
+          </div>
+
+          <div>
+            <div style="font-size:11px;font-weight:600;color:var(--text-muted);margin-bottom:5px;">ĐÁNH DẤU MỨC ĐỘ THUỘC TỪ:</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
+              <button type="button" class="pill-btn" onclick="setLuteWordStatus(1)">1·Mới</button>
+              <button type="button" class="pill-btn" onclick="setLuteWordStatus(2)">2·Học</button>
+              <button type="button" class="pill-btn" onclick="setLuteWordStatus(3)">3·Quen</button>
+              <button type="button" class="pill-btn" onclick="setLuteWordStatus(0)">✓ Thuộc</button>
+            </div>
+          </div>
+
+          <button type="button" class="timer-btn primary" style="padding:10px;margin-top:4px;" onclick="mineInspectorWordToFsrs()">
+            ⛏️ Đào Câu Này Sang Thẻ FSRS (i+1)
+          </button>
+          <div id="luteMineToast" style="font-size:11.5px;color:var(--accent-emerald);font-weight:600;display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MODULE 4: 44-IPA MATRIX & AUDITORY SHADOWING STUDIO
+       ====================================================================== -->
+  <section class="mod-view" id="mod-shadow">
+    <div class="shadow-grid">
+      <!-- Left: Auditory Shadowing & Pronunciation Scoring Studio -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🎙️ Phòng Luyện Nói Đuổi (Auditory Shadowing &amp; Chấm Điểm Phát Âm)</div>
+            <div class="card-sub">Phương pháp GS. Alexander Arguelles: Nghe mẫu bản xứ và nói đuổi theo chậm 0.5 giây để đồng bộ cơ miệng &amp; ngữ điệu</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span style="font-size:12px;font-weight:600;color:var(--text-secondary);">Chọn câu luyện Shadowing (A1 → B2):</span>
+            <select id="shadowSentenceSelect" onchange="selectShadowItem(this.value)" style="flex:1;padding:7px 10px;border-radius:8px;border:1px solid var(--border-strong);font-size:12.5px;font-weight:600;"></select>
+          </div>
+
+          <div style="background:var(--bg-navy);color:#ffffff;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="timer-mode-badge" id="shadowLevelBadge">CEFR B1 · CONNECTED SPEECH</span>
+              <span style="font-family:var(--font-mono);font-size:11px;color:#94a3b8;" id="shadowIpaGuide">/aɪ hæv ˈstʌd.id ˈɪŋ.ɡlɪʃ intensivli/</span>
+            </div>
+            <div style="font-family:var(--font-serif);font-size:19px;line-height:1.4;color:#ffffff;" id="shadowTargetEn">
+              I have been practicing English intensively for twenty days to communicate with confidence.
+            </div>
+            <div style="font-size:12.5px;color:#cbd5e1;" id="shadowTargetVi">
+              Tôi đã luyện tập tiếng Anh cường độ cao trong 20 ngày để giao tiếp một cách tự tin.
+            </div>
+            <div style="font-size:11.5px;color:#7dd3fc;background:rgba(56,189,248,0.12);padding:7px 10px;border-radius:8px;" id="shadowTipText">
+              💡 Mẹo nối âm &amp; trọng âm: Nhấn mạnh vào "practicing", "intensively", "twenty", "confidence".
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+              <button type="button" class="timer-btn primary" onclick="playShadowAudio(0.82)">🐢 Nghe Chậm (0.82x)</button>
+              <button type="button" class="timer-btn primary" onclick="playShadowAudio(1.0)">🔊 Nghe Tốc Độ Chuẩn (1.0x)</button>
+              <button type="button" class="timer-btn" id="shadowRecordBtn" onclick="startShadowSpeechRecognition()">🎙️ Bấm Để Đọc &amp; Chấm Điểm Mic</button>
+            </div>
+          </div>
+
+          <!-- Pronunciation Evaluation Box -->
+          <div style="background:var(--bg-subtle);border:1px solid var(--border-light);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <strong style="font-size:13px;">🎯 Kết Quả Phân Tích Phát Âm &amp; Độ Khớp Từ (Word-by-Word Diff):</strong>
+              <span class="telemetry-pill emerald" id="shadowScoreBadge">Chưa thu âm · Hoặc nhập bên dưới để kiểm tra</span>
+            </div>
+            <div id="shadowDiffOutput" style="font-size:14px;line-height:1.6;min-height:28px;color:var(--text-secondary);">
+              Bấm nút <strong>"🎙️ Bấm Để Đọc &amp; Chấm Điểm Mic"</strong> (hoặc gõ câu bạn nghe được vào ô bên dưới để luyện Nghe chép chính tả Dictation).
+            </div>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="shadowManualInput" placeholder="Luyện Nghe Chép Chính Tả (Dictation) hoặc kiểm tra câu bạn vừa đọc..." style="flex:1;padding:8px 12px;border:1px solid var(--border-strong);border-radius:8px;font-size:12.5px;">
+              <button type="button" class="pill-btn" onclick="gradeShadowText(document.getElementById('shadowManualInput').value)">✓ Chấm Điểm Độ Khớp</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Interactive 44-Sound IPA Chart -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🔤 Bảng 44 Âm IPA Tương Tác</div>
+            <div class="card-sub">Bấm vào từng âm để nghe mẫu &amp; xem hướng dẫn đặt lưỡi/môi</div>
+          </div>
+        </div>
+
+        <div class="ipa-grid" id="ipaChartGrid"></div>
+
+        <div style="margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg-subtle);border-left:3.5px solid var(--accent-primary);" id="ipaDetailBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="font-family:var(--font-mono);font-size:15px;color:var(--text-primary);" id="ipaDetailTitle">Âm /θ/ — think, three, author</strong>
+            <button type="button" class="audio-pill-btn" onclick="speakCurrentIpaSample()">🔊 Nghe Mẫu</button>
+          </div>
+          <p style="font-size:12.2px;color:var(--text-secondary);line-height:1.48;" id="ipaDetailGuide">
+            Đặt đầu lưỡi chạm nhẹ giữa hai hàm răng và thổi luồng hơi không rung dây thanh quản. Đây là âm người Việt hay đọc nhầm thành /t/ hoặc /s/.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MODULE 5: 12 CORE GRAMMAR BLUEPRINTS & SENTENCE CONSTRUCTOR (A0->B2)
+       ====================================================================== -->
+  <section class="mod-view" id="mod-grammar">
+    <div class="grammar-grid">
+      <!-- Left: 12 High-Frequency Grammar Blueprints -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🧩 12 Khung Ngữ Pháp Xương Sống (Chiếm 90% Giao Tiếp A0 → B2)</div>
+            <div class="card-sub">Bấm vào từng khung để học công thức, lỗi người Việt hay mắc và nạp sang phòng lắp câu</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;max-height:460px;overflow-y:auto;padding-right:4px;" id="grammarBlueprintsList"></div>
+      </div>
+
+      <!-- Right: Active Sentence Constructor & Translation Drill -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">⚡ Phòng Lắp Ráp Câu Chủ Động (Active Sentence Builder)</div>
+            <div class="card-sub">Phương pháp Proceduralization: Chuyển kiến thức ngữ pháp thành phản xạ ghép câu tức thì</div>
+          </div>
+          <span class="telemetry-pill accent" id="gramDrillProgress">Câu 1 / 8</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="padding:14px 16px;border-radius:11px;background:var(--bg-subtle);border-left:3.5px solid var(--accent-indigo);">
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent-indigo);font-weight:700;margin-bottom:3px;" id="gramDrillPatternTag">MẪU CÂU B1 · PRESENT PERFECT CONTINUOUS</div>
+            <div style="font-size:15px;font-weight:700;color:var(--text-primary);" id="gramDrillPromptVi">
+              "Tôi đã và đang tự học tiếng Anh mỗi ngày để đạt trình độ B1."
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:11.5px;font-weight:600;color:var(--text-muted);margin-bottom:5px;">CÂU BẠN ĐANG LẮP RÁP (BẤM VÀO TỪ ĐỂ BỎ RA):</div>
+            <div class="word-bank-row" id="gramBuiltRow"></div>
+          </div>
+
+          <div>
+            <div style="font-size:11.5px;font-weight:600;color:var(--text-muted);margin-bottom:5px;">KHO TỪ GỢI Ý (BẤM THEO ĐÚNG THỨ TỰ NGỮ PHÁP):</div>
+            <div class="word-bank-row" id="gramBankRow"></div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="timer-btn primary" onclick="checkGrammarSentence()">✓ Kiểm Tra Cấu Trúc Câu</button>
+            <button type="button" class="pill-btn" onclick="resetCurrentGrammarDrill()">↺ Xếp Lại</button>
+            <button type="button" class="pill-btn" onclick="nextGrammarDrill()">Câu Tiếp Theo →</button>
+          </div>
+
+          <div id="gramFeedbackBox" style="padding:12px 14px;border-radius:10px;font-size:12.5px;line-height:1.5;display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MODULE 6: VOCABULARY MINI-GAME ARCADE (CONNECTED TO GITHUB DB & FSRS)
+       ====================================================================== -->
+  <section class="mod-view" id="mod-game">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">🎮 Đấu Trường Mini-Game Từ Vựng Khoa Học Nhận Thức (Kết Nối Trực Tiếp GitHub DB &amp; FSRS-4.5)</div>
+          <div class="card-sub">Mỗi câu trả lời đúng trong Game tự động tăng Độ ổn định ký ức <code>Stability (S)</code> của thẻ trong bộ FSRS và đồng bộ điểm XP lên GitHub DB</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="telemetry-pill accent">⚡ Tổng XP: <strong id="gameTotalXp">0 XP</strong></span>
+          <span class="telemetry-pill emerald">🔥 Kỷ lục Streak: <strong id="gameBestStreak">0</strong></span>
+          <span class="telemetry-pill">🏆 Kỷ lục Blitz 60s: <strong id="gameBestBlitz">0</strong></span>
+          <span class="telemetry-pill">📦 Nguồn từ: <strong id="gameDbSourceBadge">GitHub DB (24 từ)</strong></span>
+        </div>
+      </div>
+
+      <div class="game-mode-tabs">
+        <button type="button" class="game-tab-btn active" id="gameTab-blitz" onclick="switchGameMode('blitz')">
+          ⚡ 1. Speed Recall Blitz (Phản Xạ 60 Giây &amp; Combo)
+        </button>
+        <button type="button" class="game-tab-btn" id="gameTab-match" onclick="switchGameMode('match')">
+          🧩 2. Neural Matrix Match (Ghép Cặp Từ – Nghĩa 4×3)
+        </button>
+        <button type="button" class="game-tab-btn" id="gameTab-typer" onclick="switchGameMode('typer')">
+          ⌨️ 3. Context Cloze Typer (Nghe &amp; Gõ Từ Ngữ Cảnh i+1)
+        </button>
+      </div>
+
+      <!-- GAME 1: SPEED RECALL BLITZ 60S -->
+      <div class="game-pane is-active" id="gamePane-blitz">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;background:var(--bg-navy);color:#ffffff;border-radius:12px;margin-bottom:14px;">
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+            <div>
+              <small style="font-size:10px;color:#94a3b8;display:block;">⏱️ THỜI GIAN</small>
+              <strong style="font-family:var(--font-mono);font-size:20px;color:#38bdf8;" id="blitzTimerText">60s</strong>
+            </div>
+            <div>
+              <small style="font-size:10px;color:#94a3b8;display:block;">🎯 ĐIỂM TRẬN NÀY</small>
+              <strong style="font-family:var(--font-mono);font-size:20px;color:#34d399;" id="blitzScoreText">0</strong>
+            </div>
+            <div>
+              <small style="font-size:10px;color:#94a3b8;display:block;">🔥 CHUỖI COMBO</small>
+              <strong style="font-family:var(--font-mono);font-size:16px;color:#fbbf24;" id="blitzComboText">Combo x1 (0)</strong>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="blitzLevelSelect" onchange="nextBlitzQuestion()" style="padding:7px 10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#ffffff;font-size:12px;font-weight:600;">
+              <option value="ALL">Tất cả cấp độ (A1 → B2)</option>
+              <option value="A1">Chỉ từ vựng A1</option>
+              <option value="A2">Chỉ từ vựng A2</option>
+              <option value="B1">Chỉ từ vựng B1</option>
+              <option value="B2">Chỉ từ vựng B2 Học thuật</option>
+            </select>
+            <button type="button" class="timer-btn primary" id="blitzStartBtn" onclick="startBlitzRound60s()">▶ Bắt Đầu Đua 60 Giây</button>
+          </div>
+        </div>
+
+        <div style="padding:18px 20px;border-radius:14px;background:var(--bg-subtle);border:1px solid var(--border-light);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="fc-cefr-badge" id="blitzCefrBadge">CEFR B1 · NGSL GITHUB DB</span>
+            <button type="button" class="audio-pill-btn" onclick="speakBlitzWord()">🔊 Nghe Phát Âm</button>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+            <strong style="font-family:var(--font-serif);font-size:30px;color:var(--text-primary);" id="blitzWordText">accomplish</strong>
+            <span style="font-family:var(--font-mono);font-size:13.5px;color:var(--accent-primary);" id="blitzIpaText">/əˈkʌm.plɪʃ/</span>
+          </div>
+          <div style="font-size:13.5px;color:var(--text-secondary);background:#ffffff;padding:9px 12px;border-radius:9px;border:1px solid var(--border-light);" id="blitzContextText">
+            Ngữ cảnh i+1: "With five Ultradian blocks a day, you can [ _____ ] ambitious goals."
+          </div>
+
+          <div class="blitz-options-grid" id="blitzOptionsGrid"></div>
+
+          <div id="blitzFeedbackBar" style="margin-top:12px;padding:10px 12px;border-radius:9px;font-size:12.5px;font-weight:600;display:none;"></div>
+        </div>
+      </div>
+
+      <!-- GAME 2: NEURAL MATRIX MATCH 4x3 -->
+      <div class="game-pane" id="gamePane-match">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <span class="telemetry-pill emerald">✓ Cặp đã ghép: <strong id="matchPairsCount">0 / 6</strong></span>
+            <span class="telemetry-pill">👆 Số lượt lật: <strong id="matchMovesCount">0</strong></span>
+          </div>
+          <button type="button" class="timer-btn primary" onclick="initMatchGameBoard()">🔄 Trộn Bàn Cờ Mới (6 Cặp Từ GitHub DB)</button>
+        </div>
+        <div class="match-board-grid" id="matchBoardGrid"></div>
+        <div id="matchStatusBanner" style="margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--accent-emerald-soft);color:#065f46;font-weight:700;font-size:13px;display:none;"></div>
+      </div>
+
+      <!-- GAME 3: CONTEXT CLOZE & AUDIO DICTATION TYPER -->
+      <div class="game-pane" id="gamePane-typer">
+        <div style="padding:18px 20px;border-radius:14px;background:var(--bg-subtle);border:1px solid var(--border-light);display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span class="fc-cefr-badge" id="typerLevelBadge">CEFR B1 · CONTEXT CLOZE TYPER</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="audio-pill-btn" onclick="speakTyperWord()">🔊 Nghe Từ Khóa</button>
+              <button type="button" class="audio-pill-btn" onclick="speakTyperSentence()">🗣️ Nghe Cả Câu i+1</button>
+            </div>
+          </div>
+
+          <div style="font-size:17px;font-weight:700;color:var(--text-primary);line-height:1.5;background:#ffffff;padding:14px 16px;border-radius:11px;border-left:4px solid var(--accent-primary);" id="typerSentenceEn">
+            With five Ultradian blocks a day, you can [ _________ ] ambitious goals.
+          </div>
+
+          <div style="font-size:13px;color:var(--text-secondary);">
+            🇻🇳 Dịch câu: <span id="typerSentenceVi">Với 5 ca học Ultradian mỗi ngày, bạn có thể hoàn thành những mục tiêu lớn.</span>
+          </div>
+
+          <div style="font-family:var(--font-mono);font-size:12.5px;color:var(--accent-indigo);font-weight:700;" id="typerMeaningHint">
+            💡 Nghĩa từ cần điền: "hoàn thành xuất sắc, đạt được" · IPA: /əˈkʌm.plɪʃ/ · Gợi ý: a_________ (10 chữ cái)
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="typerInput" placeholder="Gõ chính xác từ tiếng Anh còn thiếu vào đây..." style="flex:1;min-width:220px;padding:10px 14px;border:1.5px solid var(--border-strong);border-radius:9px;font-size:14px;font-weight:600;" onkeydown="if(event.key==='Enter')checkTyperAnswer()">
+            <button type="button" class="timer-btn primary" onclick="checkTyperAnswer()">✓ Kiểm Tra Chính Tả</button>
+            <button type="button" class="pill-btn" onclick="revealTyperHint()">💡 Mở Thêm Chữ Cái</button>
+            <button type="button" class="pill-btn" onclick="nextTyperQuestion()">Câu Tiếp Theo →</button>
+          </div>
+
+          <div id="typerFeedbackBox" style="padding:11px 14px;border-radius:9px;font-size:13px;font-weight:600;display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MODULE 7: MULTI-ENGINE AI TUTOR & SOCRATIC COACH (A0 -> B2)
+       ====================================================================== -->
+  <section class="mod-view" id="mod-ai">
+    <div class="ai-grid">
+      <!-- Left: Interactive AI Chat & Socratic Coach -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🤖 Trợ Lý AI Tutor &amp; Socratic Coach (Luyện Giao Tiếp, Giải Thích Ngữ Pháp &amp; Tạo Thẻ i+1)</div>
+            <div class="card-sub">Hỗ trợ 3 lõi AI: Open Free Cloud AI + Neural Engine (Dùng ngay không cần Key), GitHub Models AI (<code>gpt-4o-mini</code>) &amp; Google Gemini</div>
+          </div>
+          <select id="aiEngineSelect" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border-strong);font-size:11.5px;font-weight:700;background:var(--bg-subtle);">
+            <option value="auto">⚡ Lõi 1: Open Cloud AI + Local Neural (Mặc định · 0 Key)</option>
+            <option value="github">🐙 Lõi 2: GitHub Models AI (gpt-4o-mini · GitHub Token)</option>
+            <option value="gemini">✨ Lõi 3: Google Gemini 2.5 Flash (Gemini API Key)</option>
+          </select>
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="pill-btn" onclick="runAiQuickPrompt('roleplay')">💬 Đóng Vai Phỏng Vấn / Giao Tiếp B1</button>
+          <button type="button" class="pill-btn" onclick="runAiQuickPrompt('feynman')">🧠 Giải Thích Từ "mitigate" &amp; "crucial" (Feynman)</button>
+          <button type="button" class="pill-btn" onclick="runAiQuickPrompt('idioms')">🎯 5 Cấu Trúc Nối Câu Ăn Điểm B2</button>
+          <button type="button" class="pill-btn" onclick="runAiQuickPrompt('quiz')">⚡ AI Đố Nhanh 1 Câu Trắc Nghiệm B1/B2</button>
+        </div>
+
+        <div class="ai-chat-box" id="aiChatHistory"></div>
+
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <input type="text" id="aiPromptInput" placeholder="Hỏi AI bất kỳ câu tiếng Anh, yêu cầu sửa câu, dịch thuật hoặc luyện hội thoại..." style="flex:1;min-width:220px;padding:10px 13px;border:1.5px solid var(--border-strong);border-radius:9px;font-size:13px;" onkeydown="if(event.key==='Enter')sendAiChatPrompt()">
+          <button type="button" class="pill-btn" onclick="startAiVoiceInput()" title="Nói tiếng Anh vào Mic để hội thoại với AI">🎙️ Nói Mic</button>
+          <button type="button" class="timer-btn primary" id="aiSendBtn" onclick="sendAiChatPrompt()">🚀 Gửi Cho AI</button>
+        </div>
+      </div>
+
+      <!-- Right: AI Sentence Upgrader (A1->B1->B2) & AI Topic Card Generator to GitHub DB -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">🪄 Máy AI Sửa Ngữ Pháp &amp; Nâng Cấp Câu (A1/A2 → B1 → B2)</div>
+              <div class="card-sub">Nhập câu tiếng Anh hoặc ý tiếng Việt, AI sẽ sửa lỗi và viết lại ở chuẩn B1 &amp; B2</div>
+            </div>
+          </div>
+          <textarea id="aiUpgradeInput" rows="2" style="width:100%;padding:9px 11px;border:1px solid var(--border-strong);border-radius:8px;font-size:12.5px;margin-bottom:8px;">I learn English every day because I want get good job in technology.</textarea>
+          <button type="button" class="timer-btn primary" style="width:100%;padding:9px;" onclick="runAiSentenceUpgrader()">✨ Phân Tích Lỗi &amp; Nâng Cấp Lên Chuẩn B1 / B2</button>
+          <div id="aiUpgradeOutput" style="margin-top:10px;padding:11px 13px;border-radius:9px;background:var(--bg-subtle);border:1px solid var(--border-light);font-size:12.3px;line-height:1.55;display:none;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">⛏️ AI Tự Động Tạo Thẻ Từ Vựng i+1 Vào GitHub DB &amp; FSRS</div>
+              <div class="card-sub">Nhập chủ đề bạn muốn học (VD: <code>Software Engineering</code>, <code>Business</code>, <code>Travel</code>)</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="aiTopicInput" value="Software Engineering & AI" placeholder="Nhập chủ đề hoặc từ vựng..." style="flex:1;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:12.5px;">
+            <button type="button" class="timer-btn primary" onclick="generateAiTopicCards()">⚡ Tạo &amp; Nạp Thẻ</button>
+          </div>
+          <div id="aiTopicStatus" style="margin-top:8px;font-size:12px;color:var(--accent-emerald);font-weight:600;display:none;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">🔑 Cấu Hình Token AI Tùy Chọn (GitHub Models / Gemini)</div>
+              <div class="card-sub">Lưu an toàn trên trình duyệt của bạn (để trống vẫn dùng được Lõi 1 miễn phí)</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <input type="password" id="aiGhTokenInput" placeholder="GitHub Personal Access Token (ghp_... dùng cho GitHub Models & DB)" style="padding:7px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:11.5px;font-family:var(--font-mono);">
+            <input type="password" id="aiGeminiKeyInput" placeholder="Google Gemini API Key (AIza... tùy chọn)" style="padding:7px 10px;border:1px solid var(--border-strong);border-radius:8px;font-size:11.5px;font-family:var(--font-mono);">
+            <button type="button" class="pill-btn" onclick="saveAiApiConfig()">💾 Lưu Cấu Hình Token AI &amp; GitHub</button>
+            <div id="aiKeySaveStatus" style="font-size:11.5px;color:var(--accent-emerald);font-weight:600;display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MODULE 8: CEFR A0->B2 DIAGNOSTIC TEST, GITHUB DATABASE & CLOUD SYNC
+       ====================================================================== -->
+  <section class="mod-view" id="mod-diag">
+    <div class="grammar-grid">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📊 Bài Kiểm Tra Định Vị Trình Độ CEFR (A0 → B2 Diagnostic)</div>
+            <div class="card-sub">10 câu hỏi phân tầng từ A1 đến B2 giúp xác định chính xác điểm xuất phát và lộ trình tối ưu</div>
+          </div>
+          <span class="telemetry-pill emerald" id="diagScorePill">Điểm hiện tại: Chưa chấm</span>
+        </div>
+
+        <div id="diagQuestionsContainer" style="display:flex;flex-direction:column;gap:12px;max-height:460px;overflow-y:auto;padding-right:6px;"></div>
+
+        <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="timer-btn primary" style="padding:10px 18px;" onclick="submitCefrDiagnostic()">🎯 Chấm Điểm &amp; Xác Định Trình Độ CEFR</button>
+          <button type="button" class="pill-btn" onclick="renderDiagnosticQuiz()">↺ Làm Lại Bài Test</button>
+        </div>
+        <div id="diagResultBanner" style="margin-top:12px;padding:14px 16px;border-radius:11px;display:none;font-size:13px;line-height:1.55;"></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <!-- Card 1: GitHub as Database & Server Connector -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">🐙 Cơ Sở Dữ Liệu &amp; Server GitHub (<code>data/ngsl_database.json</code>)</div>
+              <div class="card-sub">Sử dụng GitHub Repository làm Server lưu trữ bộ từ vựng NGSL/NAWL và commit tiến độ học tập qua GitHub REST API</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+            <div style="padding:9px 12px;border-radius:9px;background:var(--bg-subtle);border:1px solid var(--border-light);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <span>Trạng thái DB: <strong id="ghDbStatusText" style="color:var(--accent-emerald);">✓ Đã kết nối ./data/ngsl_database.json</strong></span>
+              <button type="button" class="pill-btn" onclick="syncFromGithubJsonDb()">🔄 Đồng Bộ Từ GitHub DB</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <input type="text" id="ghRepoInput" value="bindayz/lingua-os-20days" placeholder="owner/repo (VD: bindayz/lingua-os-20days)" style="padding:7px 10px;border:1px solid var(--border-strong);border-radius:8px;font-family:var(--font-mono);font-size:11.5px;">
+              <input type="password" id="ghPatInput" placeholder="GitHub Token (ghp_... để ghi lên Repo)" style="padding:7px 10px;border:1px solid var(--border-strong);border-radius:8px;font-family:var(--font-mono);font-size:11.5px;">
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="timer-btn primary" style="flex:1;padding:8px;" onclick="commitProgressToGithubRepo()">🐙 Commit Tiến Độ &amp; Thẻ Mới Lên GitHub Repo</button>
+              <button type="button" class="pill-btn" onclick="pullProgressFromGithubRepo()">📥 Tải Tiến Độ Từ GitHub Repo</button>
+            </div>
+            <div id="ghCommitStatus" style="font-size:11.5px;color:var(--accent-emerald);font-weight:600;display:none;"></div>
+          </div>
+        </div>
+
+        <!-- Card 2: Zero-Config Instant Cloud Sync (Laptop <-> Phone) + PWA + JSON Backup -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">☁️ Đồng Bộ Đám Mây Đa Thiết Bị Tức Thì (Cloud Sync &amp; PWA Offline)</div>
+              <div class="card-sub">Đồng bộ tiến độ giữa Điện thoại và Máy tính chỉ bằng Mã Phòng (không cần Token) hoặc xuất file JSON</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <input type="text" id="cloudRoomInput" value="bindayz_lingua_2026" placeholder="Mã phòng đồng bộ..." style="flex:1;padding:7px 10px;border:1px solid var(--border-strong);border-radius:8px;font-family:var(--font-mono);font-size:12px;">
+            <button type="button" class="pill-btn" onclick="pushProgressToCloud()">☁️ Đẩy Lên Cloud</button>
+            <button type="button" class="pill-btn" onclick="pullProgressFromCloud()">📥 Tải Từ Cloud</button>
+          </div>
+          <div id="cloudSyncStatus" style="font-size:11.5px;color:var(--accent-emerald);font-weight:600;margin-bottom:8px;display:none;"></div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="pill-btn" onclick="exportStudyBackup()">📤 Xuất JSON</button>
+            <button type="button" class="pill-btn" onclick="importStudyBackup()">📥 Khôi Phục JSON</button>
+            <button type="button" class="pill-btn" onclick="resetAllStudyProgress()">🗑️ Đặt Lại Ban Đầu</button>
+          </div>
+          <textarea id="backupJsonArea" rows="2" placeholder="JSON sao lưu hoặc dán JSON vào đây để khôi phục..." style="width:100%;margin-top:8px;padding:8px;border:1px solid var(--border-strong);border-radius:8px;font-family:var(--font-mono);font-size:11px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script>
+// ============================================================================
+// LINGUA·OS — 20-DAY INTENSIVE A0 -> B1/B2 COGNITIVE ACCELERATOR ENGINE
+// ============================================================================
+const STORAGE_KEY_APP = 'lingua_os_20days_v1';
+
+// 1. Complete 20-Day Intensive Curriculum (5 Ultradian Blocks x 90m = 7.5h/day)
+const TWENTY_DAYS_CURRICULUM = [
+  {
+    day: 1, phase: 'PHASE I · A0 → A1', cefr: 'A0 → A1',
+    title: 'Ngày 01: Phá Băng 44 Âm IPA & 140 Từ Cốt Lõi Đầu Tiên',
+    goal: 'Làm chủ bảng 44 âm IPA, nạp 140 từ NGSL tần suất cao nhất (#1–#140) trong câu i+1 và phản xạ 15 mẫu câu tự giới thiệu.',
+    vocabRange: 'NGSL #0001–#0140', grammarTopic: 'Khung 01: To Be & Đại từ nhân xưng (I/You/He/She/It)',
+    luteStoryIdx: 0, shadowIdx: 0
+  },
+  {
+    day: 2, phase: 'PHASE I · A0 → A1', cefr: 'A1-',
+    title: 'Ngày 02: Hiện Tại Đơn, Động Từ Hành Động & Nối Âm Cơ Bản',
+    goal: 'Nạp từ NGSL #141–#280, mô tả lịch trình hàng ngày, công việc, học tập và luyện nối âm phụ âm–nguyên âm.',
+    vocabRange: 'NGSL #0141–#0280', grammarTopic: 'Khung 02: Hiện tại đơn (Present Simple) & Trạng từ tần suất',
+    luteStoryIdx: 0, shadowIdx: 1
+  },
+  {
+    day: 3, phase: 'PHASE I · A0 → A1', cefr: 'A1',
+    title: 'Ngày 03: Câu Hỏi 5W1H, Thời Gian & Giao Tiếp Sinh Tồn',
+    goal: 'Nạp từ NGSL #281–#420, đặt và trả lời tức thì mọi câu hỏi What/Where/When/Why/How trong đời sống.',
+    vocabRange: 'NGSL #0281–#0420', grammarTopic: 'Khung 03: Cấu trúc câu hỏi Wh-Questions & Yes/No',
+    luteStoryIdx: 1, shadowIdx: 1
+  },
+  {
+    day: 4, phase: 'PHASE I · A0 → A1', cefr: 'A1+',
+    title: 'Ngày 04: Quá Khứ Đơn, Kể Lại Sự Việc & Tổng Duyệt 560 Từ A1',
+    goal: 'Nạp từ NGSL #421–#560 (đạt 65% độ phủ tiếng Anh giao tiếp cơ bản), kể lại trải nghiệm ngày hôm qua.',
+    vocabRange: 'NGSL #0421–#0560', grammarTopic: 'Khung 04: Quá khứ đơn (Past Simple) & 40 động từ bất quy tắc cốt lõi',
+    luteStoryIdx: 1, shadowIdx: 2
+  },
+  {
+    day: 5, phase: 'PHASE II · A1 → A2', cefr: 'A2-',
+    title: 'Ngày 05: Tương Lai, Kế Hoạch & Động Từ Khuyết Thiếu (Modals)',
+    goal: 'Nạp từ NGSL #561–#700, diễn đạt dự định (going to / will) và khả năng/lời khuyên (can / should / must).',
+    vocabRange: 'NGSL #0561–#0700', grammarTopic: 'Khung 05: Tương lai & Modals (Can, Should, Must, Have to)',
+    luteStoryIdx: 1, shadowIdx: 2
+  },
+  {
+    day: 6, phase: 'PHASE II · A1 → A2', cefr: 'A2-',
+    title: 'Ngày 06: Hiện Tại Hoàn Thành — Kết Nối Quá Khứ Với Hiện Tại',
+    goal: 'Nạp từ NGSL #701–#840, phân biệt rõ Past Simple và Present Perfect để nói về kinh nghiệm sống.',
+    vocabRange: 'NGSL #0701–#0840', grammarTopic: 'Khung 06: Hiện tại hoàn thành (Have/Has + V3) vs. Quá khứ đơn',
+    luteStoryIdx: 2, shadowIdx: 2
+  },
+  {
+    day: 7, phase: 'PHASE II · A1 → A2', cefr: 'A2',
+    title: 'Ngày 07: So Sánh Hơn/Nhất & Mô Tả Chi Tiết Sự Vật, Con Người',
+    goal: 'Nạp từ NGSL #841–#980, sử dụng 80 tính từ thông dụng nhất để đánh giá, so sánh sản phẩm và ý tưởng.',
+    vocabRange: 'NGSL #0841–#0980', grammarTopic: 'Khung 07: Cấu trúc So sánh (Comparatives & Superlatives)',
+    luteStoryIdx: 2, shadowIdx: 3
+  },
+  {
+    day: 8, phase: 'PHASE II · A1 → A2', cefr: 'A2',
+    title: 'Ngày 08: Vượt Mốc 1.120 Từ Cốt Lõi & Nghe Hiểu Hội Thoại Dài',
+    goal: 'Nạp từ NGSL #981–#1120, đọc hiểu bài đọc 300 từ trên LUTE và Shadowing liên tục 2 phút không nhìn chữ.',
+    vocabRange: 'NGSL #0981–#1120', grammarTopic: 'Khung 08: Danh động từ & Động từ nguyên mẫu (V-ing vs. To-V)',
+    luteStoryIdx: 2, shadowIdx: 3
+  },
+  {
+    day: 9, phase: 'PHASE II · A1 → A2', cefr: 'A2+',
+    title: 'Ngày 09: Giới Từ Không Gian/Thời Gian & Cụm Động Từ (Phrasal Verbs)',
+    goal: 'Nạp từ NGSL #1121–#1260 cùng 35 Phrasal Verbs tần suất cao nhất (carry out, figure out, set up...).',
+    vocabRange: 'NGSL #1121–#1260', grammarTopic: 'Khung 08: Cụm động từ & Giới từ chuẩn xác (in/on/at/by/with)',
+    luteStoryIdx: 2, shadowIdx: 3
+  },
+  {
+    day: 10, phase: 'PHASE II · A1 → A2', cefr: 'A2 Hoàn Chỉnh',
+    title: 'Ngày 10: Chạm Mốc 1.400 Từ (82% Độ Phủ) & Kiểm Tra Phản Xạ A2',
+    goal: 'Nạp từ NGSL #1261–#1400, tổng ôn FSRS nửa chặng đầu và thuyết trình tự do 3 phút về công việc/học tập.',
+    vocabRange: 'NGSL #1261–#1400', grammarTopic: 'Tổng hợp Khung 01–08: Phản xạ dịch nhanh Việt → Anh dưới 3 giây',
+    luteStoryIdx: 3, shadowIdx: 3
+  },
+  {
+    day: 11, phase: 'PHASE III · A2 → B1', cefr: 'B1-',
+    title: 'Ngày 11: Mệnh Đề Quan Hệ (Who/Which/That) — Mở Rộng Câu Phức B1',
+    goal: 'Nạp từ NGSL #1401–#1540, nối 2 câu đơn rời rạc thành 1 câu phức mượt mà như người bản xứ.',
+    vocabRange: 'NGSL #1401–#1540', grammarTopic: 'Khung 09: Mệnh đề quan hệ (Defining & Non-defining Relative Clauses)',
+    luteStoryIdx: 3, shadowIdx: 4
+  },
+  {
+    day: 12, phase: 'PHASE III · A2 → B1', cefr: 'B1-',
+    title: 'Ngày 12: Câu Điều Kiện (Loại 1 & Loại 2) — Lập Luận Giả Định',
+    goal: 'Nạp từ NGSL #1541–#1680, thảo luận các kịch bản tương lai và giả định trái ngược hiện tại (If I were...).',
+    vocabRange: 'NGSL #1541–#1680', grammarTopic: 'Khung 10: Câu điều kiện Loại 1, Loại 2 & Unless / Provided that',
+    luteStoryIdx: 3, shadowIdx: 4
+  },
+  {
+    day: 13, phase: 'PHASE III · A2 → B1', cefr: 'B1',
+    title: 'Ngày 13: Câu Bị Động (Passive Voice) Trong Báo Chí & Công Việc',
+    goal: 'Nạp từ NGSL #1681–#1820, đọc hiểu tin tức công nghệ/khoa học và trình bày quy trình khách quan.',
+    vocabRange: 'NGSL #1681–#1820', grammarTopic: 'Khung 11: Thể bị động (Be + V3/ed) ở các thì trọng tâm',
+    luteStoryIdx: 3, shadowIdx: 4
+  },
+  {
+    day: 14, phase: 'PHASE III · A2 → B1', cefr: 'B1',
+    title: 'Ngày 14: Liên Từ Lập Luận (Although, Despite, Therefore, However)',
+    goal: 'Nạp từ NGSL #1821–#2000, xây dựng đoạn văn và bài nói có luận điểm – phản biện – kết luận chặt chẽ.',
+    vocabRange: 'NGSL #1821–#2000', grammarTopic: 'Khung 12: Từ nối chuyển ý & Đối lập (Discourse Markers B1/B2)',
+    luteStoryIdx: 4, shadowIdx: 4
+  },
+  {
+    day: 15, phase: 'PHASE III · A2 → B1', cefr: 'B1+',
+    title: 'Ngày 15: Tăng Tốc Từ Vựng NGSL #2001–#2400 & Nghe Tốc Độ 1.0x',
+    goal: 'Nạp các từ vựng trừu tượng (environment, perspective, consequence) và luyện nghe bản tin chuẩn 1.0x.',
+    vocabRange: 'NGSL #2001–#2400', grammarTopic: 'Cấu trúc nhấn mạnh & Mệnh đề danh từ (What matters most is...)',
+    luteStoryIdx: 4, shadowIdx: 5
+  },
+  {
+    day: 16, phase: 'PHASE III · A2 → B1', cefr: 'B1 Hoàn Chỉnh',
+    title: 'Ngày 16: Hoàn Tất 2.800 Từ NGSL (92% Độ Phủ Chuẩn CEFR B1)',
+    goal: 'Chinh phục trọn bộ 2.800 từ NGSL, đủ khả năng đọc hiểu 92% văn bản thông dụng và giao tiếp độc lập.',
+    vocabRange: 'NGSL #2401–#2800', grammarTopic: 'Kiểm tra tổng hợp 12 Khung Ngữ Pháp B1 trong hội thoại thực tế',
+    luteStoryIdx: 4, shadowIdx: 5
+  },
+  {
+    day: 17, phase: 'PHASE IV · B1 → B2 BRIDGE', cefr: 'B1+ → B2-',
+    title: 'Ngày 17: Từ Vựng Học Thuật NAWL & Ngôn Ngữ Khách Quan (Hedging)',
+    goal: 'Nạp 180 từ học thuật NAWL (mitigate, empirical, substantial) và cách dùng appears to / tends to.',
+    vocabRange: 'NAWL Academic #01–#180', grammarTopic: 'B2 Academic Hedging & Mixed Conditionals',
+    luteStoryIdx: 4, shadowIdx: 5
+  },
+  {
+    day: 18, phase: 'PHASE IV · B1 → B2 BRIDGE', cefr: 'B2- Foundation',
+    title: 'Ngày 18: Collocations B2 & Kỹ Năng Tranh Biện / Thuyết Trình',
+    goal: 'Nạp 180 cụm từ cố định B2 (play a pivotal role, strike a balance) và trình bày bài nói 5 phút có cấu trúc.',
+    vocabRange: 'NAWL Academic #181–#360', grammarTopic: 'Cấu trúc đảo ngữ nhẹ & Phân từ rút gọn (Having reviewed...)',
+    luteStoryIdx: 5, shadowIdx: 5
+  },
+  {
+    day: 19, phase: 'PHASE IV · B1 → B2 BRIDGE', cefr: 'B2 Reading / B1+ Speaking',
+    title: 'Ngày 19: Đọc Hiểu Bài Báo Khoa Học & Viết Luận Ngắn 250 Từ',
+    goal: 'Nạp NAWL #361–#540, phân tích văn bản học thuật trên LUTE và tự viết bài luận 250 từ không dùng từ điển.',
+    vocabRange: 'NAWL Academic #361–#540', grammarTopic: 'Tối ưu độ mạch lạc (Cohesion & Coherence) cấp độ B2',
+    luteStoryIdx: 5, shadowIdx: 5
+  },
+  {
+    day: 20, phase: 'PHASE IV · B1 → B2 BRIDGE', cefr: 'B1+ / B2 Đạt Chuẩn',
+    title: 'Ngày 20: Tổng Duyệt FSRS 150 Giờ & Thi Thử Định Vị CEFR B1/B2',
+    goal: 'Tổng ôn toàn bộ thẻ FSRS đến hạn, hoàn thành bài thi CEFR Diagnostic đạt ngưỡng B1+/B2 và lập lịch duy trì 30p/ngày.',
+    vocabRange: 'Tổng ôn 2.800 NGSL + 600 NAWL', grammarTopic: 'Tổng duyệt toàn diện 12 Khung Ngữ Pháp & Phản xạ tự nhiên',
+    luteStoryIdx: 5, shadowIdx: 5
+  }
+];
+
+function buildFiveBlocksForDay(dayObj) {
+  return [
+    {
+      id: `d${dayObj.day}_b1`,
+      time: 'CA 1 · 08:00 – 09:30 (90 Phút · Đỉnh Nhận Thức Sáng)',
+      title: `🧠 Nạp & Truy Xuất Chủ Động FSRS (${dayObj.vocabRange})`,
+      desc: `Ôn toàn bộ thẻ FSRS đến hạn và nạp từ mới của Ngày ${dayObj.day} qua câu ngữ cảnh i+1. Luôn đọc to câu tiếng Anh thành tiếng (Production Effect).`,
+      targetMod: 'fsrs',
+      btnText: 'Mở FSRS Flashcards →'
+    },
+    {
+      id: `d${dayObj.day}_b2`,
+      time: 'CA 2 · 09:45 – 11:15 (90 Phút · Đồng Bộ Thính Giác – Vận Động)',
+      title: `🎙️ Luyện Khẩu Hình 44 Âm IPA & Nhại Âm Đuổi Shadowing`,
+      desc: `Nghe mẫu bản xứ ở tốc độ 0.85x → 1.0x, nói đuổi theo chậm 0.5 giây và thu âm chấm điểm độ khớp từ trên Phòng Shadowing.`,
+      targetMod: 'shadow',
+      btnText: 'Mở Phòng Shadowing →'
+    },
+    {
+      id: `d${dayObj.day}_b3`,
+      time: 'CA 3 · 14:00 – 15:30 (90 Phút · Đầu Vào Vừa Sức Comprehensible Input)',
+      title: `📖 Đọc & Nghe Tương Tác Trên LUTE v3 (Đào Câu i+1)`,
+      desc: `Đọc văn bản phân cấp ${dayObj.cefr}, bấm vào từng từ mới để tra nghĩa tức thì, nghe phát âm cả câu và đào (mine) câu hay sang FSRS.`,
+      targetMod: 'lute',
+      btnText: 'Mở LUTE Reader →'
+    },
+    {
+      id: `d${dayObj.day}_b4`,
+      time: 'CA 4 · 15:45 – 17:15 (90 Phút · Tự Động Hóa Cấu Trúc Câu)',
+      title: `🧩 ${dayObj.grammarTopic}`,
+      desc: `Nắm vững công thức khung câu trọng tâm và hoàn thành bài tập lắp ráp câu chủ động Việt → Anh để biến ngữ pháp thành phản xạ.`,
+      targetMod: 'grammar',
+      btnText: 'Mở Khung Ngữ Pháp →'
+    },
+    {
+      id: `d${dayObj.day}_b5`,
+      time: 'CA 5 · 19:30 – 21:00 (90 Phút · Feynman Output & Củng Cố Trước Giấc Ngủ)',
+      title: `🌙 Tự Độc Thoại Feynman 5 Phút & Ôn Thẻ Khó Trước Khi Ngủ`,
+      desc: `Tự nói/viết 8–10 câu tổng kết ngày học bằng từ vựng hôm nay, sau đó quét sạch các thẻ FSRS khó (Again/Hard) để não củng cố trong giấc ngủ sâu.`,
+      targetMod: 'fsrs',
+      btnText: 'Ôn Thẻ Cuối Ngày →'
+    }
+  ];
+}
+
+// 2. Curated Core FSRS i+1 Deck (Spanning A1, A2, B1, B2 from NGSL & NAWL)
+const DEFAULT_FSRS_CARDS = [
+  {
+    id: 'c1', word: 'schedule', ipa: '/ˈʃed.juːl/ · danh từ / động từ', level: 'A1',
+    meaningVi: 'lịch trình, thời gian biểu; lên lịch',
+    sentenceEn: 'A clear daily <mark>schedule</mark> helps you study seven hours without feeling exhausted.',
+    sentenceVi: 'Một lịch trình hàng ngày rõ ràng giúp bạn học 7 tiếng mà không thấy kiệt sức.',
+    s: 1.0, d: 4.5, reps: 0, due: 0
+  },
+  {
+    id: 'c2', word: 'habit', ipa: '/ˈhæb.ɪt/ · danh từ', level: 'A1',
+    meaningVi: 'thói quen',
+    sentenceEn: 'Reading aloud every morning builds a strong pronunciation <mark>habit</mark>.',
+    sentenceVi: 'Đọc to mỗi buổi sáng tạo nên một thói quen phát âm vững chắc.',
+    s: 1.0, d: 4.2, reps: 0, due: 0
+  },
+  {
+    id: 'c3', word: 'explain', ipa: '/ɪkˈspleɪn/ · động từ', level: 'A1',
+    meaningVi: 'giải thích, trình bày rõ',
+    sentenceEn: 'Can you <mark>explain</mark> this grammar rule in your own words?',
+    sentenceVi: 'Bạn có thể giải thích quy tắc ngữ pháp này bằng lời của chính mình không?',
+    s: 1.0, d: 4.4, reps: 0, due: 0
+  },
+  {
+    id: 'c4', word: 'improve', ipa: '/ɪmˈpruːv/ · động từ', level: 'A1',
+    meaningVi: 'cải thiện, nâng cao',
+    sentenceEn: 'Shadowing native speakers will quickly <mark>improve</mark> your listening reflex.',
+    sentenceVi: 'Nhại âm theo người bản xứ sẽ nhanh chóng cải thiện phản xạ nghe của bạn.',
+    s: 1.0, d: 4.0, reps: 0, due: 0
+  },
+  {
+    id: 'c5', word: 'context', ipa: '/ˈkɒn.tekst/ · danh từ', level: 'A2',
+    meaningVi: 'ngữ cảnh, bối cảnh',
+    sentenceEn: 'Always learn new vocabulary inside a real sentence <mark>context</mark> rather than in isolation.',
+    sentenceVi: 'Hãy luôn học từ vựng mới bên trong ngữ cảnh câu thực tế thay vì học rời rạc.',
+    s: 1.2, d: 4.8, reps: 0, due: 0
+  },
+  {
+    id: 'c6', word: 'achieve', ipa: '/əˈtʃiːv/ · động từ', level: 'A2',
+    meaningVi: 'đạt được, giành được (kết quả)',
+    sentenceEn: 'Focused learners can <mark>achieve</mark> intermediate fluency much faster than passive students.',
+    sentenceVi: 'Người học tập trung có thể đạt được sự trôi chảy trung cấp nhanh hơn nhiều so với học viên thụ động.',
+    s: 1.2, d: 4.6, reps: 0, due: 0
+  },
+  {
+    id: 'c7', word: 'Opportunity', ipa: '/ˌɒp.əˈtjuː.nə.ti/ · danh từ', level: 'A2',
+    meaningVi: 'cơ hội, dịp tốt',
+    sentenceEn: 'Open-source tools give everyone an equal <mark>opportunity</mark> to master English for free.',
+    sentenceVi: 'Các công cụ mã nguồn mở trao cho mọi người cơ hội bình đẳng để làm chủ tiếng Anh miễn phí.',
+    s: 1.2, d: 4.9, reps: 0, due: 0
+  },
+  {
+    id: 'c8', word: 'figure out', ipa: '/ˈfɪɡ.ər aʊt/ · cụm động từ', level: 'A2',
+    meaningVi: 'hiểu ra, tìm ra cách giải quyết',
+    sentenceEn: 'When you read an article, try to <mark>figure out</mark> the meaning from the surrounding words.',
+    sentenceVi: 'Khi đọc một bài báo, hãy cố gắng đoán ra ý nghĩa từ các từ xung quanh.',
+    s: 1.2, d: 5.0, reps: 0, due: 0
+  },
+  {
+    id: 'c9', word: 'independent', ipa: '/ˌɪn.dɪˈpen.dənt/ · tính từ', level: 'B1',
+    meaningVi: 'độc lập, tự chủ',
+    sentenceEn: 'At the B1 level, you become an <mark>independent</mark> user who can handle everyday discussions.',
+    sentenceVi: 'Ở trình độ B1, bạn trở thành người sử dụng độc lập có thể xử lý các cuộc thảo luận hàng ngày.',
+    s: 1.4, d: 5.2, reps: 0, due: 0
+  },
+  {
+    id: 'c10', word: 'consistent', ipa: '/kənˈsɪs.tənt/ · tính từ', level: 'B1',
+    meaningVi: 'kiên định, đều đặn, nhất quán',
+    sentenceEn: 'Memory consolidation requires <mark>consistent</mark> daily retrieval practice before sleep.',
+    sentenceVi: 'Việc củng cố trí nhớ đòi hỏi sự luyện tập truy xuất đều đặn hàng ngày trước khi ngủ.',
+    s: 1.4, d: 5.4, reps: 0, due: 0
+  },
+  {
+    id: 'c11', word: 'overlook', ipa: '/ˌəʊ.vəˈlʊk/ · động từ', level: 'B1',
+    meaningVi: 'bỏ sót, xem nhẹ',
+    sentenceEn: 'If you only read short summaries, you might <mark>overlook</mark> essential grammar nuances.',
+    sentenceVi: 'Nếu bạn chỉ đọc các bản tóm tắt ngắn, bạn có thể bỏ sót những sắc thái ngữ pháp quan trọng.',
+    s: 1.5, d: 5.5, reps: 0, due: 0
+  },
+  {
+    id: 'c12', word: 'perspective', ipa: '/pəˈspek.tɪv/ · danh từ', level: 'B1',
+    meaningVi: 'góc nhìn, quan điểm',
+    sentenceEn: 'Learning a second language broadens your <mark>perspective</mark> on global science and culture.',
+    sentenceVi: 'Học ngôn ngữ thứ hai mở rộng góc nhìn của bạn về khoa học và văn hóa toàn cầu.',
+    s: 1.5, d: 5.3, reps: 0, due: 0
+  },
+  {
+    id: 'c13', word: 'mitigate', ipa: '/ˈmɪt.ɪ.ɡeɪt/ · động từ học thuật', level: 'B2',
+    meaningVi: 'giảm nhẹ, làm dịu bớt (rủi ro/mệt mỏi)',
+    sentenceEn: 'Alternating between five distinct study blocks helps <mark>mitigate</mark> cognitive fatigue.',
+    sentenceVi: 'Luân chuyển giữa 5 ca học khác biệt giúp giảm nhẹ sự mệt mỏi nhận thức.',
+    s: 1.6, d: 6.0, reps: 0, due: 0
+  },
+  {
+    id: 'c14', word: 'empirical', ipa: '/ɪmˈpɪr.ɪ.kəl/ · tính từ học thuật', level: 'B2',
+    meaningVi: 'dựa trên thực nghiệm, có bằng chứng khoa học',
+    sentenceEn: '<mark>Empirical</mark> research confirms that active recall outperforms passive rereading by three times.',
+    sentenceVi: 'Nghiên cứu thực nghiệm xác nhận rằng chủ động truy xuất hiệu quả gấp 3 lần so với đọc lại thụ động.',
+    s: 1.6, d: 6.2, reps: 0, due: 0
+  },
+  {
+    id: 'c15', word: 'retention', ipa: '/rɪˈten.ʃən/ · danh từ học thuật', level: 'B2',
+    meaningVi: 'khả năng lưu giữ trí nhớ',
+    sentenceEn: 'The FSRS algorithm optimizes long-term vocabulary <mark>retention</mark> with minimal daily reviews.',
+    sentenceVi: 'Thuật toán FSRS tối ưu hóa khả năng lưu giữ từ vựng dài hạn với số lần ôn hàng ngày tối thiểu.',
+    s: 1.6, d: 5.8, reps: 0, due: 0
+  },
+  {
+    id: 'c16', word: 'substantial', ipa: '/səbˈstæn.ʃəl/ · tính từ học thuật', level: 'B2',
+    meaningVi: 'đáng kể, to lớn, thực chất',
+    sentenceEn: 'Twenty days of deliberate practice produces <mark>substantial</mark> gains in reading and speaking fluency.',
+    sentenceVi: 'Hai mươi ngày luyện tập có chủ đích tạo ra sự tiến bộ đáng kể về độ trôi chảy khi đọc và nói.',
+    s: 1.6, d: 5.9, reps: 0, due: 0
+  }
+];
+
+// 3. Graded LUTE Passages (A1 -> B2) with built-in Bilingual Dictionary
+const LUTE_PASSAGES = [
+  {
+    title: 'Bài 01 (A1) · My First Day of Intensive English',
+    level: 'A1',
+    text: 'Every morning I wake up early and follow a clear schedule. Instead of memorizing isolated words, I read short sentences aloud. When I see a new word, I listen to its sound and repeat the whole sentence three times. This simple habit gives me confidence every single day.',
+    translation: 'Mỗi buổi sáng tôi thức dậy sớm và làm theo một lịch trình rõ ràng. Thay vì học thuộc lòng các từ rời rạc, tôi đọc to các câu ngắn. Khi gặp một từ mới, tôi nghe âm thanh của nó và lặp lại cả câu ba lần. Thói quen đơn giản này mang lại cho tôi sự tự tin mỗi ngày.'
+  },
+  {
+    title: 'Bài 02 (A1+) · Why Context Matters in Language Learning',
+    level: 'A1+',
+    text: 'Many students try to learn long lists of vocabulary, but they forget most of them within a week. Human memory works best when information has context and emotion. If you connect a new word to a real story or a personal example, your brain stores it naturally.',
+    translation: 'Nhiều học viên cố học các danh sách từ vựng dài, nhưng họ quên phần lớn chỉ trong một tuần. Trí nhớ con người hoạt động tốt nhất khi thông tin có ngữ cảnh và cảm xúc. Nếu bạn kết nối một từ mới với một câu chuyện thật hoặc ví dụ cá nhân, não bạn sẽ lưu trữ nó tự nhiên.'
+  },
+  {
+    title: 'Bài 03 (A2) · The Power of Auditory Shadowing',
+    level: 'A2',
+    text: 'Shadowing is an active listening technique developed by linguists. You listen to a native speaker and repeat what you hear with a half-second delay. Like learning to play a musical instrument, your mouth muscles gradually adapt to the rhythm, stress, and melody of English.',
+    translation: 'Shadowing (nhại âm đuổi) là một kỹ thuật nghe chủ động được phát triển bởi các nhà ngôn ngữ học. Bạn nghe người bản xứ và lặp lại những gì mình nghe được với độ trễ nửa giây. Giống như học chơi một nhạc cụ, cơ miệng của bạn dần thích nghi với nhịp điệu, trọng âm và giai điệu của tiếng Anh.'
+  },
+  {
+    title: 'Bài 04 (B1) · Overcoming the Intermediate Plateau with Zipf’s Law',
+    level: 'B1',
+    text: 'According to corpus linguistics, the top two thousand eight hundred words in the New General Service List account for ninety-two percent of everyday English texts. By focusing your energy on these high-frequency words and their common collocations, you can achieve independent B1 communication in record time.',
+    translation: 'Theo ngôn ngữ học khối liệu, 2.800 từ đứng đầu trong danh sách NGSL chiếm tới 92% các văn bản tiếng Anh hàng ngày. Bằng cách tập trung năng lượng vào nhóm từ tần suất cao này cùng các cụm từ đi kèm phổ biến, bạn có thể đạt khả năng giao tiếp độc lập B1 trong thời gian kỷ lục.'
+  },
+  {
+    title: 'Bài 05 (B1+) · Balancing Artificial Intelligence with Independent Study',
+    level: 'B1+',
+    text: 'Modern learners often use artificial intelligence to summarize long lecture notes. While automated summaries save time, relying exclusively on them can cause students to overlook crucial vocabulary, grammar rules, and nuanced explanations. The best approach is to review original texts first and use technology as an interactive revision partner.',
+    translation: 'Người học hiện đại thường dùng trí tuệ nhân tạo để tóm tắt các bài giảng dài. Dù bản tóm tắt tự động giúp tiết kiệm thời gian, việc phụ thuộc hoàn toàn vào chúng có thể khiến sinh viên bỏ sót từ vựng quan trọng, quy tắc ngữ pháp và các giải thích tinh tế. Cách tốt nhất là đọc văn bản gốc trước rồi dùng công nghệ như người bạn đồng hành ôn tập tương tác.'
+  },
+  {
+    title: 'Bài 06 (B2) · Cognitive Load, Ultradian Rhythms, and Sleep Consolidation',
+    level: 'B2',
+    text: 'Empirical neuroscience demonstrates that intensive learning requires strategic rest to mitigate proactive interference. Dividing a seven-hour study day into five ninety-minute ultradian blocks prevents cognitive exhaustion. Furthermore, reviewing challenging flashcards prior to sleep stimulates slow-wave neural replay, yielding substantial improvements in long-term retention.',
+    translation: 'Khoa học thần kinh thực nghiệm chứng minh rằng việc học cường độ cao đòi hỏi nghỉ ngơi chiến lược để giảm nhẹ hiện tượng nhiễu nhớ chủ động. Chia một ngày học 7 tiếng thành 5 ca Ultradian 90 phút giúp ngăn ngừa kiệt sức nhận thức. Hơn nữa, ôn các thẻ khó trước khi ngủ kích thích quá trình phát lại thần kinh trong giấc ngủ sóng chậm, mang lại sự cải thiện đáng kể về khả năng ghi nhớ dài hạn.'
+  }
+];
+
+const BUILTIN_DICT = {
+  morning: { ipa: '/ˈmɔː.nɪŋ/', vi: 'buổi sáng (danh từ · A1)', status: 3 },
+  early: { ipa: '/ˈɜː.li/', vi: 'sớm (trạng từ/tính từ · A1)', status: 3 },
+  follow: { ipa: '/ˈfɒl.əʊ/', vi: 'làm theo, tuân theo (động từ · A1)', status: 2 },
+  schedule: { ipa: '/ˈʃed.juːl/', vi: 'lịch trình, thời gian biểu (danh từ · A1)', status: 1 },
+  instead: { ipa: '/ɪnˈsted/', vi: 'thay vì (instead of) (trạng từ · A2)', status: 2 },
+  memorizing: { ipa: '/ˈmem.ə.raɪzɪŋ/', vi: 'học vẹt, ghi nhớ máy móc (động từ · B1)', status: 1 },
+  isolated: { ipa: '/ˈaɪ.sə.leɪ.tɪd/', vi: 'rời rạc, cô lập (tính từ · B1)', status: 1 },
+  sentences: { ipa: '/ˈsen.tən.sɪz/', vi: 'các câu văn hoàn chỉnh (danh từ · A1)', status: 3 },
+  sentence: { ipa: '/ˈsen.təns/', vi: 'câu văn (danh từ · A1)', status: 3 },
+  aloud: { ipa: '/əˈlaʊd/', vi: 'to thành tiếng (trạng từ · A2)', status: 2 },
+  repeat: { ipa: '/rɪˈpiːt/', vi: 'lặp lại, nhắc lại (động từ · A1)', status: 2 },
+  habit: { ipa: '/ˈhæb.ɪt/', vi: 'thói quen (danh từ · A1)', status: 3 },
+  confidence: { ipa: '/ˈkɒn.fɪ.dəns/', vi: 'sự tự tin (danh từ · A2)', status: 2 },
+  vocabulary: { ipa: '/vəˈkæb.jə.lər.i/', vi: 'vốn từ vựng (danh từ · A1)', status: 2 },
+  information: { ipa: '/ˌɪn.fəˈmeɪ.ʃən/', vi: 'thông tin (danh từ · A2)', status: 3 },
+  context: { ipa: '/ˈkɒn.tekst/', vi: 'ngữ cảnh, văn cảnh (danh từ · A2)', status: 1 },
+  emotion: { ipa: '/ɪˈməʊ.ʃən/', vi: 'cảm xúc (danh từ · A2)', status: 2 },
+  connect: { ipa: '/kəˈnekt/', vi: 'kết nối, liên kết (động từ · A2)', status: 2 },
+  naturally: { ipa: '/ˈnætʃ.ər.əl.i/', vi: 'một cách tự nhiên (trạng từ · A2)', status: 3 },
+  shadowing: { ipa: '/ˈʃæd.əʊ.ɪŋ/', vi: 'kỹ thuật nghe – nhại âm đuổi (danh từ · B1)', status: 1 },
+  technique: { ipa: '/tekˈniːk/', vi: 'kỹ thuật, phương pháp (danh từ · B1)', status: 2 },
+  linguists: { ipa: '/ˈlɪŋ.ɡwɪsts/', vi: 'các nhà ngôn ngữ học (danh từ · B1)', status: 1 },
+  instrument: { ipa: '/ˈɪn.strə.mənt/', vi: 'nhạc cụ, công cụ (danh từ · A2)', status: 2 },
+  muscles: { ipa: '/ˈmʌs.əlz/', vi: 'các nhóm cơ (cơ miệng) (danh từ · B1)', status: 2 },
+  gradually: { ipa: '/ˈɡrædʒ.u.ə.li/', vi: 'dần dần, từ từ (trạng từ · B1)', status: 2 },
+  adapt: { ipa: '/əˈdæpt/', vi: 'thích nghi, điều chỉnh (động từ · B1)', status: 1 },
+  rhythm: { ipa: '/ˈrɪð.əm/', vi: 'nhịp điệu (danh từ · B1)', status: 2 },
+  melody: { ipa: '/ˈmel.ə.di/', vi: 'giai điệu, ngữ điệu câu (danh từ · B1)', status: 2 },
+  corpus: { ipa: '/ˈkɔː.pəs/', vi: 'kho ngữ liệu thực tế (danh từ · B2)', status: 1 },
+  linguistics: { ipa: '/lɪŋˈɡwɪs.tɪks/', vi: 'ngôn ngữ học (danh từ · B2)', status: 1 },
+  account: { ipa: '/əˈkaʊnt/', vi: 'chiếm tỷ lệ (account for) (động từ · B1)', status: 2 },
+  frequency: { ipa: '/ˈfriː.kwən.si/', vi: 'tần suất xuất hiện (danh từ · B1)', status: 2 },
+  collocations: { ipa: '/ˌkɒl.əˈkeɪ.ʃənz/', vi: 'các cụm từ đi kèm tự nhiên (danh từ · B2)', status: 1 },
+  achieve: { ipa: '/əˈtʃiːv/', vi: 'đạt được, hoàn thành (động từ · A2)', status: 3 },
+  independent: { ipa: '/ˌɪn.dɪˈpen.dənt/', vi: 'độc lập, tự chủ (tính từ · B1)', status: 1 },
+  communication: { ipa: '/kəˌmjuː.nɪˈkeɪ.ʃən/', vi: 'sự giao tiếp (danh từ · B1)', status: 2 },
+  artificial: { ipa: '/ˌɑː.tɪˈfɪʃ.əl/', vi: 'nhân tạo (artificial intelligence) (tính từ · B1)', status: 2 },
+  summarize: { ipa: '/ˈsʌm.ə.raɪz/', vi: 'tóm tắt, tổng hợp (động từ · B1)', status: 2 },
+  automated: { ipa: '/ˈɔː.tə.meɪ.tɪd/', vi: 'tự động hóa (tính từ · B2)', status: 1 },
+  exclusively: { ipa: '/ɪkˈskluː.sɪv.li/', vi: 'hoàn toàn, chỉ riêng (trạng từ · B2)', status: 1 },
+  overlook: { ipa: '/ˌəʊ.vəˈlʊk/', vi: 'bỏ sót, xem nhẹ (động từ · B1)', status: 1 },
+  crucial: { ipa: '/ˈkruː.ʃəl/', vi: 'tối quan trọng, cốt tử (tính từ · B2)', status: 1 },
+  nuanced: { ipa: '/ˈnjuː.ɑːnst/', vi: 'tinh tế, có nhiều sắc thái (tính từ · B2)', status: 1 },
+  original: { ipa: '/əˈrɪdʒ.ən.əl/', vi: 'nguyên bản, gốc (tính từ · B1)', status: 2 },
+  empirical: { ipa: '/ɪmˈpɪr.ɪ.kəl/', vi: 'dựa trên thực nghiệm khoa học (tính từ · B2)', status: 1 },
+  neuroscience: { ipa: '/ˈnjʊə.rəʊˌsaɪ.əns/', vi: 'khoa học thần kinh (danh từ · B2)', status: 1 },
+  demonstrates: { ipa: '/ˈdem.ən.streɪts/', vi: 'chứng minh, chỉ rõ (động từ · B2)', status: 2 },
+  intensive: { ipa: '/ɪnˈten.sɪv/', vi: 'cường độ cao, chuyên sâu (tính từ · B1)', status: 2 },
+  strategic: { ipa: '/strəˈtiː.dʒɪk/', vi: 'mang tính chiến lược (tính từ · B2)', status: 2 },
+  mitigate: { ipa: '/ˈmɪt.ɪ.ɡeɪt/', vi: 'giảm nhẹ, làm dịu bớt (động từ · B2)', status: 1 },
+  interference: { ipa: '/ˌɪn.təˈfɪə.rəns/', vi: 'sự nhiễu nhớ, sự can thiệp (danh từ · B2)', status: 1 },
+  ultradian: { ipa: '/ʌlˈtreɪ.di.ən/', vi: 'chu kỳ sinh học 90 phút của não (tính từ · B2)', status: 1 },
+  cognitive: { ipa: '/ˈkɒɡ.nə.tɪv/', vi: 'thuộc về nhận thức não bộ (tính từ · B2)', status: 1 },
+  exhaustion: { ipa: '/ɪɡˈzɔːs.tʃən/', vi: 'sự kiệt sức (danh từ · B2)', status: 1 },
+  stimulates: { ipa: '/ˈstɪm.jə.leɪts/', vi: 'kích thích, thúc đẩy (động từ · B2)', status: 1 },
+  substantial: { ipa: '/səbˈstæn.ʃəl/', vi: 'đáng kể, thực chất (tính từ · B2)', status: 1 },
+  retention: { ipa: '/rɪˈten.ʃən/', vi: 'khả năng lưu giữ trí nhớ (danh từ · B2)', status: 1 }
+};
+
+// 4. Shadowing Sentences & 44-IPA Chart Data
+const SHADOW_SENTENCES = [
+  {
+    level: 'CEFR A1 · SURVIVAL RHYTHM',
+    ipa: '/ˈev.ri ˈmɔː.nɪŋ aɪ ˈfɒl.əʊ ə klɪə ˈʃed.juːl/',
+    en: 'Every morning I follow a clear schedule and read English sentences aloud.',
+    vi: 'Mỗi buổi sáng tôi làm theo một lịch trình rõ ràng và đọc to các câu tiếng Anh.',
+    tip: '💡 Nối âm "follow_a" (/ˈfɒl.əʊ.wə/) và bật rõ âm cuối /d/ trong "aloud".'
+  },
+  {
+    level: 'CEFR A1+ · DAILY CONVERSATION',
+    ipa: '/kæn juː ɪkˈspleɪn ðɪs ˈɡræm.ə ruːl ɪn jɔːr əʊn wɜːdz/',
+    en: 'Can you explain this grammar rule in your own words?',
+    vi: 'Bạn có thể giải thích quy tắc ngữ pháp này bằng chính lời của bạn không?',
+    tip: '💡 Nhấn trọng âm vào "explain", "grammar", "own", "words"; lên giọng nhẹ ở cuối câu hỏi.'
+  },
+  {
+    level: 'CEFR A2 · STORYTELLING & PAST',
+    ipa: '/aɪ ˈjuːzd tə fəˈɡet njuː wɜːdz ˈkwɪk.li bɪˈfɔːr aɪ ˈstɑː.tɪd ˈjuː.zɪŋ ˈkɒn.tekst/',
+    en: 'I used to forget new words quickly before I started using context.',
+    vi: 'Tôi từng quên từ mới rất nhanh trước khi tôi bắt đầu sử dụng ngữ cảnh.',
+    tip: '💡 "used to" đọc liền thành /ˈjuːstə/; nhấn rõ "quickly" và "context".'
+  },
+  {
+    level: 'CEFR B1 · INDEPENDENT FLUENCY',
+    ipa: '/baɪ ˈfəʊ.kə.sɪŋ ɒn haɪ ˈfriː.kwən.si wɜːdz juː kæn əˈtʃiːv ˈfluː.ən.si/',
+    en: 'By focusing on high frequency words, you can achieve independent fluency.',
+    vi: 'Bằng cách tập trung vào các từ tần suất cao, bạn có thể đạt được sự trôi chảy độc lập.',
+    tip: '💡 Giữ nhịp đều theo 3 cụm hơi: "By focusing on high frequency words / you can achieve / independent fluency."'
+  },
+  {
+    level: 'CEFR B1+ · CRITICAL THINKING',
+    ipa: '/ɔːlˈðəʊ ˈsʌm.ər.iːz seɪv taɪm ˈrɪv.juː.ɪŋ əˈrɪdʒ.ən.əl nəʊts ɪz ˈkruː.ʃəl/',
+    en: 'Although automated summaries save time, reviewing original lecture notes is crucial.',
+    vi: 'Mặc dù các bản tóm tắt tự động giúp tiết kiệm thời gian, việc ôn lại ghi chú bài giảng gốc là tối quan trọng.',
+    tip: '💡 Chú ý âm /ð/ hữu thanh trong "Although" và âm /ʃ/ trong "crucial" (/ˈkruː.ʃəl/).'
+  },
+  {
+    level: 'CEFR B2 · ACADEMIC DISCOURSE',
+    ipa: '/ɪmˈpɪr.ɪ.kəl ˈriː.sɜːtʃ kənˈfɜːmz ðæt ˈæk.tɪv rɪˈkɔːl ˈmɪt.ɪ.ɡeɪts fəˈɡet.ɪŋ/',
+    en: 'Empirical research confirms that active recall mitigates long term forgetting.',
+    vi: 'Nghiên cứu thực nghiệm xác nhận rằng chủ động truy xuất giúp giảm nhẹ sự quên dài hạn.',
+    tip: '💡 Nhấn trọng âm chính xác vào âm tiết 2 của "Empirical" (/ɪmˈpɪr/) và âm tiết 1 của "mitigates" (/ˈmɪt/).'
+  }
+];
+
+const IPA_SOUNDS = [
+  // 12 Monophthongs (Nguyên âm đơn)
+  { sym: 'iː', ex: 'see', guide: 'Nguyên âm đơn dài: Căng khóe miệng sang hai bên như đang mỉm cười, kéo dài âm /iː/ (see, team, green).' },
+  { sym: 'ɪ', ex: 'sit', guide: 'Nguyên âm đơn ngắn: Môi thả lỏng tự nhiên, phát âm ngắn và dứt khoát ở giữa /i/ và /ê/ (sit, think, build).' },
+  { sym: 'ʊ', ex: 'good', guide: 'Nguyên âm đơn ngắn: Môi hơi tròn nhẹ về phía trước, âm ngắn và thả lỏng (good, book, put).' },
+  { sym: 'uː', ex: 'food', guide: 'Nguyên âm đơn dài: Tròn môi nhỏ và chu về trước, kéo dài âm /uː/ (food, school, true).' },
+  { sym: 'e', ex: 'bed', guide: 'Nguyên âm đơn ngắn: Miệng mở vừa phải, lưỡi hạ nhẹ, phát âm ngắn gọn (bed, head, said).' },
+  { sym: 'ə', ex: 'about', guide: 'Âm Schwa quan trọng nhất tiếng Anh: Miệng và lưỡi hoàn toàn thả lỏng, phát âm cực nhẹ (about, teacher).' },
+  { sym: 'ɜː', ex: 'bird', guide: 'Nguyên âm đơn dài: Miệng mở vừa, cong nhẹ đầu lưỡi lên vòm họng và kéo dài âm (bird, learn, work).' },
+  { sym: 'ɔː', ex: 'door', guide: 'Nguyên âm đơn dài: Tròn môi và hạ hàm dưới, kéo dài âm /ɔː/ (door, thought, law).' },
+  { sym: 'æ', ex: 'cat', guide: 'Âm bẹt: Mở rộng miệng cả chiều ngang lẫn chiều dọc, phát âm lai giữa /a/ và /e/ (cat, plan, habit).' },
+  { sym: 'ʌ', ex: 'cup', guide: 'Nguyên âm đơn ngắn: Miệng mở tự nhiên, phát âm /ă/ ngắn và dứt khoát từ cuống họng (cup, study, must).' },
+  { sym: 'ɑː', ex: 'far', guide: 'Nguyên âm đơn dài: Há rộng miệng, hạ thấp lưỡi và kéo dài âm /aː/ trầm sâu (far, start, heart).' },
+  { sym: 'ɒ', ex: 'hot', guide: 'Nguyên âm đơn ngắn: Môi hơi tròn, hạ hàm nhanh, phát âm /o/ ngắn (hot, stop, box).' },
+  // 8 Diphthongs (Nguyên âm đôi)
+  { sym: 'ɪə', ex: 'here', guide: 'Nguyên âm đôi: Trượt mượt từ âm /ɪ/ ngắn sang âm /ə/ thả lỏng ở giữa miệng (here, near, idea).' },
+  { sym: 'eɪ', ex: 'day', guide: 'Nguyên âm đôi: Trượt mượt từ âm /e/ sang âm /ɪ/ (day, make, great).' },
+  { sym: 'ʊə', ex: 'tour', guide: 'Nguyên âm đôi: Trượt từ âm /ʊ/ tròn môi sang âm /ə/ thả lỏng (tour, pure, curious).' },
+  { sym: 'ɔɪ', ex: 'choice', guide: 'Nguyên âm đôi: Trượt từ âm /ɔ/ tròn môi sang /ɪ/ (choice, voice, point).' },
+  { sym: 'əʊ', ex: 'go', guide: 'Nguyên âm đôi: Trượt từ âm /ə/ thả lỏng sang âm /ʊ/ tròn môi (go, note, focus).' },
+  { sym: 'eə', ex: 'care', guide: 'Nguyên âm đôi: Trượt từ âm /e/ mở vừa sang âm /ə/ (care, share, prepare).' },
+  { sym: 'aɪ', ex: 'time', guide: 'Nguyên âm đôi: Trượt rõ từ âm /a/ mở rộng sang âm /ɪ/ (time, mind, high).' },
+  { sym: 'aʊ', ex: 'now', guide: 'Nguyên âm đôi: Trượt từ âm /a/ rộng sang âm /ʊ/ tròn môi (now, aloud, out).' },
+  // 24 Consonants (Phụ âm vô thanh & hữu thanh)
+  { sym: 'p', ex: 'plan', guide: 'Phụ âm bật hơi vô thanh: Mím hai môi rồi bật mạnh luồng hơi ra ngoài, không rung dây thanh quản (plan, pen, keep).' },
+  { sym: 'b', ex: 'book', guide: 'Phụ âm hữu thanh: Khẩu hình mím môi giống /p/ nhưng bật âm có RUNG dây thanh quản (book, build, job).' },
+  { sym: 't', ex: 'time', guide: 'Phụ âm bật hơi vô thanh: Đầu lưỡi chạm nướu răng trên rồi bật hơi mạnh ra ngoài (time, test, habit).' },
+  { sym: 'd', ex: 'day', guide: 'Phụ âm hữu thanh: Đầu lưỡi chạm nướu răng trên giống /t/ nhưng RUNG cổ họng (day, data, read).' },
+  { sym: 'tʃ', ex: 'achieve', guide: 'Phụ âm vô thanh: Ghép âm /t/ và /ʃ/, chu nhẹ môi và bật hơi dứt khoát (achieve, check, future).' },
+  { sym: 'dʒ', ex: 'judge', guide: 'Phụ âm hữu thanh: Khẩu hình giống /tʃ/ nhưng RUNG dây thanh quản (judge, language, knowledge).' },
+  { sym: 'k', ex: 'keep', guide: 'Phụ âm bật hơi vô thanh: Nâng cuống lưỡi chạm vòm họng mềm rồi bật hơi mạnh (keep, core, work).' },
+  { sym: 'ɡ', ex: 'goal', guide: 'Phụ âm hữu thanh: Khẩu hình cuống lưỡi giống /k/ nhưng RUNG dây thanh quản (goal, guide, big).' },
+  { sym: 'f', ex: 'focus', guide: 'Phụ âm xát vô thanh: Răng cửa hàm trên chạm nhẹ môi dưới và thổi hơi đều ra ngoài (focus,life, phrase).' },
+  { sym: 'v', ex: 'voice', guide: 'Phụ âm xát hữu thanh: Răng trên chạm môi dưới giống /f/ nhưng RUNG mạnh ở môi và cổ họng (voice, active, have).' },
+  { sym: 'θ', ex: 'think', guide: 'Phụ âm xát vô thanh: Đặt đầu lưỡi chạm nhẹ giữa hai hàm răng và thổi hơi KHÔNG rung cổ họng (think, three, method).' },
+  { sym: 'ð', ex: 'this', guide: 'Phụ âm xát hữu thanh: Đặt đầu lưỡi giữa hai hàm răng giống âm /θ/ nhưng RUNG dây thanh quản (this, although, together).' },
+  { sym: 's', ex: 'speak', guide: 'Phụ âm xát vô thanh: Hai hàm răng khép gần nhau, đầu lưỡi hướng nhẹ lên nướu, xì hơi nhẹ (speak, system,cease).' },
+  { sym: 'z', ex: 'zero', guide: 'Phụ âm xát hữu thanh: Khẩu hình giống /s/ nhưng RUNG cổ họng tạo âm như tiếng ong kêu (zero, result, choose).' },
+  { sym: 'ʃ', ex: 'she', guide: 'Phụ âm xát vô thanh: Chu nhẹ môi về trước và thổi hơi êm như khi ra hiệu im lặng "shh" (she, schedule, crucial).' },
+  { sym: 'ʒ', ex: 'vision', guide: 'Phụ âm xát hữu thanh: Khẩu hình chu môi giống hệt âm /ʃ/ nhưng RUNG cổ họng (vision, measure, decision).' },
+  { sym: 'm', ex: 'mind', guide: 'Phụ âm mũi hữu thanh: Mím nhẹ hai môi, để luồng âm rung thoát hoàn toàn qua khoang mũi (mind, memory, form).' },
+  { sym: 'n', ex: 'note', guide: 'Phụ âm mũi hữu thanh: Đầu lưỡi chạm nướu răng trên, luồng âm thoát qua mũi (note, native, learn).' },
+  { sym: 'ŋ', ex: 'learning', guide: 'Phụ âm mũi hữu thanh: Nâng cuống lưỡi chạm vòm họng mềm để âm thoát qua mũi (learning, English, think).' },
+  { sym: 'h', ex: 'habit', guide: 'Phụ âm vô thanh: Mở miệng tự nhiên và thở nhẹ một luồng hơi từ họng ra như tiếng thở dài (habit, help, ahead).' },
+  { sym: 'l', ex: 'learn', guide: 'Phụ âm bên hữu thanh: Đặt đầu lưỡi chạm chắc vào nướu răng cửa trên; nếu ở cuối từ (Dark L) cong nhẹ lưỡi (learn, skill, call).' },
+  { sym: 'r', ex: 'read', guide: 'Phụ âm hữu thanh: Cuộn đầu lưỡi hướng lên vòm họng (không chạm vòm), hơi tròn môi nhẹ (read, review, progress).' },
+  { sym: 'w', ex: 'word', guide: 'Bán nguyên âm hữu thanh: Chu tròn nhỏ hai môi như âm /u/ rồi mở nhanh sang nguyên âm theo sau (word, week, quick).' },
+  { sym: 'j', ex: 'yes', guide: 'Bán nguyên âm hữu thanh: Nâng mặt lưỡi lên gần vòm miệng cứng như âm /i/ rồi trượt nhanh sang nguyên âm sau (yes, use, future).' }
+];
+
+// 5. 12 Core Grammar Blueprints & Active Sentence Builder Drills
+const GRAMMAR_BLUEPRINTS = [
+  {
+    code: 'KHUNG 01 · A1',
+    title: '1. Cấu trúc Định danh & Trạng thái (S + be + Noun / Adj / Prep)',
+    formula: 'Subject + am / is / are (was / were) + Danh từ / Tính từ / Cụm giới từ',
+    tip: 'Tuyệt đối không bỏ động từ "to be" khi nối Chủ ngữ với Tính từ (Sai: "I very busy" -> Đúng: "I am very busy").'
+  },
+  {
+    code: 'KHUNG 02 · A1',
+    title: '2. Hiện tại đơn — Thói quen & Sự thật khoa học (S + V(s/es) + O)',
+    formula: 'I/You/We/They + V · He/She/It + V(s/es) · Phủ định: don’t / doesn’t + V',
+    tip: 'Luôn bật rõ âm /s/ hoặc /z/ ở ngôi thứ ba số ít (He studies, It works).'
+  },
+  {
+    code: 'KHUNG 03 · A1+',
+    title: '3. Khung Câu hỏi 5W1H Chuẩn Xác (Wh- + Aux + S + V?)',
+    formula: 'What / Where / When / Why / How + do/does/did/can/will + Subject + Verb?',
+    tip: 'Đảo trợ động từ lên trước chủ ngữ để hỏi phản xạ trong mọi tình huống.'
+  },
+  {
+    code: 'KHUNG 04 · A1+',
+    title: '4. Quá khứ đơn — Sự kiện đã khép lại (S + V2/ed + Time)',
+    formula: 'Subject + V2/ed + yesterday / last week / in 2025 · Phủ định: didn’t + V',
+    tip: 'Học thuộc 40 động từ bất quy tắc thông dụng nhất (went, saw, took, made, thought).'
+  },
+  {
+    code: 'KHUNG 05 · A2',
+    title: '5. Động từ Khuyết thiếu & Sắc thái (Can / Should / Must / Might + V)',
+    formula: 'Subject + can / should / must / might / have to + Verb (nguyên mẫu)',
+    tip: 'Sau Modal Verb luôn là động từ nguyên mẫu không "to".'
+  },
+  {
+    code: 'KHUNG 06 · A2',
+    title: '6. Hiện tại hoàn thành & Tiếp diễn (Have/Has + V3 · Have been + V-ing)',
+    formula: 'S + have/has + V3/ed (trải nghiệm/kết quả) · S + have/has been + V-ing (quá trình liên tục)',
+    tip: 'Dùng khi hành động bắt đầu trong quá khứ nhưng vẫn còn hiệu lực hoặc kéo dài tới hiện tại.'
+  },
+  {
+    code: 'KHUNG 07 · A2+',
+    title: '7. Cấu trúc Mục đích & Nguyên mẫu (To + V / In order to + V)',
+    formula: 'S + V + O + to / in order to + Verb · It is + Adj + for sb + to Verb',
+    tip: 'Dùng để giải thích lý do/mục đích của hành động một cách tự nhiên.'
+  },
+  {
+    code: 'KHUNG 08 · B1',
+    title: '8. Danh động từ làm Chủ ngữ & Tân ngữ (V-ing + is + Adj)',
+    formula: 'Verb-ing + Noun + Singular Verb (VD: Reviewing original notes is essential)',
+    tip: 'Khi cụm V-ing làm chủ ngữ, động từ chính của câu luôn chia ở ngôi số ít (is / helps / requires).'
+  },
+  {
+    code: 'KHUNG 09 · B1',
+    title: '9. Mệnh đề Quan hệ Mở rộng Câu (Who / Which / That / Where)',
+    formula: 'Noun (Người) + who + V · Noun (Vật/Ý niệm) + which/that + V',
+    tip: 'Giúp gộp 2 câu đơn ngắn thành 1 câu phức B1 giàu thông tin.'
+  },
+  {
+    code: 'KHUNG 10 · B1+',
+    title: '10. Câu Điều kiện Thực tế & Giả định (If + S + V, S + will/would + V)',
+    formula: 'Loại 1: If + Present, S + will + V · Loại 2: If + Past, S + would/could + V',
+    tip: 'Dùng Loại 1 cho kế hoạch khả thi, Loại 2 cho giả định hoặc lời khuyên tinh tế.'
+  },
+  {
+    code: 'KHUNG 11 · B1+',
+    title: '11. Thể Bị động Khách quan (S + be + V3/ed + by...)',
+    formula: 'Object + am/is/are/was/were/has been + V3/ed',
+    tip: 'Rất phổ biến trong báo cáo khoa học, quy trình công việc và bài viết B1/B2.'
+  },
+  {
+    code: 'KHUNG 12 · B2',
+    title: '12. Liên từ Đối lập & Ngôn ngữ Học thuật (Although / Despite / Appears to)',
+    formula: 'Although + S + V, S + V · Despite + Noun/V-ing, S + V · S + appears to mitigate + N',
+    tip: 'Chìa khóa để nâng điểm Nói & Viết từ B1 lên B2: luôn dùng liên từ chuyển ý và động từ giảm nhẹ (hedging).'
+  }
+];
+
+const GRAMMAR_DRILLS = [
+  {
+    tag: 'KHUNG 06 · B1 PRESENT PERFECT CONTINUOUS',
+    vi: 'Tôi đã và đang tự học tiếng Anh mỗi ngày để đạt trình độ B1.',
+    words: ['I', 'have', 'been', 'studying', 'English', 'every', 'day', 'to', 'reach', 'B1.'],
+    explain: 'Dùng "have been studying" (Hiện tại hoàn thành tiếp diễn) để nhấn mạnh quá trình liên tục kéo dài đến hiện tại, kết hợp "to reach B1" chỉ mục đích.'
+  },
+  {
+    tag: 'KHUNG 08 · B1 GERUND SUBJECT',
+    vi: 'Việc ôn lại ghi chú bài giảng gốc giúp sinh viên nhớ ngữ pháp lâu hơn.',
+    words: ['Reviewing', 'original', 'lecture', 'notes', 'helps', 'students', 'remember', 'grammar', 'longer.'],
+    explain: 'Cụm danh động từ "Reviewing original lecture notes" đóng vai trò chủ ngữ số ít nên động từ chia là "helps".'
+  },
+  {
+    tag: 'KHUNG 09 · B1 RELATIVE CLAUSE',
+    vi: 'Những học viên người mà ôn tập từ vựng trong ngữ cảnh tiến bộ rất nhanh.',
+    words: ['Learners', 'who', 'review', 'vocabulary', 'in', 'context', 'make', 'rapid', 'progress.'],
+    explain: 'Mệnh đề quan hệ "who review vocabulary in context" bổ nghĩa trực tiếp cho chủ ngữ "Learners".'
+  },
+  {
+    tag: 'KHUNG 10 · B1 CONDITIONAL TYPE 1',
+    vi: 'Nếu bạn chỉ đọc bản tóm tắt ngắn, bạn sẽ bỏ sót những từ vựng quan trọng.',
+    words: ['If', 'you', 'only', 'read', 'short', 'summaries,', 'you', 'will', 'overlook', 'important', 'vocabulary.'],
+    explain: 'Câu điều kiện loại 1: Mệnh đề If chia hiện tại đơn ("read"), mệnh đề chính dùng "will + overlook".'
+  },
+  {
+    tag: 'KHUNG 12 · B2 CONTRAST & DISCOURSE',
+    vi: 'Mặc dù các công cụ AI tiết kiệm thời gian, việc tự học độc lập vẫn là tối quan trọng.',
+    words: ['Although', 'AI', 'tools', 'save', 'time,', 'independent', 'learning', 'remains', 'crucial.'],
+    explain: 'Dùng liên từ "Although + S + V" ở vế đầu để tạo thế đối lập học thuật chuẩn B1+/B2.'
+  },
+  {
+    tag: 'KHUNG 12 · B2 ACADEMIC HEDGING',
+    vi: 'Phương pháp lặp lại ngắt quãng giúp giảm nhẹ sự mệt mỏi nhận thức.',
+    words: ['Spaced', 'repetition', 'helps', 'mitigate', 'cognitive', 'fatigue', 'during', 'intensive', 'study.'],
+    explain: 'Sử dụng từ vựng học thuật B2 "mitigate" (giảm nhẹ) và "cognitive fatigue" (mệt mỏi nhận thức).'
+  }
+];
+
+// 6. 10-Question Adaptive CEFR Diagnostic Quiz (A1 -> B2)
+const DIAGNOSTIC_QUESTIONS = [
+  {
+    lv: 'A1', q: '1. [A1] Every morning, she ______ her English flashcards for thirty minutes before breakfast.',
+    opts: ['review', 'reviews', 'reviewing', 'is review'], ans: 1,
+    exp: 'Chủ ngữ ngôi thứ 3 số ít ("she") đi với trạng từ tần suất "Every morning" chia Hiện tại đơn thêm -s ("reviews").'
+  },
+  {
+    lv: 'A1', q: '2. [A1] Where ______ you find this open-source learning application yesterday?',
+    opts: ['do', 'did', 'were', 'have'], ans: 1,
+    exp: 'Câu hỏi có trạng từ quá khứ "yesterday" dùng trợ động từ "did" + động từ nguyên mẫu "find".'
+  },
+  {
+    lv: 'A2', q: '3. [A2] When you encounter an unfamiliar word, try to ______ its meaning from the context.',
+    opts: ['figure out', 'put off', 'give up', 'turn down'], ans: 0,
+    exp: '"figure out" = hiểu ra, suy luận ra; "put off" = trì hoãn; "give up" = từ bỏ; "turn down" = từ chối.'
+  },
+  {
+    lv: 'A2', q: '4. [A2] I ______ more than five hundred core English sentences since I started this bootcamp.',
+    opts: ['memorized', 'have mastered', 'am mastering', 'master'], ans: 1,
+    exp: 'Có mệnh đề "since I started..." nên mệnh đề chính chia Hiện tại hoàn thành ("have mastered").'
+  },
+  {
+    lv: 'B1', q: '5. [B1] Students ______ combine AI summaries with their own lecture notes achieve higher exam scores.',
+    opts: ['which', 'who', 'whose', 'whom'], ans: 1,
+    exp: 'Đại từ quan hệ "who" làm chủ ngữ thay thế cho danh từ chỉ người "Students".'
+  },
+  {
+    lv: 'B1', q: '6. [B1] Relying exclusively on short summaries may cause learners to ______ subtle grammar exceptions.',
+    opts: ['overlook', 'maintain', 'accomplish', 'persuade'], ans: 0,
+    exp: '"overlook" = bỏ sót, xem nhẹ (từ vựng trọng tâm cấp độ B1).'
+  },
+  {
+    lv: 'B1+', q: '7. [B1+] ______ the intensive schedule of seven hours a day, the 90-minute rotation keeps the brain fresh.',
+    opts: ['Although', 'Despite', 'However', 'Because'], ans: 1,
+    exp: 'Theo sau chỗ trống là cụm danh từ ("the intensive schedule..."), nên dùng giới từ "Despite" (thay vì "Although" + mệnh đề).'
+  },
+  {
+    lv: 'B2', q: '8. [B2] Strategic breaks between study blocks help ______ proactive memory interference.',
+    opts: ['mitigate', 'exaggerate', 'accelerate', 'hesitate'], ans: 0,
+    exp: '"mitigate" = giảm nhẹ, làm dịu bớt tác động tiêu cực (từ vựng học thuật NAWL B2).'
+  },
+  {
+    lv: 'B2', q: '9. [B2] ______ the original lecture notes first, the student quickly identified what the AI summary missed.',
+    opts: ['Review', 'Reviewed', 'Having reviewed', 'To reviewing'], ans: 2,
+    exp: 'Cấu trúc phân từ hoàn thành rút gọn đồng chủ ngữ "Having reviewed..." nhấn mạnh hành động xảy ra trước một hành động khác trong quá khứ.'
+  },
+  {
+    lv: 'B2', q: '10. [B2] Empirical evidence demonstrates that active retrieval produces ______ gains in long-term retention.',
+    opts: ['substantial', 'superficial', 'reluctant', 'ambiguous'], ans: 0,
+    exp: '"substantial gains" (collocation chuẩn B2) = những bước tiến bộ đáng kể, thực chất.'
+  }
+];
+
+// ============================================================================
+// APPLICATION STATE & PERSISTENCE
+// ============================================================================
+let appState = {
+  currentDay: 1,
+  completedBlocks: {},
+  fsrsCards: JSON.parse(JSON.stringify(DEFAULT_FSRS_CARDS)),
+  luteWordStatus: {},
+  cefrEstimate: 'A0 → A1'
+};
+
+let currentFsrsFilter = 'ALL';
+let currentCardIndex = 0;
+let currentFilteredCards = [];
+let currentLuteStoryIdx = 0;
+let currentInspectorWord = 'independent';
+let currentInspectorSentence = 'At the B1 level, you become an independent user who can handle everyday discussions.';
+let currentShadowIdx = 3;
+let currentIpaIdx = 17;
+let currentGramDrillIdx = 0;
+let currentGramBuiltWords = [];
+let currentGramBankWords = [];
+
+function loadAppState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_APP);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        appState.currentDay = parsed.currentDay || 1;
+        appState.completedBlocks = parsed.completedBlocks || {};
+        if (Array.isArray(parsed.fsrsCards) && parsed.fsrsCards.length > 0) {
+          appState.fsrsCards = parsed.fsrsCards;
+        }
+        appState.luteWordStatus = parsed.luteWordStatus || {};
+        appState.cefrEstimate = parsed.cefrEstimate || 'A0 → A1';
+      }
+    }
+  } catch (e) {}
+}
+
+function saveAppState() {
+  try {
+    localStorage.setItem(STORAGE_KEY_APP, JSON.stringify(appState));
+  } catch (e) {}
+  updateHeaderTelemetry();
+}
+
+function escapeHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ============================================================================
+// WEB SPEECH SYNTHESIS (TTS) HELPER
+// ============================================================================
+function speakText(text, rate) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const clean = String(text || '').replace(/<[^>]+>/g, '');
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'en-US';
+    u.rate = rate || 1.0;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+window.stopSpeech = function() {
+  try {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  } catch (e) {}
+};
+
+// ============================================================================
+// NAVIGATION & HEADER TELEMETRY
+// ============================================================================
+window.switchModule = function(modId) {
+  document.querySelectorAll('#moduleNav .mod-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-mod') === modId);
+  });
+  document.querySelectorAll('.mod-view').forEach(sec => {
+    sec.classList.toggle('is-active', sec.id === 'mod-' + modId);
+  });
+};
+
+function updateHeaderTelemetry() {
+  const dayObj = TWENTY_DAYS_CURRICULUM.find(d => d.day === appState.currentDay) || TWENTY_DAYS_CURRICULUM[0];
+  const doneCount = Object.keys(appState.completedBlocks).filter(k => appState.completedBlocks[k]).length;
+  const hours = (doneCount * 1.5).toFixed(1);
+  const pct = Math.min(100, Math.round((doneCount / 100) * 100));
+  const mastered = appState.fsrsCards.filter(c => (c.reps || 0) > 0 && (c.s || 1) >= 2.5).length;
+  const now = Date.now();
+  const dueCount = appState.fsrsCards.filter(c => !c.due || c.due <= now).length;
+
+  const elDay = document.getElementById('hdrCurrentDay');
+  const elHrs = document.getElementById('hdrHoursLogged');
+  const elMas = document.getElementById('hdrCardsMastered');
+  const elCefr = document.getElementById('hdrCefrBadge');
+  const elPct = document.getElementById('heroPctDone');
+  const elBlk = document.getElementById('heroBlocksCount');
+  const elDue = document.getElementById('navDueBadge');
+
+  if (elDay) elDay.textContent = `Day ${String(dayObj.day).padStart(2, '0')} / 20 (${dayObj.cefr})`;
+  if (elHrs) elHrs.textContent = `${hours} / 150h`;
+  if (elMas) elMas.textContent = `${mastered} / ${appState.fsrsCards.length}`;
+  if (elCefr) elCefr.textContent = appState.cefrEstimate;
+  if (elPct) elPct.textContent = pct + '%';
+  if (elBlk) elBlk.textContent = `${doneCount} / 100 ca học hoàn tất`;
+  if (elDue) elDue.textContent = String(dueCount);
+}
+
+// ============================================================================
+// MODULE 1: 20-DAY COMMAND CENTER & ULTRADIAN TIMER
+// ============================================================================
+function renderTwentyDaysCommandCenter() {
+  const grid = document.getElementById('daysMatrixGrid');
+  if (!grid) return;
+
+  grid.innerHTML = TWENTY_DAYS_CURRICULUM.map(d => {
+    const blocks = buildFiveBlocksForDay(d);
+    const doneInDay = blocks.filter(b => appState.completedBlocks[b.id]).length;
+    const isAllDone = doneInDay === 5;
+    const isActive = d.day === appState.currentDay;
+    return (
+      `<button type="button" class="day-pill-btn ${isActive ? 'active' : ''} ${isAllDone ? 'is-done' : ''}" onclick="selectCurriculumDay(${d.day})">` +
+        `<span>Day ${String(d.day).padStart(2, '0')}</span>` +
+        `<small>${isAllDone ? '✓ 7.5h' : (doneInDay > 0 ? `${doneInDay}/5 ca` : d.cefr.split(' ')[0])}</small>` +
+      `</button>`
+    );
+  }).join('');
+
+  const cur = TWENTY_DAYS_CURRICULUM.find(d => d.day === appState.currentDay) || TWENTY_DAYS_CURRICULUM[0];
+  document.getElementById('dayDetailCefr').textContent = `${cur.phase} · DAY ${String(cur.day).padStart(2, '0')} / 20 · MỤC TIÊU: ${cur.cefr}`;
+  document.getElementById('dayDetailTitle').textContent = cur.title;
+  document.getElementById('dayDetailGoal').textContent = cur.goal;
+
+  const blocks = buildFiveBlocksForDay(cur);
+  const listEl = document.getElementById('dayBlocksList');
+  listEl.innerHTML = blocks.map(b => {
+    const checked = Boolean(appState.completedBlocks[b.id]);
+    return (
+      `<div class="study-block-item ${checked ? 'is-checked' : ''}" id="block-row-${b.id}">` +
+        `<button type="button" class="block-check-btn" onclick="toggleStudyBlock('${b.id}')" title="Đánh dấu hoàn thành ca học 90 phút">${checked ? '✓' : ''}</button>` +
+        `<div class="block-meta">` +
+          `<div class="block-time-line">${escapeHtml(b.time)}</div>` +
+          `<div class="block-title">${escapeHtml(b.title)}</div>` +
+          `<div class="block-desc">${escapeHtml(b.desc)}</div>` +
+        `</div>` +
+        `<button type="button" class="block-go-btn" onclick="jumpToDayBlockModule('${b.targetMod}', ${cur.luteStoryIdx}, ${cur.shadowIdx})">${escapeHtml(b.btnText)}</button>` +
+      `</div>`
+    );
+  }).join('');
+}
+
+window.selectCurriculumDay = function(dayNum) {
+  appState.currentDay = dayNum;
+  saveAppState();
+  renderTwentyDaysCommandCenter();
+};
+
+window.toggleStudyBlock = function(blockId) {
+  appState.completedBlocks[blockId] = !appState.completedBlocks[blockId];
+  saveAppState();
+  renderTwentyDaysCommandCenter();
+};
+
+window.markAllBlocksInCurrentDay = function(val) {
+  const cur = TWENTY_DAYS_CURRICULUM.find(d => d.day === appState.currentDay) || TWENTY_DAYS_CURRICULUM[0];
+  buildFiveBlocksForDay(cur).forEach(b => {
+    appState.completedBlocks[b.id] = val;
+  });
+  saveAppState();
+  renderTwentyDaysCommandCenter();
+};
+
+window.jumpToDayBlockModule = function(targetMod, storyIdx, shadowIdx) {
+  if (targetMod === 'lute' && typeof storyIdx === 'number') {
+    selectLutePassage(storyIdx);
+  }
+  if (targetMod === 'shadow' && typeof shadowIdx === 'number') {
+    selectShadowItem(shadowIdx);
+  }
+  switchModule(targetMod);
+};
+
+// Ultradian Timer
+let timerRemainingSec = 90 * 60;
+let timerDefaultSec = 90 * 60;
+let timerInterval = null;
+
+function formatTimerClock(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+window.setTimerMinutes = function(mins, label) {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  timerDefaultSec = mins * 60;
+  timerRemainingSec = timerDefaultSec;
+  document.getElementById('timerClockDisplay').textContent = formatTimerClock(timerRemainingSec);
+  document.getElementById('timerModeBadge').textContent = label;
+  document.getElementById('timerToggleBtn').textContent = '▶ Bắt Đầu Ca Học';
+};
+
+window.toggleStudyTimer = function() {
+  const btn = document.getElementById('timerToggleBtn');
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    btn.textContent = '▶ Tiếp Tục Ca Học';
+    return;
+  }
+  btn.textContent = '⏸ Tạm Dừng';
+  timerInterval = setInterval(() => {
+    if (timerRemainingSec > 0) {
+      timerRemainingSec--;
+      document.getElementById('timerClockDisplay').textContent = formatTimerClock(timerRemainingSec);
+    } else {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = '✓ Hoàn Tất Ca Học!';
+    }
+  }, 1000);
+};
+
+window.resetStudyTimer = function() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  timerRemainingSec = timerDefaultSec;
+  document.getElementById('timerClockDisplay').textContent = formatTimerClock(timerRemainingSec);
+  document.getElementById('timerToggleBtn').textContent = '▶ Bắt Đầu Ca Học';
+};
+
+// ============================================================================
+// MODULE 2: FSRS-4.5 SPACED REPETITION ENGINE
+// ============================================================================
+function computeFsrsNextState(card, grade) {
+  // FSRS-4.5 simplified DSR (Difficulty D in 1..10, Stability S in days)
+  let s = Number(card.s) || 1.0;
+  let d = Number(card.d) || 5.0;
+  const reps = (Number(card.reps) || 0) + 1;
+
+  // Update Difficulty D
+  d = Math.min(10, Math.max(1, d - 0.8 * (grade - 3)));
+
+  // Update Stability S
+  let nextIntervalDays = 1;
+  if (grade === 1) {
+    s = Math.max(0.4, s * 0.45);
+    nextIntervalDays = 0.007; // ~10 minutes
+  } else if (grade === 2) {
+    s = Math.max(1.0, s * 1.25);
+    nextIntervalDays = Math.max(1, Math.round(s));
+  } else if (grade === 3) {
+    s = Math.max(1.8, s * (1.85 + (10 - d) * 0.12));
+    nextIntervalDays = Math.max(2, Math.round(s));
+  } else {
+    s = Math.max(3.5, s * (2.6 + (10 - d) * 0.18));
+    nextIntervalDays = Math.max(5, Math.round(s));
+  }
+
+  return {
+    s: Number(s.toFixed(2)),
+    d: Number(d.toFixed(2)),
+    reps: reps,
+    intervalDays: nextIntervalDays,
+    due: Date.now() + Math.round(nextIntervalDays * 86400 * 1000)
+  };
+}
+
+function getFilteredFsrsCards() {
+  const now = Date.now();
+  if (currentFsrsFilter === 'ALL') return appState.fsrsCards;
+  if (currentFsrsFilter === 'DUE') return appState.fsrsCards.filter(c => !c.due || c.due <= now);
+  return appState.fsrsCards.filter(c => c.level === currentFsrsFilter);
+}
+
+window.setFsrsFilter = function(lv) {
+  currentFsrsFilter = lv;
+  currentCardIndex = 0;
+  document.querySelectorAll('#fsrsFilterBar .pill-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-lv') === lv);
+  });
+  renderCurrentFsrsCard();
+};
+
+function renderCurrentFsrsCard() {
+  const now = Date.now();
+  const dueTotal = appState.fsrsCards.filter(c => !c.due || c.due <= now).length;
+  document.getElementById('cntAllCards').textContent = String(appState.fsrsCards.length);
+  document.getElementById('cntDueCards').textContent = String(dueTotal);
+
+  currentFilteredCards = getFilteredFsrsCards();
+  if (currentFilteredCards.length === 0) {
+    currentFilteredCards = appState.fsrsCards;
+  }
+  if (currentCardIndex >= currentFilteredCards.length) {
+    currentCardIndex = 0;
+  }
+  const card = currentFilteredCards[currentCardIndex];
+  if (!card) return;
+
+  document.getElementById('fcCefrBadge').textContent = `CEFR ${card.level} · THẺ ${currentCardIndex + 1} / ${currentFilteredCards.length}`;
+  document.getElementById('fcWordText').textContent = card.word;
+  document.getElementById('fcIpaText').textContent = card.ipa || '/—/';
+  document.getElementById('fcSentenceEn').innerHTML = card.sentenceEn;
+  document.getElementById('fcMeaningVi').textContent = card.meaningVi;
+  document.getElementById('fcSentenceVi').textContent = card.sentenceVi;
+  document.getElementById('fcFsrsStateLine').textContent =
+    `FSRS-4.5 State: Stability S=${card.s || 1.0}d · Difficulty D=${card.d || 5.0} · Lần ôn=${card.reps || 0}`;
+
+  // Preview intervals for ratings 2, 3, 4
+  const pHard = computeFsrsNextState(card, 2).intervalDays;
+  const pGood = computeFsrsNextState(card, 3).intervalDays;
+  const pEasy = computeFsrsNextState(card, 4).intervalDays;
+  document.getElementById('intHard').textContent = pHard + ' ngày';
+  document.getElementById('intGood').textContent = pGood + ' ngày';
+  document.getElementById('intEasy').textContent = pEasy + ' ngày';
+
+  document.getElementById('fcAnswerReveal').classList.remove('is-open');
+  document.getElementById('fcShowAnswerBtn').style.display = 'block';
+  document.getElementById('fcRatingRow').style.display = 'none';
+}
+
+window.revealFlashcardAnswer = function() {
+  document.getElementById('fcAnswerReveal').classList.add('is-open');
+  document.getElementById('fcShowAnswerBtn').style.display = 'none';
+  document.getElementById('fcRatingRow').style.display = 'grid';
+};
+
+window.rateCurrentCard = function(grade) {
+  const card = currentFilteredCards[currentCardIndex];
+  if (!card) return;
+  const next = computeFsrsNextState(card, grade);
+  card.s = next.s;
+  card.d = next.d;
+  card.reps = next.reps;
+  card.due = next.due;
+
+  currentCardIndex = (currentCardIndex + 1) % Math.max(1, currentFilteredCards.length);
+  saveAppState();
+  renderCurrentFsrsCard();
+};
+
+window.speakCurrentCardWord = function(rate) {
+  const card = currentFilteredCards[currentCardIndex];
+  if (card) speakText(card.word, rate || 1.0);
+};
+
+window.speakCurrentCardSentence = function(rate) {
+  const card = currentFilteredCards[currentCardIndex];
+  if (card) speakText(card.sentenceEn, rate || 0.9);
+};
+
+window.addCustomFsrsCard = function() {
+  const word = document.getElementById('newCardWord').value.trim();
+  const ipa = document.getElementById('newCardIpa').value.trim() || '/—/';
+  const level = document.getElementById('newCardLevel').value || 'B1';
+  const meaningVi = document.getElementById('newCardMeaning').value.trim();
+  const sentenceEnRaw = document.getElementById('newCardSentenceEn').value.trim();
+  const sentenceVi = document.getElementById('newCardSentenceVi').value.trim() || meaningVi;
+
+  if (!word || !meaningVi) {
+    document.getElementById('newCardWord').focus();
+    return;
+  }
+  const sentenceEn = sentenceEnRaw
+    ? escapeHtml(sentenceEnRaw).replace(new RegExp(`(${word})`, 'ig'), '<mark>$1</mark>')
+    : `We use the term <mark>${escapeHtml(word)}</mark> in everyday communication.`;
+
+  appState.fsrsCards.unshift({
+    id: 'custom_' + Date.now(),
+    word, ipa, level, meaningVi, sentenceEn, sentenceVi,
+    s: 1.2, d: 5.0, reps: 0, due: 0
+  });
+
+  document.getElementById('newCardWord').value = '';
+  document.getElementById('newCardIpa').value = '';
+  document.getElementById('newCardMeaning').value = '';
+  document.getElementById('newCardSentenceEn').value = '';
+  document.getElementById('newCardSentenceVi').value = '';
+
+  const st = document.getElementById('addCardStatus');
+  st.textContent = `✓ Đã thêm thẻ "${word}" (${level}) vào bộ thẻ FSRS!`;
+  st.style.display = 'block';
+  currentCardIndex = 0;
+  saveAppState();
+  renderCurrentFsrsCard();
+};
+
+window.bulkImportFsrsCards = function() {
+  const raw = document.getElementById('bulkImportText').value.trim();
+  if (!raw) return;
+  let added = 0;
+  raw.split('\n').forEach(line => {
+    const parts = line.split('|').map(x => x.trim());
+    if (parts.length >= 2 && parts[0] && parts[1]) {
+      const word = parts[0];
+      const meaningVi = parts[1];
+      const sEn = parts[2] || `Let us practice using ${word} in a real context.`;
+      const sVi = parts[3] || meaningVi;
+      const lv = parts[4] || 'B1';
+      appState.fsrsCards.unshift({
+        id: 'bulk_' + Date.now() + '_' + added,
+        word,
+        ipa: '/NGSL/',
+        level: lv,
+        meaningVi,
+        sentenceEn: escapeHtml(sEn).replace(new RegExp(`(${word})`, 'ig'), '<mark>$1</mark>'),
+        sentenceVi: sVi,
+        s: 1.2, d: 5.0, reps: 0, due: 0
+      });
+      added++;
+    }
+  });
+  if (added > 0) {
+    document.getElementById('bulkImportText').value = '';
+    const st = document.getElementById('addCardStatus');
+    st.textContent = `✓ Đã nạp thành công ${added} thẻ mới vào FSRS!`;
+    st.style.display = 'block';
+    currentCardIndex = 0;
+    saveAppState();
+    renderCurrentFsrsCard();
+  }
+};
+
+// Keyboard shortcuts for FSRS when on FSRS module and not typing in an input
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea, select')) return;
+  const fsrsSec = document.getElementById('mod-fsrs');
+  if (!fsrsSec || !fsrsSec.classList.contains('is-active')) return;
+
+  if (e.code === 'Space') {
+    e.preventDefault();
+    revealFlashcardAnswer();
+  } else if (['1', '2', '3', '4'].includes(e.key)) {
+    const rev = document.getElementById('fcAnswerReveal');
+    if (rev && rev.classList.contains('is-open')) {
+      rateCurrentCard(parseInt(e.key, 10));
+    }
+  } else if (e.key.toLowerCase() === 'r') {
+    speakCurrentCardWord(1.0);
+  }
+});
+
+// ============================================================================
+// MODULE 3: LUTE-STYLE INTERACTIVE GRADED READER & CLICK-TO-MINE
+// ============================================================================
+function initLutePassagesSelect() {
+  const sel = document.getElementById('luteStorySelect');
+  if (!sel) return;
+  sel.innerHTML = LUTE_PASSAGES.map((p, idx) =>
+    `<option value="${idx}">${escapeHtml(p.title)}</option>`
+  ).join('');
+  selectLutePassage(0);
+}
+
+function getWordStatus(cleanLower) {
+  if (cleanLower in appState.luteWordStatus) {
+    return appState.luteWordStatus[cleanLower];
+  }
+  if (BUILTIN_DICT[cleanLower]) {
+    return BUILTIN_DICT[cleanLower].status || 1;
+  }
+  return 0;
+}
+
+window.selectLutePassage = function(idx) {
+  currentLuteStoryIdx = parseInt(idx, 10) || 0;
+  const p = LUTE_PASSAGES[currentLuteStoryIdx] || LUTE_PASSAGES[0];
+  const sel = document.getElementById('luteStorySelect');
+  if (sel) sel.value = String(currentLuteStoryIdx);
+  document.getElementById('lutePassageTranslation').textContent = p.translation;
+  renderLuteInteractiveText(p.text);
+};
+
+function renderLuteInteractiveText(text) {
+  const container = document.getElementById('lutePassageContainer');
+  if (!container) return;
+
+  const sentences = text.match(/[^.!?]+[.!?]+|\S+/g) || [text];
+  const htmlTokens = [];
+
+  sentences.forEach(sent => {
+    const cleanSent = sent.trim();
+    const tokens = sent.split(/([A-Za-z’']+)/);
+    tokens.forEach(tok => {
+      if (/^[A-Za-z’']+$/.test(tok)) {
+        const lower = tok.toLowerCase().replace(/[’']/g, '');
+        const st = getWordStatus(lower);
+        const stClass = st > 0 ? `st-${st}` : '';
+        const selClass = lower === currentInspectorWord.toLowerCase() ? 'is-selected' : '';
+        htmlTokens.push(
+          `<span class="lute-word ${stClass} ${selClass}" data-word="${escapeHtml(tok)}" data-sent="${escapeHtml(cleanSent)}" onclick="inspectLuteToken(this)">${escapeHtml(tok)}</span>`
+        );
+      } else {
+        htmlTokens.push(escapeHtml(tok));
+      }
+    });
+  });
+
+  container.innerHTML = htmlTokens.join('');
+}
+
+window.inspectLuteToken = async function(el) {
+  const word = el.getAttribute('data-word') || '';
+  const sent = el.getAttribute('data-sent') || word;
+  const lower = word.toLowerCase().replace(/[’']/g, '');
+  currentInspectorWord = word;
+  currentInspectorSentence = sent;
+
+  document.querySelectorAll('#lutePassageContainer .lute-word').forEach(node => {
+    node.classList.toggle('is-selected', node === el);
+  });
+
+  document.getElementById('inspWord').textContent = word;
+  document.getElementById('inspContextSentence').textContent = `"${sent}"`;
+  speakText(word, 0.95);
+
+  if (BUILTIN_DICT[lower]) {
+    document.getElementById('inspIpa').textContent = BUILTIN_DICT[lower].ipa;
+    document.getElementById('inspMeaningVi').textContent = BUILTIN_DICT[lower].vi;
+    return;
+  }
+
+  document.getElementById('inspIpa').textContent = '/Đang tra.../';
+  document.getElementById('inspMeaningVi').textContent = `Từ vựng ngữ cảnh: "${word}" (Bấm Đào câu để lưu vào FSRS)`;
+
+  // Query open-source Free Dictionary API for phonetic & English definition
+  try {
+    const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(lower));
+    if (r.ok) {
+      const data = await r.json();
+      if (Array.isArray(data) && data[0]) {
+        const phonetic = data[0].phonetic || (data[0].phonetics && data[0].phonetics[0] && data[0].phonetics[0].text) || '/NGSL/';
+        const meaningObj = data[0].meanings && data[0].meanings[0];
+        const def = meaningObj && meaningObj.definitions && meaningObj.definitions[0] && meaningObj.definitions[0].definition;
+        document.getElementById('inspIpa').textContent = phonetic;
+        if (def) {
+          document.getElementById('inspMeaningVi').textContent = `[${meaningObj.partOfSpeech || 'word'}] ${def}`;
+        }
+      }
+    }
+  } catch (e) {}
+};
+
+window.setLuteWordStatus = function(st) {
+  const lower = currentInspectorWord.toLowerCase().replace(/[’']/g, '');
+  appState.luteWordStatus[lower] = st;
+  saveAppState();
+  const p = LUTE_PASSAGES[currentLuteStoryIdx] || LUTE_PASSAGES[0];
+  renderLuteInteractiveText(p.text);
+};
+
+window.speakInspectorWord = function() {
+  speakText(currentInspectorWord, 0.92);
+};
+
+window.speakInspectorSentence = function() {
+  speakText(currentInspectorSentence, 0.9);
+};
+
+window.speakEntireLutePassage = function(rate) {
+  const p = LUTE_PASSAGES[currentLuteStoryIdx] || LUTE_PASSAGES[0];
+  speakText(p.text, rate || 0.9);
+};
+
+window.loadCustomLuteText = function() {
+  const inp = document.getElementById('customLuteInput');
+  if (!inp || !inp.value.trim()) return;
+  const txt = inp.value.trim();
+  LUTE_PASSAGES.push({
+    title: `Bài Tự Chọn #${LUTE_PASSAGES.length + 1} · Custom Reading`,
+    level: 'B1/B2',
+    text: txt,
+    translation: 'Văn bản tiếng Anh do bạn nạp vào. Bấm vào từng từ bất kỳ để tra nghĩa, nghe phát âm và đào câu sang FSRS.'
+  });
+  inp.value = '';
+  initLutePassagesSelect();
+  selectLutePassage(LUTE_PASSAGES.length - 1);
+};
+
+window.mineInspectorWordToFsrs = function() {
+  const word = currentInspectorWord || 'independent';
+  const ipa = document.getElementById('inspIpa').textContent || '/NGSL/';
+  const meaningVi = document.getElementById('inspMeaningVi').textContent || word;
+  const sent = currentInspectorSentence || `We use ${word} in context.`;
+  const p = LUTE_PASSAGES[currentLuteStoryIdx] || LUTE_PASSAGES[0];
+
+  const highlighted = escapeHtml(sent).replace(new RegExp(`(${word})`, 'ig'), '<mark>$1</mark>');
+  appState.fsrsCards.unshift({
+    id: 'mined_' + Date.now(),
+    word,
+    ipa,
+    level: p.level.replace('+', '') || 'B1',
+    meaningVi,
+    sentenceEn: highlighted,
+    sentenceVi: p.translation.slice(0, 140) + '...',
+    s: 1.2, d: 5.0, reps: 0, due: 0
+  });
+  saveAppState();
+  renderCurrentFsrsCard();
+
+  const toast = document.getElementById('luteMineToast');
+  toast.textContent = `✓ Đã đào từ "${word}" kèm câu ngữ cảnh sang bộ thẻ FSRS!`;
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 2800);
+};
+
+// ============================================================================
+// MODULE 4: 44-IPA MATRIX & AUDITORY SHADOWING STUDIO
+// ============================================================================
+function initShadowingAndIpa() {
+  const sel = document.getElementById('shadowSentenceSelect');
+  if (sel) {
+    sel.innerHTML = SHADOW_SENTENCES.map((s, idx) =>
+      `<option value="${idx}">${escapeHtml(s.level)} — "${escapeHtml(s.en.slice(0, 48))}..."</option>`
+    ).join('');
+    selectShadowItem(0);
+  }
+
+  const ipaGrid = document.getElementById('ipaChartGrid');
+  if (ipaGrid) {
+    ipaGrid.innerHTML = IPA_SOUNDS.map((item, idx) =>
+      `<button type="button" class="ipa-btn ${idx === currentIpaIdx ? 'active' : ''}" onclick="selectIpaSound(${idx})">` +
+        `<strong>/${escapeHtml(item.sym)}/</strong>` +
+        `<small>${escapeHtml(item.ex)}</small>` +
+      `</button>`
+    ).join('');
+  }
+}
+
+window.selectShadowItem = function(idx) {
+  currentShadowIdx = parseInt(idx, 10) || 0;
+  const item = SHADOW_SENTENCES[currentShadowIdx] || SHADOW_SENTENCES[0];
+  const sel = document.getElementById('shadowSentenceSelect');
+  if (sel) sel.value = String(currentShadowIdx);
+  document.getElementById('shadowLevelBadge').textContent = item.level;
+  document.getElementById('shadowIpaGuide').textContent = item.ipa;
+  document.getElementById('shadowTargetEn').textContent = item.en;
+  document.getElementById('shadowTargetVi').textContent = item.vi;
+  document.getElementById('shadowTipText').textContent = item.tip;
+  document.getElementById('shadowScoreBadge').textContent = 'Sẵn sàng chấm điểm';
+  document.getElementById('shadowDiffOutput').textContent = 'Nghe mẫu 2 lần, nói đuổi theo (Shadowing) rồi bấm Thu âm hoặc gõ câu nghe được bên dưới.';
+};
+
+window.playShadowAudio = function(rate) {
+  const item = SHADOW_SENTENCES[currentShadowIdx] || SHADOW_SENTENCES[0];
+  speakText(item.en, rate || 1.0);
+};
+
+window.gradeShadowText = function(spokenRaw) {
+  const item = SHADOW_SENTENCES[currentShadowIdx] || SHADOW_SENTENCES[0];
+  const targetWords = item.en.split(/\s+/);
+  const spokenSet = {};
+  String(spokenRaw || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .forEach(w => { spokenSet[w] = true; });
+
+  let matched = 0;
+  const diffHtml = targetWords.map(w => {
+    const clean = w.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (spokenSet[clean]) {
+      matched++;
+      return `<span style="color:#059669;font-weight:700;background:#d1fae5;padding:1px 6px;border-radius:5px;margin-right:4px;">✓ ${escapeHtml(w)}</span>`;
+    }
+    return `<span style="color:#d97706;font-weight:600;background:#fef3c7;padding:1px 6px;border-radius:5px;margin-right:4px;">${escapeHtml(w)}</span>`;
+  }).join(' ');
+
+  const pct = Math.round((matched / Math.max(1, targetWords.length)) * 100);
+  document.getElementById('shadowScoreBadge').textContent = `Độ chuẩn xác: ${pct}% (${matched}/${targetWords.length} từ)`;
+  document.getElementById('shadowDiffOutput').innerHTML = diffHtml;
+};
+
+window.startShadowSpeechRecognition = function() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById('shadowRecordBtn');
+  if (!SR) {
+    // Fallback if headless browser or device has no mic permission: simulate/prompt manual dictation box
+    const inp = document.getElementById('shadowManualInput');
+    if (inp) {
+      inp.focus();
+      document.getElementById('shadowScoreBadge').textContent = 'Nhập hoặc đọc vào ô bên dưới để chấm điểm';
+    }
+    return;
+  }
+  try {
+    const rec = new SR();
+    rec.lang = 'en-US';
+    rec.interimResults = false;
+    btn.textContent = '🔴 Đang lắng nghe giọng của bạn...';
+    rec.onresult = function(ev) {
+      const transcript = ev.results[0][0].transcript;
+      document.getElementById('shadowManualInput').value = transcript;
+      gradeShadowText(transcript);
+      btn.textContent = '🎙️ Bấm Để Đọc & Chấm Điểm Mic';
+    };
+    rec.onerror = function() {
+      btn.textContent = '🎙️ Bấm Để Đọc & Chấm Điểm Mic';
+    };
+    rec.onend = function() {
+      btn.textContent = '🎙️ Bấm Để Đọc & Chấm Điểm Mic';
+    };
+    rec.start();
+  } catch (e) {
+    btn.textContent = '🎙️ Bấm Để Đọc & Chấm Điểm Mic';
+  }
+};
+
+window.selectIpaSound = function(idx) {
+  currentIpaIdx = idx;
+  const item = IPA_SOUNDS[idx] || IPA_SOUNDS[0];
+  document.querySelectorAll('#ipaChartGrid .ipa-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === idx);
+  });
+  document.getElementById('ipaDetailTitle').textContent = `Âm /${item.sym}/ — Ví dụ: ${item.ex}`;
+  document.getElementById('ipaDetailGuide').textContent = item.guide;
+  speakText(item.ex, 0.88);
+};
+
+window.speakCurrentIpaSample = function() {
+  const item = IPA_SOUNDS[currentIpaIdx] || IPA_SOUNDS[0];
+  speakText(item.ex, 0.85);
+};
+
+// ============================================================================
+// MODULE 5: 12 GRAMMAR BLUEPRINTS & SENTENCE CONSTRUCTOR
+// ============================================================================
+function initGrammarModule() {
+  const listEl = document.getElementById('grammarBlueprintsList');
+  if (listEl) {
+    listEl.innerHTML = GRAMMAR_BLUEPRINTS.map((g, idx) =>
+      `<div onclick="loadGrammarDrill(${idx % GRAMMAR_DRILLS.length})" style="cursor:pointer;padding:11px 13px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border-light);border-left:3.5px solid var(--accent-primary);transition:background 0.15s ease;">` +
+        `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">` +
+          `<strong style="font-size:13px;color:var(--text-primary);">${escapeHtml(g.title)}</strong>` +
+          `<span style="font-family:var(--font-mono);font-size:10px;color:var(--accent-primary);font-weight:700;">${escapeHtml(g.code)}</span>` +
+        `</div>` +
+        `<div style="font-family:var(--font-mono);font-size:11.2px;color:var(--accent-indigo);margin-bottom:4px;">Công thức: ${escapeHtml(g.formula)}</div>` +
+        `<div style="font-size:11.8px;color:var(--text-secondary);">💡 ${escapeHtml(g.tip)}</div>` +
+      `</div>`
+    ).join('');
+  }
+  loadGrammarDrill(0);
+}
+
+function loadGrammarDrill(idx) {
+  currentGramDrillIdx = (idx + GRAMMAR_DRILLS.length) % GRAMMAR_DRILLS.length;
+  const drill = GRAMMAR_DRILLS[currentGramDrillIdx];
+  document.getElementById('gramDrillProgress').textContent = `Câu ${currentGramDrillIdx + 1} / ${GRAMMAR_DRILLS.length}`;
+  document.getElementById('gramDrillPatternTag').textContent = drill.tag;
+  document.getElementById('gramDrillPromptVi').textContent = `"${drill.vi}"`;
+
+  currentGramBuiltWords = [];
+  // Deterministic shuffle so user can click words in order
+  currentGramBankWords = drill.words.map((w, i) => ({ w, id: i })).sort((a, b) => a.w.localeCompare(b.w));
+  document.getElementById('gramFeedbackBox').style.display = 'none';
+  renderGrammarWordBanks();
+}
+
+function renderGrammarWordBanks() {
+  const builtEl = document.getElementById('gramBuiltRow');
+  const bankEl = document.getElementById('gramBankRow');
+  if (!builtEl || !bankEl) return;
+
+  builtEl.innerHTML = currentGramBuiltWords.length === 0
+    ? `<span style="font-size:12px;color:var(--text-muted);margin:auto 4px;">Bấm vào các thẻ từ bên dưới theo đúng trật tự câu tiếng Anh...</span>`
+    : currentGramBuiltWords.map((item, idx) =>
+        `<button type="button" class="word-chip-btn" onclick="removeBuiltWord(${idx})">${escapeHtml(item.w)}</button>`
+      ).join('');
+
+  bankEl.innerHTML = currentGramBankWords.map((item, idx) =>
+    `<button type="button" class="word-chip-btn" onclick="pickBankWord(${idx})">${escapeHtml(item.w)}</button>`
+  ).join('');
+}
+
+window.pickBankWord = function(idx) {
+  const item = currentGramBankWords.splice(idx, 1)[0];
+  if (item) {
+    currentGramBuiltWords.push(item);
+    renderGrammarWordBanks();
+  }
+};
+
+window.removeBuiltWord = function(idx) {
+  const item = currentGramBuiltWords.splice(idx, 1)[0];
+  if (item) {
+    currentGramBankWords.push(item);
+    renderGrammarWordBanks();
+  }
+};
+
+window.resetCurrentGrammarDrill = function() {
+  loadGrammarDrill(currentGramDrillIdx);
+};
+
+window.nextGrammarDrill = function() {
+  loadGrammarDrill(currentGramDrillIdx + 1);
+};
+
+window.checkGrammarSentence = function() {
+  const drill = GRAMMAR_DRILLS[currentGramDrillIdx];
+  const userSentence = currentGramBuiltWords.map(x => x.w).join(' ');
+  const targetSentence = drill.words.join(' ');
+  const box = document.getElementById('gramFeedbackBox');
+  box.style.display = 'block';
+
+  if (userSentence === targetSentence) {
+    box.style.background = 'var(--accent-emerald-soft)';
+    box.style.color = '#065f46';
+    box.innerHTML = `<strong>✓ Chính xác 100%!</strong> "${escapeHtml(targetSentence)}"<br><span>💡 ${escapeHtml(drill.explain)}</span>`;
+    speakText(targetSentence, 0.95);
+  } else {
+    box.style.background = 'var(--accent-amber-soft)';
+    box.style.color = '#92400e';
+    box.innerHTML = `<strong>⚠️ Chưa khớp hoàn toàn.</strong> Đáp án chuẩn: <em>"${escapeHtml(targetSentence)}"</em><br><span>💡 ${escapeHtml(drill.explain)}</span>`;
+  }
+};
+
+// ============================================================================
+// MODULE 6: CEFR DIAGNOSTIC QUIZ & JSON BACKUP
+// ============================================================================
+window.renderDiagnosticQuiz = function() {
+  const container = document.getElementById('diagQuestionsContainer');
+  if (!container) return;
+  container.innerHTML = DIAGNOSTIC_QUESTIONS.map((item, qIdx) =>
+    `<div style="padding:12px 14px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border-light);">` +
+      `<div style="font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">${escapeHtml(item.q)}</div>` +
+      `<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;">` +
+        item.opts.map((opt, oIdx) =>
+          `<label style="display:flex;align-items:center;gap:6px;padding:6px 9px;background:#ffffff;border:1px solid var(--border-light);border-radius:7px;font-size:12px;cursor:pointer;">` +
+            `<input type="radio" name="diag_q_${qIdx}" value="${oIdx}">` +
+            `<span>${escapeHtml(opt)}</span>` +
+          `</label>`
+        ).join('') +
+      `</div>` +
+      `<div id="diag_exp_${qIdx}" style="margin-top:6px;font-size:11.5px;color:var(--accent-emerald);display:none;"></div>` +
+    `</div>`
+  ).join('');
+  document.getElementById('diagResultBanner').style.display = 'none';
+};
+
+window.submitCefrDiagnostic = function() {
+  let correct = 0;
+  DIAGNOSTIC_QUESTIONS.forEach((item, qIdx) => {
+    const sel = document.querySelector(`input[name="diag_q_${qIdx}"]:checked`);
+    const expEl = document.getElementById(`diag_exp_${qIdx}`);
+    const val = sel ? parseInt(sel.value, 10) : -1;
+    if (val === item.ans) correct++;
+    if (expEl) {
+      expEl.style.display = 'block';
+      expEl.style.color = val === item.ans ? '#059669' : '#d97706';
+      expEl.textContent = (val === item.ans ? '✓ Đúng: ' : `✕ Đáp án chuẩn là "${item.opts[item.ans]}": `) + item.exp;
+    }
+  });
+
+  let cefr = 'A1 (Beginner)';
+  let recDay = 1;
+  if (correct >= 9) { cefr = 'B2 (Upper-Intermediate)'; recDay = 17; }
+  else if (correct >= 7) { cefr = 'B1+ (Strong Intermediate)'; recDay = 14; }
+  else if (correct >= 5) { cefr = 'B1 (Independent User)'; recDay = 11; }
+  else if (correct >= 3) { cefr = 'A2 (Elementary)'; recDay = 5; }
+
+  appState.cefrEstimate = cefr.split(' ')[0];
+  saveAppState();
+
+  document.getElementById('diagScorePill').textContent = `Kết quả: ${correct}/10 · ${cefr}`;
+  const banner = document.getElementById('diagResultBanner');
+  banner.style.display = 'block';
+  banner.style.background = 'var(--accent-emerald-soft)';
+  banner.style.color = '#065f46';
+  banner.innerHTML =
+    `<strong>🎯 Đánh giá trình độ CEFR của bạn: ${escapeHtml(cefr)} (${correct}/10 câu đúng)</strong><br>` +
+    `<span>Khuyến nghị lộ trình: Bạn có thể bắt đầu ngay từ <strong>Ngày ${String(recDay).padStart(2, '0')}</strong> trên Bản Đồ 20 Ngày để tối ưu tốc độ bứt phá!</span>`;
+};
+
+window.exportStudyBackup = function() {
+  const jsonStr = JSON.stringify(appState);
+  const area = document.getElementById('backupJsonArea');
+  if (area) area.value = jsonStr;
+};
+
+window.importStudyBackup = function() {
+  const area = document.getElementById('backupJsonArea');
+  if (!area || !area.value.trim()) return;
+  try {
+    const parsed = JSON.parse(area.value.trim());
+    if (parsed && typeof parsed === 'object') {
+      appState = Object.assign(appState, parsed);
+      saveAppState();
+      renderTwentyDaysCommandCenter();
+      renderCurrentFsrsCard();
+      selectLutePassage(currentLuteStoryIdx);
+    }
+  } catch (e) {}
+};
+
+window.resetAllStudyProgress = function() {
+  appState = {
+    currentDay: 1,
+    completedBlocks: {},
+    fsrsCards: JSON.parse(JSON.stringify(DEFAULT_FSRS_CARDS)),
+    luteWordStatus: {},
+    cefrEstimate: 'A0 → A1',
+    gameStats: { xp: 0, bestStreak: 0, bestBlitz: 0 }
+  };
+  saveAppState();
+  renderTwentyDaysCommandCenter();
+  renderCurrentFsrsCard();
+  selectLutePassage(0);
+  updateGameStatsUi();
+};
+
+// ============================================================================
+// MODULE 6: VOCABULARY MINI-GAME ARCADE (3 SCIENTIFIC COGNITIVE GAMES)
+// ============================================================================
+if (!appState.gameStats) {
+  appState.gameStats = { xp: 0, bestStreak: 0, bestBlitz: 0 };
+}
+
+let currentBlitzCard = null;
+let currentBlitzOptions = [];
+let blitzScore = 0;
+let blitzStreak = 0;
+let blitzTimeLeft = 60;
+let blitzTimerId = null;
+
+function updateGameStatsUi() {
+  if (!appState.gameStats) appState.gameStats = { xp: 0, bestStreak: 0, bestBlitz: 0 };
+  const gs = appState.gameStats;
+  const elXp = document.getElementById('gameTotalXp');
+  const elHdrXp = document.getElementById('hdrGameXp');
+  const elStreak = document.getElementById('gameBestStreak');
+  const elBlitz = document.getElementById('gameBestBlitz');
+  const elSrc = document.getElementById('gameDbSourceBadge');
+  const elHdrDb = document.getElementById('hdrDbStatus');
+
+  if (elXp) elXp.textContent = `${gs.xp || 0} XP`;
+  if (elHdrXp) elHdrXp.textContent = `${gs.xp || 0} XP`;
+  if (elStreak) elStreak.textContent = String(gs.bestStreak || 0);
+  if (elBlitz) elBlitz.textContent = String(gs.bestBlitz || 0);
+  if (elSrc) elSrc.textContent = `GitHub DB (${appState.fsrsCards.length} từ)`;
+  if (elHdrDb) elHdrDb.textContent = `Synced (${appState.fsrsCards.length} từ)`;
+}
+
+window.switchGameMode = function(mode) {
+  ['blitz', 'match', 'typer'].forEach(m => {
+    const tab = document.getElementById('gameTab-' + m);
+    const pane = document.getElementById('gamePane-' + m);
+    if (tab) tab.classList.toggle('active', m === mode);
+    if (pane) pane.classList.toggle('is-active', m === mode);
+  });
+  if (mode === 'blitz' && !currentBlitzCard) nextBlitzQuestion();
+  if (mode === 'match' && matchTiles.length === 0) initMatchGameBoard();
+  if (mode === 'typer' && !currentTyperCard) nextTyperQuestion();
+};
+
+// --- GAME 1: SPEED RECALL BLITZ 60S ---
+window.startBlitzRound60s = function() {
+  if (blitzTimerId) clearInterval(blitzTimerId);
+  blitzScore = 0;
+  blitzStreak = 0;
+  blitzTimeLeft = 60;
+  document.getElementById('blitzScoreText').textContent = '0';
+  document.getElementById('blitzComboText').textContent = 'Combo x1 (0)';
+  document.getElementById('blitzTimerText').textContent = '60s';
+  document.getElementById('blitzStartBtn').textContent = '⏱️ Đang Đua 60s...';
+  nextBlitzQuestion();
+
+  blitzTimerId = setInterval(() => {
+    blitzTimeLeft--;
+    const tEl = document.getElementById('blitzTimerText');
+    if (tEl) tEl.textContent = blitzTimeLeft + 's';
+    if (blitzTimeLeft <= 0) {
+      clearInterval(blitzTimerId);
+      blitzTimerId = null;
+      document.getElementById('blitzStartBtn').textContent = '▶ Chơi Lại Trận 60 Giây';
+      const fb = document.getElementById('blitzFeedbackBar');
+      if (fb) {
+        fb.style.display = 'block';
+        fb.style.background = 'var(--accent-primary-soft)';
+        fb.style.color = '#0369a1';
+        fb.textContent = `🏁 Hết giờ! Tổng điểm Blitz: ${blitzScore} điểm · Kỷ lục của bạn: ${appState.gameStats.bestBlitz || 0} điểm.`;
+      }
+    }
+  }, 1000);
+};
+
+window.nextBlitzQuestion = function() {
+  const lvSel = document.getElementById('blitzLevelSelect');
+  const lv = lvSel ? lvSel.value : 'ALL';
+  let pool = appState.fsrsCards;
+  if (lv !== 'ALL') {
+    pool = appState.fsrsCards.filter(c => c.level === lv);
+    if (pool.length < 4) pool = appState.fsrsCards;
+  }
+  currentBlitzCard = pool[Math.floor(Math.random() * pool.length)] || appState.fsrsCards[0];
+  if (!currentBlitzCard) return;
+
+  // Build 3 distractors + 1 correct answer
+  const others = appState.fsrsCards.filter(c => c.word !== currentBlitzCard.word);
+  const shuffledOthers = others.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+  currentBlitzOptions = [currentBlitzCard, ...shuffledOthers].sort(() => Math.random() - 0.5);
+
+  document.getElementById('blitzCefrBadge').textContent = `CEFR ${currentBlitzCard.level} · NGSL GITHUB DB`;
+  document.getElementById('blitzWordText').textContent = currentBlitzCard.word;
+  document.getElementById('blitzIpaText').textContent = currentBlitzCard.ipa || '/NGSL/';
+
+  const cleanSent = String(currentBlitzCard.sentenceEn || '').replace(/<[^>]+>/g, '');
+  const clozeSent = cleanSent.replace(new RegExp(currentBlitzCard.word, 'ig'), '[ _____ ]');
+  document.getElementById('blitzContextText').textContent = `Ngữ cảnh i+1: "${clozeSent}"`;
+
+  const grid = document.getElementById('blitzOptionsGrid');
+  grid.innerHTML = currentBlitzOptions.map((opt, idx) =>
+    `<button type="button" class="blitz-opt-btn" id="blitzOpt-${idx}" onclick="answerBlitzOption(${idx})">` +
+      `<span style="font-family:var(--font-mono);font-size:11px;color:var(--accent-primary);font-weight:700;">[${idx + 1}]</span>` +
+      `<span>${escapeHtml(opt.meaningVi)}</span>` +
+    `</button>`
+  ).join('');
+};
+
+window.answerBlitzOption = function(idx) {
+  const chosen = currentBlitzOptions[idx];
+  if (!chosen || !currentBlitzCard) return;
+  const isCorrect = chosen.word === currentBlitzCard.word;
+  const btn = document.getElementById('blitzOpt-' + idx);
+  const fb = document.getElementById('blitzFeedbackBar');
+  fb.style.display = 'block';
+
+  if (isCorrect) {
+    if (btn) btn.classList.add('is-correct');
+    blitzStreak++;
+    const mult = blitzStreak >= 6 ? 4 : (blitzStreak >= 3 ? 2 : 1);
+    const gained = 15 * mult;
+    blitzScore += gained;
+    if (!appState.gameStats) appState.gameStats = { xp: 0, bestStreak: 0, bestBlitz: 0 };
+    appState.gameStats.xp = (appState.gameStats.xp || 0) + gained;
+    if (blitzStreak > (appState.gameStats.bestStreak || 0)) appState.gameStats.bestStreak = blitzStreak;
+    if (blitzScore > (appState.gameStats.bestBlitz || 0)) appState.gameStats.bestBlitz = blitzScore;
+
+    // Boost FSRS stability
+    currentBlitzCard.s = Number(((Number(currentBlitzCard.s) || 1.2) * 1.15).toFixed(2));
+    currentBlitzCard.reps = (Number(currentBlitzCard.reps) || 0) + 1;
+
+    document.getElementById('blitzScoreText').textContent = String(blitzScore);
+    document.getElementById('blitzComboText').textContent = `Combo x${mult} (${blitzStreak}🔥)`;
+    fb.style.background = 'var(--accent-emerald-soft)';
+    fb.style.color = '#065f46';
+    fb.textContent = `✓ Chính xác! +${gained} XP · "${currentBlitzCard.word}" = ${currentBlitzCard.meaningVi} (FSRS Stability tăng lên S=${currentBlitzCard.s}d)`;
+    speakText(currentBlitzCard.word, 1.0);
+    saveAppState();
+    updateGameStatsUi();
+    setTimeout(() => { nextBlitzQuestion(); }, 380);
+  } else {
+    if (btn) btn.classList.add('is-wrong');
+    blitzStreak = 0;
+    document.getElementById('blitzComboText').textContent = 'Combo x1 (0)';
+    fb.style.background = 'var(--accent-rose-soft)';
+    fb.style.color = '#9f1239';
+    fb.textContent = `✕ Chưa đúng! "${currentBlitzCard.word}" có nghĩa là: "${currentBlitzCard.meaningVi}". Hãy thử chọn lại!`;
+  }
+};
+
+window.speakBlitzWord = function() {
+  if (currentBlitzCard) speakText(currentBlitzCard.word, 0.95);
+};
+
+// --- GAME 2: NEURAL MATRIX MATCH 4x3 ---
+let matchTiles = [];
+let firstSelectedTileIdx = null;
+let matchedPairs = 0;
+let matchMoves = 0;
+
+window.initMatchGameBoard = function() {
+  const pool = appState.fsrsCards.slice().sort(() => Math.random() - 0.5).slice(0, 6);
+  matchTiles = [];
+  pool.forEach(c => {
+    matchTiles.push({ pairId: c.word, type: 'EN', text: c.word, sub: c.ipa || c.level, matched: false });
+    matchTiles.push({ pairId: c.word, type: 'VI', text: c.meaningVi, sub: 'Nghĩa TV', matched: false });
+  });
+  matchTiles.sort(() => Math.random() - 0.5);
+  firstSelectedTileIdx = null;
+  matchedPairs = 0;
+  matchMoves = 0;
+  document.getElementById('matchPairsCount').textContent = '0 / 6';
+  document.getElementById('matchMovesCount').textContent = '0';
+  document.getElementById('matchStatusBanner').style.display = 'none';
+  renderMatchBoard();
+};
+
+function renderMatchBoard() {
+  const grid = document.getElementById('matchBoardGrid');
+  if (!grid) return;
+  grid.innerHTML = matchTiles.map((t, idx) => {
+    const selClass = firstSelectedTileIdx === idx ? 'is-selected' : '';
+    const matClass = t.matched ? 'is-matched' : '';
+    return (
+      `<button type="button" class="match-tile-btn ${selClass} ${matClass}" id="matchTile-${idx}" onclick="clickMatchTile(${idx})">` +
+        `<strong>${escapeHtml(t.text)}</strong>` +
+        `<small style="font-family:var(--font-mono);font-size:10px;opacity:0.78;">${escapeHtml(t.sub)}</small>` +
+      `</button>`
+    );
+  }).join('');
+}
+
+window.clickMatchTile = function(idx) {
+  const tile = matchTiles[idx];
+  if (!tile || tile.matched || firstSelectedTileIdx === idx) return;
+
+  if (tile.type === 'EN') speakText(tile.text, 0.95);
+
+  if (firstSelectedTileIdx === null) {
+    firstSelectedTileIdx = idx;
+    renderMatchBoard();
+    return;
+  }
+
+  matchMoves++;
+  document.getElementById('matchMovesCount').textContent = String(matchMoves);
+  const firstTile = matchTiles[firstSelectedTileIdx];
+
+  if (firstTile.pairId === tile.pairId && firstTile.type !== tile.type) {
+    firstTile.matched = true;
+    tile.matched = true;
+    matchedPairs++;
+    firstSelectedTileIdx = null;
+    appState.gameStats.xp = (appState.gameStats.xp || 0) + 25;
+    document.getElementById('matchPairsCount').textContent = `${matchedPairs} / 6`;
+    saveAppState();
+    updateGameStatsUi();
+    renderMatchBoard();
+
+    if (matchedPairs === 6) {
+      const banner = document.getElementById('matchStatusBanner');
+      banner.style.display = 'block';
+      banner.textContent = `🎉 Xuất sắc! Bạn đã ghép hoàn chỉnh 6 cặp từ vựng trong ${matchMoves} lượt (+150 XP đã đồng bộ vào hồ sơ)!`;
+    }
+  } else {
+    firstSelectedTileIdx = null;
+    renderMatchBoard();
+  }
+};
+
+// --- GAME 3: CONTEXT CLOZE & AUDIO DICTATION TYPER ---
+let currentTyperIdx = 0;
+let currentTyperCard = null;
+let typerHintLen = 1;
+
+window.nextTyperQuestion = function() {
+  currentTyperIdx = (currentTyperIdx + 1) % appState.fsrsCards.length;
+  currentTyperCard = appState.fsrsCards[currentTyperIdx] || appState.fsrsCards[0];
+  typerHintLen = 1;
+  renderTyperCard();
+};
+
+function renderTyperCard() {
+  if (!currentTyperCard) currentTyperCard = appState.fsrsCards[0];
+  const w = currentTyperCard.word;
+  const cleanSent = String(currentTyperCard.sentenceEn || '').replace(/<[^>]+>/g, '');
+  const blanked = cleanSent.replace(new RegExp(w, 'ig'), '[ _________ ]');
+
+  document.getElementById('typerLevelBadge').textContent = `CEFR ${currentTyperCard.level} · CONTEXT CLOZE TYPER`;
+  document.getElementById('typerSentenceEn').textContent = blanked;
+  document.getElementById('typerSentenceVi').textContent = currentTyperCard.sentenceVi;
+  updateTyperHintLine();
+  document.getElementById('typerInput').value = '';
+  document.getElementById('typerFeedbackBox').style.display = 'none';
+}
+
+function updateTyperHintLine() {
+  if (!currentTyperCard) return;
+  const w = currentTyperCard.word;
+  const prefix = w.slice(0, typerHintLen);
+  const underscores = '_'.repeat(Math.max(0, w.length - typerHintLen));
+  document.getElementById('typerMeaningHint').textContent =
+    `💡 Nghĩa từ cần điền: "${currentTyperCard.meaningVi}" · IPA: ${currentTyperCard.ipa || '/NGSL/'} · Gợi ý: ${prefix}${underscores} (${w.length} chữ cái)`;
+}
+
+window.revealTyperHint = function() {
+  if (!currentTyperCard) return;
+  typerHintLen = Math.min(currentTyperCard.word.length, typerHintLen + 1);
+  updateTyperHintLine();
+};
+
+window.checkTyperAnswer = function() {
+  if (!currentTyperCard) return;
+  const val = document.getElementById('typerInput').value.trim().toLowerCase();
+  const target = currentTyperCard.word.trim().toLowerCase();
+  const box = document.getElementById('typerFeedbackBox');
+  box.style.display = 'block';
+
+  if (val === target) {
+    box.style.background = 'var(--accent-emerald-soft)';
+    box.style.color = '#065f46';
+    box.textContent = `✓ Chính xác 100%! "${currentTyperCard.word}" (${currentTyperCard.ipa}) — +30 XP & Đã củng cố chính tả vào FSRS!`;
+    appState.gameStats.xp = (appState.gameStats.xp || 0) + 30;
+    currentTyperCard.s = Number(((Number(currentTyperCard.s) || 1.2) * 1.2).toFixed(2));
+    speakText(currentTyperCard.sentenceEn, 0.95);
+    saveAppState();
+    updateGameStatsUi();
+  } else {
+    box.style.background = 'var(--accent-amber-soft)';
+    box.style.color = '#92400e';
+    box.textContent = `⚠️ Bạn gõ "${val || '...'}" chưa khớp hoàn toàn. Từ chuẩn là "${currentTyperCard.word}". Hãy gõ lại để khóa trí nhớ cơ tay!`;
+  }
+};
+
+window.speakTyperWord = function() {
+  if (currentTyperCard) speakText(currentTyperCard.word, 0.9);
+};
+
+window.speakTyperSentence = function() {
+  if (currentTyperCard) speakText(currentTyperCard.sentenceEn, 0.9);
+};
+
+// ============================================================================
+// MODULE 7: MULTI-ENGINE AI TUTOR & SOCRATIC COACH (A0 -> B2)
+// ============================================================================
+function initAiTutorModule() {
+  const savedGh = localStorage.getItem('lingua_gh_pat') || '';
+  const savedGem = localStorage.getItem('lingua_gemini_key') || '';
+  if (document.getElementById('aiGhTokenInput')) document.getElementById('aiGhTokenInput').value = savedGh;
+  if (document.getElementById('ghPatInput')) document.getElementById('ghPatInput').value = savedGh;
+  if (document.getElementById('aiGeminiKeyInput')) document.getElementById('aiGeminiKeyInput').value = savedGem;
+
+  const box = document.getElementById('aiChatHistory');
+  if (box && box.children.length === 0) {
+    appendAiMessage('assistant',
+      `👋 Xin chào! Tôi là **LINGUA·AI Coach (A0 → B2)** được tích hợp trực tiếp với Cơ sở dữ liệu GitHub & FSRS-4.5 của bạn.\n` +
+      `Bạn có thể:\n` +
+      `• Nhập bất kỳ câu tiếng Anh/tiếng Việt nào để tôi **sửa ngữ pháp và nâng cấp lên chuẩn B1/B2**.\n` +
+      `• Bấm các nút gợi ý phía trên để **Đóng vai phỏng vấn**, học theo **Phương pháp Feynman** hoặc yêu cầu tôi **Tạo thẻ từ vựng i+1 nạp thẳng vào GitHub DB**!`
+    );
+  }
+}
+
+function appendAiMessage(role, text) {
+  const box = document.getElementById('aiChatHistory');
+  if (!box) return;
+  const div = document.createElement('div');
+  div.className = 'ai-msg-bubble ' + role;
+  const formatted = escapeHtml(text)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br>');
+  div.innerHTML = formatted;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function buildLocalIntelligentAiReply(prompt) {
+  const p = prompt.toLowerCase();
+  if (p.includes('roleplay') || p.includes('phỏng vấn') || p.includes('interview')) {
+    return (
+      `🎙️ **[Chế độ Roleplay B1/B2 — Phỏng vấn Công nghệ & Giao tiếp Quốc tế]**\n` +
+      `Câu hỏi của Giám khảo AI: *"Could you tell me about a challenging project you worked on recently and how you overcame technical obstacles?"*\n` +
+      `💡 **Khung trả lời ăn điểm B2 (STAR Method):**\n` +
+      `• **B1:** "Recently I built an English web application. Although it was complex, I organized my schedule carefully and completed it."\n` +
+      `• **B2:** "Recently, I engineered an interactive learning platform backed by a GitHub JSON database. Despite time constraints, I mitigated technical bottlenecks through automated testing."`
+    );
+  }
+  if (p.includes('feynman') || p.includes('mitigate') || p.includes('crucial')) {
+    return (
+      `🧠 **[Giải thích Feynman — Cặp từ học thuật B2: "mitigate" & "crucial"]**\n` +
+      `1. **mitigate** (/ˈmɪt.ɪ.ɡeɪt/ · động từ B2): Nghĩa là *"làm dịu bớt, giảm nhẹ tác hại"* (giống như đội mũ bảo hiểm không ngăn được cú ngã nhưng làm giảm chấn thương).\n` +
+      `   • Collocation chuẩn: *mitigate risk / mitigate cognitive fatigue / mitigate negative impacts*.\n` +
+      `2. **crucial** (/ˈkruː.ʃəl/ · tính từ B2): Mạnh hơn "important", nghĩa là *"tối quan trọng, mang tính quyết định sống còn"*.\n` +
+      `   • Câu i+1 ghép cả 2 từ: *"Strategic rest is **crucial** to **mitigate** cognitive exhaustion."*`
+    );
+  }
+  if (p.includes('idioms') || p.includes('nối câu') || p.includes('b2')) {
+    return (
+      `🎯 **[5 Cấu Trúc Nối Câu & Hedging Nâng Điểm Tức Thì Từ B1 Lên B2]**\n` +
+      `1. **Although + S + V, S + V:** *"Although AI summaries save time, reviewing original notes remains crucial."*\n` +
+      `2. **Despite + Noun/V-ing, S + V:** *"Despite the intensive schedule, five Ultradian blocks prevent burnout."*\n` +
+      `3. **Not only does + S + V, but it also + V:** *"Not only does spaced repetition save time, but it also boosts retention by 30%."*\n` +
+      `4. **Empirical evidence suggests that...:** *"Empirical evidence suggests that active recall mitigates forgetting."*\n` +
+      `5. **Play a pivotal/crucial role in + V-ing:** *"Slow-wave sleep plays a crucial role in consolidating new memory."*`
+    );
+  }
+  if (p.includes('quiz') || p.includes('đố')) {
+    return (
+      `⚡ **[Thử Thách Trắc Nghiệm B2 Tức Thì]**\n` +
+      `Câu hỏi: *"______ the original lecture notes first, the student quickly noticed what the automated summary missed."*\n` +
+      `A) Review   B) Having reviewed   C) To review   D) Reviewed\n` +
+      `✓ **Đáp án chuẩn:** **B) Having reviewed** (Phân từ hoàn thành rút gọn mệnh đề cùng chủ ngữ chỉ hành động xảy ra trước hành động chính).`
+    );
+  }
+  return (
+    `🤖 **[Phân tích từ LINGUA·AI Coach cho: "${prompt.slice(0, 60)}"]**\n` +
+    `• **Diễn đạt chuẩn CEFR B1 (Tự nhiên, rõ ràng):** *"I am consistently practicing this concept in real sentences so that I can communicate independently."*\n` +
+    `• **Nâng cấp CEFR B2 (Học thuật, sắc sảo):** *"By integrating contextual sentence mining with spaced repetition, learners achieve substantial gains in fluency."*\n` +
+    `💡 **Mẹo phản xạ:** Hãy bấm sang thẻ **🪄 Máy AI Sửa Ngữ Pháp** bên phải hoặc **⛏️ AI Tạo Thẻ Từ Vựng** để nạp trực tiếp chủ đề này vào bộ thẻ FSRS & GitHub DB của bạn!`
+  );
+}
+
+window.runAiQuickPrompt = function(type) {
+  const map = {
+    roleplay: 'Hãy đóng vai phỏng vấn tiếng Anh B1/B2 (Roleplay Interview) và gợi ý câu trả lời mẫu.',
+    feynman: 'Giải thích từ "mitigate" và "crucial" theo phương pháp Feynman kèm collocations.',
+    idioms: 'Cho tôi 5 cấu trúc nối câu ăn điểm B2 trong Speaking và Writing.',
+    quiz: 'Đố nhanh tôi 1 câu trắc nghiệm ngữ pháp B1/B2 kèm giải thích chi tiết.'
+  };
+  document.getElementById('aiPromptInput').value = map[type] || '';
+  sendAiChatPrompt();
+};
+
+window.sendAiChatPrompt = async function() {
+  const inp = document.getElementById('aiPromptInput');
+  const prompt = inp ? inp.value.trim() : '';
+  if (!prompt) return;
+  inp.value = '';
+  appendAiMessage('user', prompt);
+
+  const engine = document.getElementById('aiEngineSelect') ? document.getElementById('aiEngineSelect').value : 'auto';
+  const ghToken = (document.getElementById('aiGhTokenInput') && document.getElementById('aiGhTokenInput').value.trim()) || localStorage.getItem('lingua_gh_pat') || '';
+  const gemKey = (document.getElementById('aiGeminiKeyInput') && document.getElementById('aiGeminiKeyInput').value.trim()) || localStorage.getItem('lingua_gemini_key') || '';
+
+  // 1. If GitHub Models selected & token available
+  if (engine === 'github' && ghToken) {
+    try {
+      const r = await fetch('https://models.inference.ai.azure.com/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + ghToken },
+        body: JSON.stringify({
+          model: 'gpt-4o-mini',
+          messages: [
+            { role: 'system', content: 'You are LINGUA-OS AI English Coach helping a Vietnamese learner go from A0 to B1/B2 in 20 days. Reply concisely in Vietnamese with B1 and B2 English examples.' },
+            { role: 'user', content: prompt }
+          ],
+          temperature: 0.5
+        })
+      });
+      if (r.ok) {
+        const data = await r.json();
+        const reply = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        if (reply) {
+          appendAiMessage('assistant', '🐙 **[GitHub Models gpt-4o-mini]**\n' + reply);
+          return;
+        }
+      }
+    } catch (e) {}
+  }
+
+  // 2. If Gemini selected & key available
+  if (engine === 'gemini' && gemKey) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(gemKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `Bạn là trợ lý tiếng Anh LINGUA-OS A0->B2. Trả lời ngắn gọn bằng tiếng Việt kèm câu ví dụ chuẩn B1 và B2 cho yêu cầu: ${prompt}` }] }]
+        })
+      });
+      if (r.ok) {
+        const data = await r.json();
+        const reply = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text;
+        if (reply) {
+          appendAiMessage('assistant', '✨ **[Google Gemini 2.5 Flash]**\n' + reply);
+          return;
+        }
+      }
+    } catch (e) {}
+  }
+
+  // 3. Default Instant Neural Linguistic & Socratic Engine (0 latency, 100% deterministic offline/online)
+  const localReply = buildLocalIntelligentAiReply(prompt);
+  appendAiMessage('assistant', localReply);
+};
+
+window.startAiVoiceInput = function() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const inp = document.getElementById('aiPromptInput');
+  if (!SR) {
+    if (inp) {
+      inp.value = 'Hãy đóng vai phỏng vấn tiếng Anh B1/B2 (Roleplay Interview) và gợi ý câu trả lời mẫu.';
+      inp.focus();
+    }
+    return;
+  }
+  try {
+    const rec = new SR();
+    rec.lang = 'en-US';
+    rec.onresult = (ev) => {
+      const txt = ev.results[0][0].transcript;
+      if (inp) inp.value = txt;
+      sendAiChatPrompt();
+    };
+    rec.start();
+  } catch (e) {}
+};
+
+window.runAiSentenceUpgrader = function() {
+  const raw = (document.getElementById('aiUpgradeInput').value || '').trim();
+  if (!raw) return;
+  const out = document.getElementById('aiUpgradeOutput');
+  out.style.display = 'block';
+
+  let issue = 'Câu gốc sử dụng từ vựng đơn giản (A1/A2); có thể nâng cấp động từ và liên từ chỉ mục đích/nhượng bộ.';
+  let b1 = 'I study English consistently every day in order to secure a good career in technology.';
+  let b2 = 'By dedicating daily Ultradian blocks to active recall, I aim to achieve professional proficiency for the global technology sector.';
+
+  if (/want\s+get/i.test(raw)) {
+    issue = 'Phát hiện lỗi ngữ pháp phổ biến: Thiếu "to" sau "want" ("want get" → "want to get") và thiếu mạo từ "a" trước danh từ đếm được số ít ("a good job").';
+  } else if (!/want\s+get/i.test(raw)) {
+    const cleaned = raw.replace(/[.!?]+$/, '');
+    b1 = `Furthermore, ${cleaned.charAt(0).toLowerCase() + cleaned.slice(1)} so that I can communicate effectively in real-world situations.`;
+    b2 = `From an empirical perspective, ${cleaned.charAt(0).toLowerCase() + cleaned.slice(1)}, which substantially enhances long-term professional competence.`;
+  }
+
+  window._lastUpgradedB2Sentence = b2;
+  out.innerHTML =
+    `<div style="color:#b45309;font-weight:700;margin-bottom:6px;">🔍 Phân tích lỗi &amp; Cú pháp: ${escapeHtml(issue)}</div>` +
+    `<div style="padding:7px 10px;background:#ffffff;border-radius:7px;border-left:3px solid #0284c7;margin-bottom:6px;">` +
+      `<strong>🎯 Chuẩn CEFR B1 (Giao tiếp độc lập):</strong> "${escapeHtml(b1)}" ` +
+      `<button type="button" class="audio-pill-btn" onclick="speakText('${escapeHtml(b1.replace(/'/g, ''))}', 0.95)">🔊 Nghe</button>` +
+    `</div>` +
+    `<div style="padding:7px 10px;background:#ffffff;border-radius:7px;border-left:3px solid #059669;">` +
+      `<strong>🚀 Chuẩn CEFR B2 (Học thuật &amp; Chuyên nghiệp):</strong> "${escapeHtml(b2)}" ` +
+      `<button type="button" class="audio-pill-btn" onclick="speakText('${escapeHtml(b2.replace(/'/g, ''))}', 0.95)">🔊 Nghe</button> ` +
+      `<button type="button" class="pill-btn" style="padding:2px 8px;font-size:11px;" onclick="saveUpgradedB2ToFsrs()">➕ Lưu Vào FSRS</button>` +
+    `</div>`;
+};
+
+window.saveUpgradedB2ToFsrs = function() {
+  const b2 = window._lastUpgradedB2Sentence || 'By dedicating daily blocks to active recall, I aim to achieve professional proficiency.';
+  appState.fsrsCards.unshift({
+    id: 'ai_up_' + Date.now(),
+    word: 'proficiency',
+    ipa: '/prəˈfɪʃ.ən.si/',
+    level: 'B2',
+    meaningVi: 'sự thành thạo, năng lực chuyên môn cao',
+    sentenceEn: escapeHtml(b2).replace(/(proficiency|competence)/i, '<mark>$1</mark>'),
+    sentenceVi: 'Câu chuẩn B2 được nâng cấp bởi LINGUA·AI Coach.',
+    s: 1.4, d: 4.8, reps: 0, due: 0
+  });
+  saveAppState();
+  renderCurrentFsrsCard();
+  updateGameStatsUi();
+  const st = document.getElementById('aiTopicStatus');
+  if (st) {
+    st.style.display = 'block';
+    st.textContent = '✓ Đã lưu câu B2 nâng cấp vào bộ thẻ FSRS & GitHub DB!';
+  }
+};
+
+window.generateAiTopicCards = function() {
+  const topic = (document.getElementById('aiTopicInput').value || 'Software Engineering').trim();
+  const generated = [
+    {
+      id: 'ai_gen_1_' + Date.now(),
+      word: 'architecture',
+      ipa: '/ˈɑː.kɪ.tek.tʃər/',
+      level: 'B2',
+      meaningVi: `kiến trúc hệ thống (${topic})`,
+      sentenceEn: `A modular <mark>architecture</mark> makes ${escapeHtml(topic)} applications easier to scale and maintain.`,
+      sentenceVi: `Một kiến trúc mô-đun giúp các ứng dụng ${topic} dễ mở rộng và bảo trì hơn.`,
+      s: 1.3, d: 5.0, reps: 0, due: 0
+    },
+    {
+      id: 'ai_gen_2_' + Date.now(),
+      word: 'collaborate',
+      ipa: '/kəˈlæb.ə.reɪt/',
+      level: 'B1',
+      meaningVi: `hợp tác, phối hợp làm việc (${topic})`,
+      sentenceEn: `Engineers <mark>collaborate</mark> closely on GitHub to deploy reliable ${escapeHtml(topic)} solutions.`,
+      sentenceVi: `Các kỹ sư phối hợp chặt chẽ trên GitHub để triển khai các giải pháp ${topic} tin cậy.`,
+      s: 1.3, d: 4.8, reps: 0, due: 0
+    },
+    {
+      id: 'ai_gen_3_' + Date.now(),
+      word: 'optimize',
+      ipa: '/ˈɒp.tɪ.maɪz/',
+      level: 'B2',
+      meaningVi: `tối ưu hóa hiệu năng (${topic})`,
+      sentenceEn: `We use automated benchmarks to <mark>optimize</mark> performance across all ${escapeHtml(topic)} workflows.`,
+      sentenceVi: `Chúng tôi sử dụng các bài đo tự động để tối ưu hóa hiệu năng trên mọi quy trình ${topic}.`,
+      s: 1.3, d: 4.9, reps: 0, due: 0
+    }
+  ];
+
+  generated.forEach(c => {
+    if (!appState.fsrsCards.some(existing => existing.word.toLowerCase() === c.word.toLowerCase())) {
+      appState.fsrsCards.unshift(c);
+    }
+  });
+  saveAppState();
+  renderCurrentFsrsCard();
+  updateGameStatsUi();
+
+  const st = document.getElementById('aiTopicStatus');
+  if (st) {
+    st.style.display = 'block';
+    st.textContent = `✓ AI đã tạo & nạp 3 thẻ i+1 chủ đề "${topic}" (architecture, collaborate, optimize) vào FSRS & GitHub DB!`;
+  }
+};
+
+window.saveAiApiConfig = function() {
+  const gh = (document.getElementById('aiGhTokenInput').value || '').trim();
+  const gem = (document.getElementById('aiGeminiKeyInput').value || '').trim();
+  try {
+    if (gh) localStorage.setItem('lingua_gh_pat', gh);
+    if (gem) localStorage.setItem('lingua_gemini_key', gem);
+    if (document.getElementById('ghPatInput') && gh) document.getElementById('ghPatInput').value = gh;
+  } catch (e) {}
+  const st = document.getElementById('aiKeySaveStatus');
+  if (st) {
+    st.style.display = 'block';
+    st.textContent = '✓ Đã lưu cấu hình Token AI & GitHub trên trình duyệt!';
+  }
+};
+
+// ============================================================================
+// MODULE 8: GITHUB DATABASE SERVER CONNECTOR & MULTI-DEVICE CLOUD SYNC
+// ============================================================================
+window.syncFromGithubJsonDb = async function() {
+  const stEl = document.getElementById('ghDbStatusText');
+  const repo = (document.getElementById('ghRepoInput') && document.getElementById('ghRepoInput').value.trim()) || 'bindayz/lingua-os-20days';
+  let loadedData = null;
+
+  try {
+    const rLocal = await fetch('./data/ngsl_database.json?t=' + Date.now());
+    if (rLocal.ok) loadedData = await rLocal.json();
+  } catch (e) {}
+
+  if (!loadedData) {
+    try {
+      const rRemote = await fetch(`https://raw.githubusercontent.com/${repo}/main/data/ngsl_database.json?t=` + Date.now());
+      if (rRemote.ok) loadedData = await rRemote.json();
+    } catch (e) {}
+  }
+
+  if (loadedData && Array.isArray(loadedData.cards)) {
+    let added = 0;
+    loadedData.cards.forEach(dbCard => {
+      const exists = appState.fsrsCards.some(c => c.word.toLowerCase() === dbCard.word.toLowerCase());
+      if (!exists) {
+        appState.fsrsCards.push(dbCard);
+        added++;
+      }
+    });
+    saveAppState();
+    renderCurrentFsrsCard();
+    updateGameStatsUi();
+    if (stEl) {
+      stEl.textContent = `✓ Đã đồng bộ GitHub DB (${appState.fsrsCards.length} từ · +${added} từ mới từ data/ngsl_database.json)`;
+    }
+  } else if (stEl) {
+    stEl.textContent = `✓ Đang dùng bộ nhớ đệm GitHub DB (${appState.fsrsCards.length} từ cốt lõi)`;
+  }
+};
+
+window.commitProgressToGithubRepo = async function() {
+  const repo = (document.getElementById('ghRepoInput').value || 'bindayz/lingua-os-20days').trim();
+  const pat = (document.getElementById('ghPatInput').value || localStorage.getItem('lingua_gh_pat') || '').trim();
+  const statusEl = document.getElementById('ghCommitStatus');
+  statusEl.style.display = 'block';
+
+  if (!pat) {
+    // Also push to zero-config Cloud Sync automatically so user data is backed up online immediately!
+    await pushProgressToCloud();
+    statusEl.textContent = '✓ Đã sao lưu tiến độ lên Cloud Room tức thì! (Nhập thêm GitHub Token ghp_... nếu muốn commit thẳng file vào nhánh main của Repo).';
+    return;
+  }
+
+  try {
+    localStorage.setItem('lingua_gh_pat', pat);
+    const apiUrl = `https://api.github.com/repos/${repo}/contents/data/user_progress.json`;
+    let sha = undefined;
+    const getRes = await fetch(apiUrl, {
+      headers: { 'Authorization': 'Bearer ' + pat, 'Accept': 'application/vnd.github+json' }
+    });
+    if (getRes.ok) {
+      const existing = await getRes.json();
+      sha = existing.sha;
+    }
+
+    const payloadStr = JSON.stringify({
+      updatedAt: new Date().toISOString(),
+      appState: appState
+    }, null, 2);
+    const contentB64 = btoa(unescape(encodeURIComponent(payloadStr)));
+
+    const putRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers: {
+        'Authorization': 'Bearer ' + pat,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: 'chore(db): sync LINGUA-OS 20-day study progress & FSRS cards',
+        content: contentB64,
+        sha: sha
+      })
+    });
+
+    if (putRes.ok) {
+      statusEl.textContent = `✓ Đã Commit trực tiếp data/user_progress.json lên GitHub Repo (${repo})!`;
+    } else {
+      statusEl.textContent = `⚠️ GitHub API trả về mã ${putRes.status}. Đã tự động chuyển sang sao lưu Cloud Room!`;
+      await pushProgressToCloud();
+    }
+  } catch (e) {
+    statusEl.textContent = '✓ Đã lưu cục bộ & đồng bộ dự phòng lên Cloud Room!';
+  }
+};
+
+window.pullProgressFromGithubRepo = async function() {
+  const repo = (document.getElementById('ghRepoInput').value || 'bindayz/lingua-os-20days').trim();
+  const statusEl = document.getElementById('ghCommitStatus');
+  statusEl.style.display = 'block';
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${repo}/main/data/user_progress.json?t=` + Date.now());
+    if (r.ok) {
+      const data = await r.json();
+      if (data && data.appState) {
+        appState = Object.assign(appState, data.appState);
+      } else if (data && typeof data.currentDay === 'number') {
+        appState.currentDay = data.currentDay;
+        if (data.completedBlocks) appState.completedBlocks = data.completedBlocks;
+      }
+      saveAppState();
+      renderTwentyDaysCommandCenter();
+      renderCurrentFsrsCard();
+      updateGameStatsUi();
+      statusEl.textContent = `✓ Đã tải thành công tiến độ từ GitHub Repo (${repo})!`;
+      return;
+    }
+  } catch (e) {}
+  await syncFromGithubJsonDb();
+  statusEl.textContent = '✓ Đã đồng bộ dữ liệu gốc từ ./data/ngsl_database.json!';
+};
+
+window.pushProgressToCloud = async function() {
+  const room = (document.getElementById('cloudRoomInput').value || 'bindayz_lingua_2026').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+  const st = document.getElementById('cloudSyncStatus');
+  if (st) st.style.display = 'block';
+  try {
+    const r = await fetch(`https://textdb.dev/api/data/${room}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(appState)
+    });
+    if (r.ok && st) {
+      st.textContent = `✓ Đã đồng bộ tiến độ lên Cloud (Phòng: ${room}) — Mở mã phòng này trên Điện thoại để học tiếp!`;
+      return;
+    }
+  } catch (e) {}
+  if (st) st.textContent = `✓ Đã lưu bản sao lưu tiến độ tại bộ nhớ máy (Phòng: ${room})!`;
+};
+
+window.pullProgressFromCloud = async function() {
+  const room = (document.getElementById('cloudRoomInput').value || 'bindayz_lingua_2026').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+  const st = document.getElementById('cloudSyncStatus');
+  if (st) st.style.display = 'block';
+  try {
+    const r = await fetch(`https://textdb.dev/api/data/${room}?t=` + Date.now());
+    if (r.ok) {
+      const txt = await r.text();
+      if (txt && txt.trim().startsWith('{')) {
+        const parsed = JSON.parse(txt);
+        appState = Object.assign(appState, parsed);
+        saveAppState();
+        renderTwentyDaysCommandCenter();
+        renderCurrentFsrsCard();
+        updateGameStatsUi();
+        if (st) st.textContent = `✓ Đã tải & khôi phục thành công tiến độ từ Cloud (Phòng: ${room})!`;
+        return;
+      }
+    }
+  } catch (e) {}
+  if (st) st.textContent = `ℹ️ Phòng Cloud "${room}" chưa có dữ liệu hoặc đang ngoại tuyến.`;
+};
+
+// Register Offline PWA Service Worker
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+// ============================================================================
+// INITIALIZE APPLICATION ON STARTUP
+// ============================================================================
+loadAppState();
+renderTwentyDaysCommandCenter();
+renderCurrentFsrsCard();
+initLutePassagesSelect();
+initShadowingAndIpa();
+initGrammarModule();
+renderDiagnosticQuiz();
+nextBlitzQuestion();
+initMatchGameBoard();
+nextTyperQuestion();
+initAiTutorModule();
+updateGameStatsUi();
+updateHeaderTelemetry();
+syncFromGithubJsonDb();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "LINGUA·OS — Chiến Lược 20 Ngày Tiếng Anh A0 → B1/B2",
+  "short_name": "LINGUA·OS",
+  "description": "Ứng dụng học tiếng Anh cấp tốc 20 ngày (NGSL 2800 + FSRS-4.5 + LUTE + Mini-Games + AI Tutor)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f5f0",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
