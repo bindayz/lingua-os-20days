@@ -1,10 +1,10 @@
 {
   "meta": {
-    "name": "LINGUA·OS Open-Source NGSL 2800 + NAWL Database",
-    "version": "2.0.0",
+    "name": "LINGUA·OS v4 Open-Source NGSL 2800 + NAWL Database (60 Core Seed Deck)",
+    "version": "4.0.0",
     "repository": "bindayz/lingua-os-20days",
     "license": "CC-BY-SA-4.0 / MIT",
-    "updatedAt": "2026-11-29T11:00:00+07:00"
+    "updatedAt": "2026-11-29T14:12:00+07:00"
   },
   "cards": [
     {
@@ -87,6 +87,123 @@
     },
     {
       "id": "ngsl_07",
+      "word": "practice",
+      "ipa": "/ˈpræk.tɪs/",
+      "level": "A1",
+      "meaningVi": " sự thực hành, luyện tập",
+      "sentenceEn": "Daily <mark>practice</mark> is the key to mastering any foreign language.",
+      "sentenceVi": "Thực hành hàng ngày là chìa khóa để làm chủ bất kỳ ngoại ngữ nào.",
+      "s": 1.5,
+      "d": 4.1,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_08",
+      "word": "understand",
+      "ipa": "/ˌʌn.dəˈstænd/",
+      "level": "A1",
+      "meaningVi": "hiểu, nắm bắt được",
+      "sentenceEn": "Color-coded sentences help beginners <mark>understand</mark> grammar easily.",
+      "sentenceVi": "Các câu tô màu giúp người mới bắt đầu hiểu ngữ pháp dễ dàng.",
+      "s": 1.4,
+      "d": 4.3,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_09",
+      "word": "remember",
+      "ipa": "/rɪˈmem.bər/",
+      "level": "A1",
+      "meaningVi": "ghi nhớ, nhớ lại",
+      "sentenceEn": "Your brain can <mark>remember</mark> words longer when they are in a story.",
+      "sentenceVi": "Não bạn có thể nhớ từ lâu hơn khi chúng nằm trong một câu chuyện.",
+      "s": 1.4,
+      "d": 4.2,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_10",
+      "word": "prepare",
+      "ipa": "/prɪˈpeər/",
+      "level": "A1",
+      "meaningVi": "chuẩn bị sẵn sàng",
+      "sentenceEn": "I always <mark>prepare</mark> my flashcards before the morning session.",
+      "sentenceVi": "Tôi luôn chuẩn bị bộ thẻ nhớ của mình trước ca học buổi sáng.",
+      "s": 1.3,
+      "d": 4.4,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_11",
+      "word": "continue",
+      "ipa": "/kənˈtɪn.juː/",
+      "level": "A1",
+      "meaningVi": "tiếp tục, duy trì liên tục",
+      "sentenceEn": "After a short break, we <mark>continue</mark> with the listening exercise.",
+      "sentenceVi": "Sau giờ nghỉ ngắn, chúng tôi tiếp tục với bài tập luyện nghe.",
+      "s": 1.3,
+      "d": 4.5,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_12",
+      "word": "describe",
+      "ipa": "/dɪˈskraɪb/",
+      "level": "A1",
+      "meaningVi": "mô tả, miêu tả",
+      "sentenceEn": "Try to <mark>describe</mark> your daily routine in five simple sentences.",
+      "sentenceVi": "Hãy thử mô tả thói quen hàng ngày của bạn bằng 5 câu đơn giản.",
+      "s": 1.3,
+      "d": 4.6,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_13",
+      "word": "develop",
+      "ipa": "/dɪˈvel.əp/",
+      "level": "A1",
+      "meaningVi": "phát triển, rèn luyện",
+      "sentenceEn": "Listening to slow audio helps <mark>develop</mark> accurate ear training.",
+      "sentenceVi": "Nghe âm thanh chậm giúp phát triển khả năng bắt âm chính xác.",
+      "s": 1.3,
+      "d": 4.6,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_14",
+      "word": "goal",
+      "ipa": "/ɡəʊl/",
+      "level": "A1",
+      "meaningVi": "mục tiêu, đích đến",
+      "sentenceEn": "My main <mark>goal</mark> is to reach B1 English within twenty days.",
+      "sentenceVi": "Mục tiêu chính của tôi là đạt tiếng Anh B1 trong vòng 20 ngày.",
+      "s": 1.6,
+      "d": 4.0,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_15",
+      "word": "mistake",
+      "ipa": "/mɪˈsteɪk/",
+      "level": "A1",
+      "meaningVi": "lỗi sai, sự nhầm lẫn",
+      "sentenceEn": "Do not be afraid of making a <mark>mistake</mark> when you practice speaking.",
+      "sentenceVi": "Đừng sợ mắc lỗi sai khi bạn luyện tập nói tiếng Anh.",
+      "s": 1.5,
+      "d": 4.2,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_16",
       "word": "confidence",
       "ipa": "/ˈkɒn.fɪ.dəns/",
       "level": "A2",
@@ -99,7 +216,7 @@
       "due": 0
     },
     {
-      "id": "ngsl_08",
+      "id": "ngsl_17",
       "word": "context",
       "ipa": "/ˈkɒn.tekst/",
       "level": "A2",
@@ -112,7 +229,7 @@
       "due": 0
     },
     {
-      "id": "ngsl_09",
+      "id": "ngsl_18",
       "word": "achieve",
       "ipa": "/əˈtʃiːv/",
       "level": "A2",
@@ -125,7 +242,7 @@
       "due": 0
     },
     {
-      "id": "ngsl_10",
+      "id": "ngsl_19",
       "word": "opportunity",
       "ipa": "/ˌɒp.əˈtjuː.nə.ti/",
       "level": "A2",
@@ -138,7 +255,7 @@
       "due": 0
     },
     {
-      "id": "ngsl_11",
+      "id": "ngsl_20",
       "word": "experience",
       "ipa": "/ɪkˈspɪə.ri.əns/",
       "level": "A2",
@@ -151,7 +268,7 @@
       "due": 0
     },
     {
-      "id": "ngsl_12",
+      "id": "ngsl_21",
       "word": "maintain",
       "ipa": "/meɪnˈteɪn/",
       "level": "A2",
@@ -164,7 +281,124 @@
       "due": 0
     },
     {
-      "id": "ngsl_13",
+      "id": "ngsl_22",
+      "word": "communicate",
+      "ipa": "/kəˈmjuː.nɪ.keɪt/",
+      "level": "A2",
+      "meaningVi": "giao tiếp, truyền đạt",
+      "sentenceEn": "Twelve core grammar patterns allow you to <mark>communicate</mark> clearly.",
+      "sentenceVi": "12 mẫu ngữ pháp cốt lõi cho phép bạn giao tiếp một cách rõ ràng.",
+      "s": 1.3,
+      "d": 4.8,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_23",
+      "word": "connect",
+      "ipa": "/kəˈnekt/",
+      "level": "A2",
+      "meaningVi": "kết nối, liên kết",
+      "sentenceEn": "Try to <mark>connect</mark> every new English word to a personal memory.",
+      "sentenceVi": "Hãy cố gắng kết nối mỗi từ tiếng Anh mới với một ký ức cá nhân.",
+      "s": 1.4,
+      "d": 4.6,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_24",
+      "word": "aloud",
+      "ipa": "/əˈlaʊd/",
+      "level": "A2",
+      "meaningVi": "to thành tiếng",
+      "sentenceEn": "Reading sentences <mark>aloud</mark> trains both your ears and mouth muscles.",
+      "sentenceVi": "Đọc to các câu thành tiếng rèn luyện cả đôi tai lẫn cơ miệng của bạn.",
+      "s": 1.4,
+      "d": 4.5,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_25",
+      "word": "challenge",
+      "ipa": "/ˈtʃæl.ɪndʒ/",
+      "level": "A2",
+      "meaningVi": "thử thách, sự thách thức",
+      "sentenceEn": "Studying seven hours a day is an exciting <mark>challenge</mark>.",
+      "sentenceVi": "Học 7 tiếng mỗi ngày là một thử thách đầy hứng khởi.",
+      "s": 1.3,
+      "d": 4.7,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_26",
+      "word": "solution",
+      "ipa": "/səˈluː.ʃən/",
+      "level": "A2",
+      "meaningVi": "giải pháp, cách giải quyết",
+      "sentenceEn": "Chunking long sentences into three parts is the best <mark>solution</mark>.",
+      "sentenceVi": "Chia câu dài thành 3 cụm nhỏ là giải pháp tốt nhất cho người mới.",
+      "s": 1.3,
+      "d": 4.7,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_27",
+      "word": "knowledge",
+      "ipa": "/ˈnɒl.ɪdʒ/",
+      "level": "A2",
+      "meaningVi": "kiến thức, sự hiểu biết",
+      "sentenceEn": "Active sentence building turns passive <mark>knowledge</mark> into real skill.",
+      "sentenceVi": "Lắp ráp câu chủ động biến kiến thức thụ động thành kỹ năng thực tế.",
+      "s": 1.2,
+      "d": 4.9,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_28",
+      "word": "progress",
+      "ipa": "/ˈprəʊ.ɡres/",
+      "level": "A2",
+      "meaningVi": "sự tiến bộ",
+      "sentenceEn": "You can track your daily <mark>progress</mark> directly on the GitHub database.",
+      "sentenceVi": "Bạn có thể theo dõi sự tiến bộ hàng ngày trực tiếp trên cơ sở dữ liệu GitHub.",
+      "s": 1.3,
+      "d": 4.6,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_29",
+      "word": "focus",
+      "ipa": "/ˈfəʊ.kəs/",
+      "level": "A2",
+      "meaningVi": "tập trung; sự tập trung",
+      "sentenceEn": "Ninety-minute Ultradian timers help you <mark>focus</mark> without distraction.",
+      "sentenceVi": "Đồng hồ Ultradian 90 phút giúp bạn tập trung không bị xao nhãng.",
+      "s": 1.4,
+      "d": 4.5,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_30",
+      "word": "regularly",
+      "ipa": "/ˈreɡ.jə.lə.li/",
+      "level": "A2",
+      "meaningVi": "đều đặn, thường xuyên",
+      "sentenceEn": "Reviewing flashcards <mark>regularly</mark> prevents you from forgetting.",
+      "sentenceVi": "Ôn tập thẻ nhớ đều đặn ngăn bạn khỏi việc quên kiến thức.",
+      "s": 1.3,
+      "d": 4.8,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_31",
       "word": "independent",
       "ipa": "/ˌɪn.dɪˈpen.dənt/",
       "level": "B1",
@@ -177,7 +411,7 @@
       "due": 0
     },
     {
-      "id": "ngsl_14",
+      "id": "ngsl_32",
       "word": "accomplish",
       "ipa": "/əˈkʌm.plɪʃ/",
       "level": "B1",
@@ -190,7 +424,7 @@
       "due": 0
     },
     {
-      "id": "ngsl_15",
+      "id": "ngsl_33",
       "word": "overlook",
       "ipa": "/ˌəʊ.vəˈlʊk/",
       "level": "B1",
@@ -203,7 +437,7 @@
       "due": 0
     },
     {
-      "id": "ngsl_16",
+      "id": "ngsl_34",
       "word": "effective",
       "ipa": "/ɪˈfek.tɪv/",
       "level": "B1",
@@ -216,7 +450,7 @@
       "due": 0
     },
     {
-      "id": "ngsl_17",
+      "id": "ngsl_35",
       "word": "gradually",
       "ipa": "/ˈɡrædʒ.u.ə.li/",
       "level": "B1",
@@ -229,7 +463,7 @@
       "due": 0
     },
     {
-      "id": "ngsl_18",
+      "id": "ngsl_36",
       "word": "perspective",
       "ipa": "/pəˈspek.tɪv/",
       "level": "B1",
@@ -242,7 +476,124 @@
       "due": 0
     },
     {
-      "id": "nawl_19",
+      "id": "ngsl_37",
+      "word": "adapt",
+      "ipa": "/əˈdæpt/",
+      "level": "B1",
+      "meaningVi": "thích nghi, điều chỉnh",
+      "sentenceEn": "Adaptive algorithms <mark>adapt</mark> to your personal forgetting curve.",
+      "sentenceVi": "Các thuật toán thích nghi tự điều chỉnh theo đường cong quên lãng cá nhân của bạn.",
+      "s": 1.2,
+      "d": 5.2,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_38",
+      "word": "isolated",
+      "ipa": "/ˈaɪ.sə.leɪ.tɪd/",
+      "level": "B1",
+      "meaningVi": "rời rạc, cô lập",
+      "sentenceEn": "Never memorize <mark>isolated</mark> words without a complete example sentence.",
+      "sentenceVi": "Đừng bao giờ học vẹt các từ rời rạc mà không có câu ví dụ hoàn chỉnh.",
+      "s": 1.2,
+      "d": 5.3,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_39",
+      "word": "summarize",
+      "ipa": "/ˈsʌm.ə.raɪz/",
+      "level": "B1",
+      "meaningVi": "tóm tắt, tổng hợp",
+      "sentenceEn": "At the end of each day, <mark>summarize</mark> what you learned in your own words.",
+      "sentenceVi": "Vào cuối mỗi ngày, hãy tóm tắt những gì bạn đã học bằng lời của chính mình.",
+      "s": 1.2,
+      "d": 5.2,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_40",
+      "word": "original",
+      "ipa": "/əˈrɪdʒ.ən.əl/",
+      "level": "B1",
+      "meaningVi": "nguyên bản, gốc",
+      "sentenceEn": "Always read the <mark>original</mark> lecture notes before checking AI summaries.",
+      "sentenceVi": "Hãy luôn đọc ghi chú bài giảng gốc trước khi xem bản tóm tắt của AI.",
+      "s": 1.3,
+      "d": 5.0,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_41",
+      "word": "technique",
+      "ipa": "/tekˈniːk/",
+      "level": "B1",
+      "meaningVi": "kỹ thuật, phương pháp chuyên môn",
+      "sentenceEn": "Auditory shadowing is a proven <mark>technique</mark> for native-like intonation.",
+      "sentenceVi": "Nhại âm đuổi là một kỹ thuật đã được kiểm chứng để có ngữ điệu như người bản xứ.",
+      "s": 1.2,
+      "d": 5.1,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_42",
+      "word": "intensive",
+      "ipa": "/ɪnˈten.sɪv/",
+      "level": "B1",
+      "meaningVi": "cường độ cao, chuyên sâu",
+      "sentenceEn": "An <mark>intensive</mark> twenty-day program compresses months of passive study.",
+      "sentenceVi": "Một chương trình 20 ngày cường độ cao nén lại hàng tháng trời học thụ động.",
+      "s": 1.2,
+      "d": 5.3,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_43",
+      "word": "collaborate",
+      "ipa": "/kəˈlæb.ə.reɪt/",
+      "level": "B1",
+      "meaningVi": "hợp tác, phối hợp làm việc",
+      "sentenceEn": "Global developers <mark>collaborate</mark> on open-source projects using English.",
+      "sentenceVi": "Các lập trình viên toàn cầu hợp tác trên các dự án mã nguồn mở bằng tiếng Anh.",
+      "s": 1.2,
+      "d": 5.2,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_44",
+      "word": "consistent",
+      "ipa": "/kənˈsɪs.tənt/",
+      "level": "B1",
+      "meaningVi": "kiên định, nhất quán, đều đặn",
+      "sentenceEn": "Being <mark>consistent</mark> every single day matters more than talent.",
+      "sentenceVi": "Sự đều đặn kiên định mỗi ngày quan trọng hơn cả năng khiếu.",
+      "s": 1.2,
+      "d": 5.3,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "ngsl_45",
+      "word": "require",
+      "ipa": "/rɪˈkwaɪər/",
+      "level": "B1",
+      "meaningVi": "đòi hỏi, yêu cầu",
+      "sentenceEn": "Deep cognitive tasks <mark>require</mark> strategic rest between study blocks.",
+      "sentenceVi": "Các tác vụ nhận thức sâu đòi hỏi sự nghỉ ngơi chiến lược giữa các ca học.",
+      "s": 1.2,
+      "d": 5.1,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "nawl_46",
       "word": "crucial",
       "ipa": "/ˈkruː.ʃəl/",
       "level": "B2",
@@ -255,7 +606,7 @@
       "due": 0
     },
     {
-      "id": "nawl_20",
+      "id": "nawl_47",
       "word": "mitigate",
       "ipa": "/ˈmɪt.ɪ.ɡeɪt/",
       "level": "B2",
@@ -268,7 +619,7 @@
       "due": 0
     },
     {
-      "id": "nawl_21",
+      "id": "nawl_48",
       "word": "empirical",
       "ipa": "/ɪmˈpɪr.ɪ.kəl/",
       "level": "B2",
@@ -281,7 +632,7 @@
       "due": 0
     },
     {
-      "id": "nawl_22",
+      "id": "nawl_49",
       "word": "substantial",
       "ipa": "/səbˈstæn.ʃəl/",
       "level": "B2",
@@ -294,7 +645,7 @@
       "due": 0
     },
     {
-      "id": "nawl_23",
+      "id": "nawl_50",
       "word": "resilient",
       "ipa": "/rɪˈzɪl.i.ənt/",
       "level": "B2",
@@ -307,7 +658,7 @@
       "due": 0
     },
     {
-      "id": "nawl_24",
+      "id": "nawl_51",
       "word": "exclusively",
       "ipa": "/ɪkˈskluː.sɪv.li/",
       "level": "B2",
@@ -316,6 +667,123 @@
       "sentenceVi": "Đừng phụ thuộc hoàn toàn vào việc nghe thụ động mà không nói to thành tiếng.",
       "s": 1.0,
       "d": 5.9,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "nawl_52",
+      "word": "retention",
+      "ipa": "/rɪˈten.ʃən/",
+      "level": "B2",
+      "meaningVi": "khả năng lưu giữ trí nhớ dài hạn",
+      "sentenceEn": "FSRS-4.5 optimizes memory <mark>retention</mark> at ninety percent accuracy.",
+      "sentenceVi": "Thuật toán FSRS-4.5 tối ưu hóa khả năng lưu giữ trí nhớ ở mức 90% chính xác.",
+      "s": 1.0,
+      "d": 5.8,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "nawl_53",
+      "word": "interference",
+      "ipa": "/ˌɪn.təˈfɪə.rəns/",
+      "level": "B2",
+      "meaningVi": "sự nhiễu nhớ, sự can thiệp",
+      "sentenceEn": "Rotating five neural skills prevents proactive memory <mark>interference</mark>.",
+      "sentenceVi": "Luân chuyển 5 kỹ năng thần kinh giúp ngăn ngừa hiện tượng nhiễu nhớ chủ động.",
+      "s": 1.0,
+      "d": 6.2,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "nawl_54",
+      "word": "nuanced",
+      "ipa": "/ˈnjuː.ɑːnst/",
+      "level": "B2",
+      "meaningVi": "tinh tế, giàu sắc thái",
+      "sentenceEn": "B2 speakers can express <mark>nuanced</mark> opinions in technical discussions.",
+      "sentenceVi": "Người nói trình độ B2 có thể diễn đạt các quan điểm tinh tế trong thảo luận kỹ thuật.",
+      "s": 1.0,
+      "d": 6.3,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "nawl_55",
+      "word": "collocation",
+      "ipa": "/ˌkɒl.əˈkeɪ.ʃən/",
+      "level": "B2",
+      "meaningVi": "sự kết hợp từ tự nhiên",
+      "sentenceEn": "Learning natural <mark>collocation</mark> patterns makes your writing sound native.",
+      "sentenceVi": "Học các mẫu kết hợp từ tự nhiên giúp bài viết của bạn nghe như người bản xứ.",
+      "s": 1.0,
+      "d": 6.0,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "nawl_56",
+      "word": "cognitive",
+      "ipa": "/ˈkɒɡ.nə.tɪv/",
+      "level": "B2",
+      "meaningVi": "thuộc về nhận thức não bộ",
+      "sentenceEn": "Ultradian rhythms protect your brain from <mark>cognitive</mark> exhaustion.",
+      "sentenceVi": "Chu kỳ Ultradian bảo vệ não bộ của bạn khỏi sự kiệt sức nhận thức.",
+      "s": 1.1,
+      "d": 5.8,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "nawl_57",
+      "word": "architecture",
+      "ipa": "/ˈɑː.kɪ.tek.tʃər/",
+      "level": "B2",
+      "meaningVi": "kiến trúc hệ thống, cấu trúc",
+      "sentenceEn": "A modular software <mark>architecture</mark> simplifies long-term maintenance.",
+      "sentenceVi": "Một kiến trúc phần mềm mô-đun giúp đơn giản hóa việc bảo trì dài hạn.",
+      "s": 1.1,
+      "d": 5.7,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "nawl_58",
+      "word": "optimize",
+      "ipa": "/ˈɒp.tɪ.maɪz/",
+      "level": "B2",
+      "meaningVi": "tối ưu hóa",
+      "sentenceEn": "Mathematical models <mark>optimize</mark> the interval between vocabulary reviews.",
+      "sentenceVi": "Các mô hình toán học tối ưu hóa khoảng thời gian giữa các lần ôn tập từ vựng.",
+      "s": 1.1,
+      "d": 5.6,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "nawl_59",
+      "word": "proficiency",
+      "ipa": "/prəˈfɪʃ.ən.si/",
+      "level": "B2",
+      "meaningVi": "sự thành thạo, năng lực chuyên môn",
+      "sentenceEn": "One hundred and fifty focused hours build solid B1 and B2 <mark>proficiency</mark>.",
+      "sentenceVi": "150 giờ học tập trung xây dựng năng lực thành thạo B1 và B2 vững chắc.",
+      "s": 1.0,
+      "d": 6.0,
+      "reps": 0,
+      "due": 0
+    },
+    {
+      "id": "nawl_60",
+      "word": "stimulate",
+      "ipa": "/ˈstɪm.jə.leɪt/",
+      "level": "B2",
+      "meaningVi": "kích thích, thúc đẩy hoạt động",
+      "sentenceEn": "Pre-sleep vocabulary reviews <mark>stimulate</mark> slow-wave neural consolidation.",
+      "sentenceVi": "Việc ôn từ vựng trước khi ngủ kích thích quá trình củng cố thần kinh sóng chậm.",
+      "s": 1.0,
+      "d": 6.1,
       "reps": 0,
       "due": 0
     }
